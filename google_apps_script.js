@@ -13,12 +13,12 @@ function doPost(e) {
     
     // 스프레드시트에 데이터 추가
     sheet.appendRow([
-      timestamp,           // 접수일시
-      data.name || '',     // 이름
-      data.phone || '',    // 전화번호
-      data.email || '',    // 이메일 ← 추가
-      data.company || '',  // 회사명
-      data.message || ''   // 문의내용
+      timestamp,           // A: 접수일시
+      data.name || '',     // B: 이름
+      data.phone || '',    // C: 연락처
+      data.company || '',  // D: 센터명/기관명
+      data.message || '',  // E: 문의내용
+      data.email || ''     // F: 이메일 ← 기존 컬럼 순서 유지하고 끝에 추가
     ]);
     
     // 성공 응답
