@@ -143,6 +143,23 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 새 칼럼: 방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까? -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/why-some-centers-get-inquiries'">
+                            <div class="column-meta">
+                                <span class="column-category">마케팅 전략</span>
+                                <span class="column-date">2026.03.15</span>
+                            </div>
+                            <h3>방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?</h3>
+                            <p class="column-excerpt">
+                                서비스 품질은 비슷한데 왜 어떤 센터는 전화가 끊이지 않고, 어떤 센터는 조용할까요? 보호자가 센터를 선택하는 4단계 과정과 방문요양 마케팅이 필수인 진짜 이유를 14년 경력 전문가가 솔직하게 분석합니다.
+                            </p>
+                            <div class="column-stats">
+                                <span><i class="fas fa-eye"></i> 969</span>
+                                <span><i class="fas fa-heart"></i> 101</span>
+                                <span><i class="fas fa-comment"></i> 20</span>
+                            </div>
+                        </article>
+
                         <!-- 새 칼럼: 방문요양 홍보, 소개만 기다리다간 뒤처집니다 -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-online-marketing-guide'">
                             <div class="column-meta">
@@ -609,6 +626,12 @@ app.get('/sitemap.xml', (c) => {
     <url>
         <loc>https://carenect.kr/column/yongin-blog-marketing-secret</loc>
         <lastmod>2026-01-21</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://carenect.kr/column/why-some-centers-get-inquiries</loc>
+        <lastmod>2026-03-15</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -3469,6 +3492,252 @@ app.get('/column/yongin-blog-marketing-secret', (c) => {
   }))
 })
 
+// 새 칼럼: 방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?
+app.get('/column/why-some-centers-get-inquiries', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'why-some-centers-get-inquiries',
+    id: 15,
+    title: '방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?',
+    description: '서비스 품질은 비슷한데 어떤 방문요양센터는 문의가 끊이지 않고, 어떤 센터는 조용한 이유가 있습니다. 보호자의 센터 선택 과정과 방문요양 마케팅이 필수인 이유를 14년 경력 전문가가 솔직하게 분석합니다.',
+    category: '마케팅 전략',
+    date: '2026.03.15',
+    keywords: ['방문요양 마케팅', '방문요양센터 홍보', '방문요양 수급자 모집', '방문요양 문의 늘리기', '방문요양 온라인 마케팅', '방문요양 네이버 상위노출', '방문요양 블로그 마케팅', '방문요양 소개 한계', '방문요양센터 마케팅 전략', '보호자 센터 선택', '방문요양 네이버플레이스', '케어넥 마케팅', '방문요양 무료상담', '실버케어 마케팅'],
+    content: `
+      <p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+        <strong>"요즘 문의 전화가 왜 이렇게 뜸하지?"</strong><br>
+        <strong>"서비스는 자신 있는데, 왜 우리 센터는 안 알려질까?"</strong><br>
+        <strong>"방문요양센터에도 마케팅이 정말 필요한 건가?"</strong>
+      </p>
+
+      <p>원장님, 이런 고민 한 번쯤 해보셨죠?</p>
+
+      <p>충분히 이해합니다. 방문요양은 결국 사람이 하는 일이고, 정성껏 어르신을 돌보면 자연스럽게 입소문이 날 거라 믿고 싶으신 마음 — 저도 같은 생각을 했었습니다.</p>
+
+      <p>그런데 <strong>지금 보호자들이 어떻게 센터를 찾는지</strong> 아시나요?</p>
+
+      <p>"엄마 요양 어디서 받지?"라는 고민이 생기면, 보호자가 가장 먼저 하는 행동이 있습니다.</p>
+
+      <ol style="padding-left:20px; line-height:2; margin:20px 0;">
+        <li>네이버 검색창을 엽니다.</li>
+        <li><strong>"OO동 방문요양"</strong>, <strong>"방문요양센터 추천"</strong>을 검색합니다.</li>
+        <li>첫 페이지에 뜬 글들을 하나씩 클릭해서 살펴봅니다.</li>
+        <li>"여긴 아닌 것 같아" → 뒤로 가기. 이 과정을 반복합니다.</li>
+        <li>신뢰가 가는 센터 2~3곳을 추린 뒤, 그제야 상담 전화를 겁니다.</li>
+      </ol>
+
+      <p>이게 <strong>지금 보호자들의 센터 선택 과정</strong>입니다.</p>
+
+      <p>저는 요양보호사 교육원을 직접 운영했고, 14년간 마케팅 분야에서 일해 왔습니다. 최근에는 한 방문요양센터가 오픈 6개월 만에 수급자 70명 이상을 모집하고 2호점 확장을 준비하는 과정을 함께했습니다. 업계를 알고 마케팅을 아는 사람의 이야기라 생각하시고 편하게 읽어주세요.</p>
+
+      <!-- 케어넥 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
+          <li>✔ 방문요양 업종 전문 마케팅</li>
+          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 보호자는 이렇게 센터를 선택합니다</h2>
+
+      <p>방문요양센터 홍보를 고민하시기 전에, 먼저 <strong>보호자의 행동 패턴</strong>을 이해하셔야 합니다.</p>
+
+      <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:0.95rem;">
+        <thead>
+          <tr style="background:#1d4ed8;color:#fff;">
+            <th style="padding:12px 16px;text-align:left;">단계</th>
+            <th style="padding:12px 16px;text-align:left;">보호자 행동</th>
+            <th style="padding:12px 16px;text-align:left;">마케팅 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#f8fafc;">
+            <td style="padding:12px 16px;font-weight:600;">1단계 검색</td>
+            <td style="padding:12px 16px;">"OO동 방문요양" 네이버 검색</td>
+            <td style="padding:12px 16px;">첫 페이지 노출이 필수</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-weight:600;">2단계 클릭·비교</td>
+            <td style="padding:12px 16px;">여러 글을 클릭해 내용 비교</td>
+            <td style="padding:12px 16px;">클릭 후 신뢰를 쌓는 콘텐츠</td>
+          </tr>
+          <tr style="background:#f8fafc;">
+            <td style="padding:12px 16px;font-weight:600;">3단계 추리기</td>
+            <td style="padding:12px 16px;">2~3곳으로 후보 압축</td>
+            <td style="padding:12px 16px;">센터장 철학·돌봄 사례 필요</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-weight:600;">4단계 상담 전화</td>
+            <td style="padding:12px 16px;">신뢰 가는 센터에 전화</td>
+            <td style="padding:12px 16px;">상담 전환율 높이는 구성</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>여기서 핵심이 뭔지 아시겠어요?</p>
+
+      <p style="background:#fef2f2;border-left:4px solid #ef4444;padding:16px 20px;border-radius:8px;font-weight:600;color:#991b1b;margin:20px 0;">
+        검색 첫 페이지에 없으면, 1단계에서 탈락입니다. 아무리 서비스가 좋아도 보호자 눈에 보이지 않으면 기회조차 없습니다.
+      </p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 방문요양 마케팅, 왜 지금 당장 시작해야 하나요?</h2>
+
+      <p><em>"나중에 여유 생기면 해야지."</em> — 많은 원장님들이 이렇게 생각하십니다.</p>
+
+      <p>하지만 <strong>방문요양 마케팅은 늦게 시작할수록 손해가 기하급수적으로 커집니다.</strong></p>
+
+      <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:0.95rem;">
+        <thead>
+          <tr style="background:#1d4ed8;color:#fff;">
+            <th style="padding:12px 16px;text-align:left;">시작 시점</th>
+            <th style="padding:12px 16px;text-align:left;">검색 상위노출 시기</th>
+            <th style="padding:12px 16px;text-align:left;">경쟁 상황</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#f0fdf4;">
+            <td style="padding:12px 16px;font-weight:600;color:#166534;">지금 시작</td>
+            <td style="padding:12px 16px;">3개월 후 효과 시작</td>
+            <td style="padding:12px 16px;">경쟁 센터보다 빠른 선점</td>
+          </tr>
+          <tr style="background:#fef9c3;">
+            <td style="padding:12px 16px;font-weight:600;color:#854d0e;">3개월 후 시작</td>
+            <td style="padding:12px 16px;">6개월 후에야 효과</td>
+            <td style="padding:12px 16px;">경쟁 센터가 이미 상위 점령</td>
+          </tr>
+          <tr style="background:#fef2f2;">
+            <td style="padding:12px 16px;font-weight:600;color:#991b1b;">6개월 후 시작</td>
+            <td style="padding:12px 16px;">1년 후에야 효과</td>
+            <td style="padding:12px 16px;">경쟁 센터 밀어내기 2~3배 비용</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>방문요양 홍보를 미루는 매일이, 경쟁 센터에게 유리한 시간을 주는 셈입니다.</p>
+
+      <!-- CTA 1: 무료 마케팅 진단 -->
+      <div style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);padding:28px 32px;border-radius:14px;margin:36px 0;text-align:center;border:1px solid #bae6fd;">
+        <p style="font-weight:700;color:#0369a1;font-size:1.1rem;margin-bottom:10px;">💡 우리 센터가 검색에서 어떻게 보이는지 궁금하신가요?</p>
+        <p style="color:#374151;margin-bottom:20px;">현재 노출 현황과 경쟁 센터 분석을 <strong>무료로 진단</strong>해드립니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:14px 36px;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem;">🔍 무료 마케팅 진단 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:12px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 보호자가 '이 센터다!' 느끼는 순간</h2>
+
+      <p>검색 첫 페이지에 노출되면 끝일까요? <strong>아닙니다.</strong> 클릭한 다음이 오히려 더 중요합니다.</p>
+
+      <p>보호자는 글을 읽으며 이런 것들을 확인합니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.2;margin:20px 0;">
+        <li>"이 센터장은 어떤 철학으로 운영하는 분일까?"</li>
+        <li>"요양보호사 관리는 체계적으로 되고 있을까?"</li>
+        <li>"실제로 어르신을 어떻게 돌보고 있을까?"</li>
+      </ul>
+
+      <p>단순히 "저희 센터 좋아요"라는 홍보 문구로는 신뢰가 쌓이지 않습니다. <strong>센터장의 철학, 운영 방식, 실제 돌봄 이야기가 담긴 콘텐츠</strong>가 있어야 보호자가 "여기는 다르네, 믿을 만하겠다"라고 느낍니다.</p>
+
+      <p>방문요양 광고는 단순히 노출만 시키는 게 아닙니다. 노출된 후에 신뢰를 쌓을 수 있는 콘텐츠가 있어야 비로소 '제대로 된 방문요양 마케팅'이 됩니다.</p>
+
+      <!-- 케어넥 신뢰 박스 -->
+      <div style="background:linear-gradient(135deg,#fefce8,#fef9c3);border-left:4px solid #eab308;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#713f12;margin-bottom:12px;">🏆 케어넥 마케팅이 신뢰받는 이유</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;color:#374151;">
+          <li>• 마케팅 14년 경력의 검증된 노하우</li>
+          <li>• 요양보호사 교육원 운영 출신, 업계를 아는 마케터</li>
+          <li>• 실제 성과: 6개월 만에 수급자 70명+, 2호점 확장 준비</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. '소개만 믿으면 위험한 이유'가 있습니다</h2>
+
+      <p><em>"저희는 소개로 수급자가 들어와요. 굳이 마케팅까지요?"</em></p>
+
+      <p>소개는 분명 좋은 채널입니다. 하지만 한 가지 치명적인 약점이 있습니다.</p>
+
+      <p style="background:#fef2f2;border-left:4px solid #ef4444;padding:16px 20px;border-radius:8px;font-weight:600;color:#991b1b;margin:20px 0;">
+        내가 통제할 수 없습니다. 이번 달에 소개로 3명이 왔다고, 다음 달에도 3명이 온다는 보장이 없습니다.
+      </p>
+
+      <p>그리고 하나 더 — <strong>소개를 해줄 사람도 검색을 합니다.</strong></p>
+
+      <p>"내가 소개해준 센터가 괜찮은 곳인지" 확인하려고 검색해봅니다. 그때 우리 센터 정보가 제대로 안 나오면? 소개해주려던 마음도 흔들릴 수 있습니다.</p>
+
+      <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:0.95rem;">
+        <thead>
+          <tr style="background:#6b7280;color:#fff;">
+            <th style="padding:12px 16px;text-align:left;">채널</th>
+            <th style="padding:12px 16px;text-align:left;">장점</th>
+            <th style="padding:12px 16px;text-align:left;">한계</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#f8fafc;">
+            <td style="padding:12px 16px;font-weight:600;">소개·입소문</td>
+            <td style="padding:12px 16px;">신뢰도 높음</td>
+            <td style="padding:12px 16px;">통제 불가, 불안정한 수급</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-weight:600;">온라인 마케팅</td>
+            <td style="padding:12px 16px;">안정적·지속적 유입</td>
+            <td style="padding:12px 16px;">초기 3~6개월 시간 필요</td>
+          </tr>
+          <tr style="background:#f0fdf4;">
+            <td style="padding:12px 16px;font-weight:600;">소개 + 온라인</td>
+            <td style="padding:12px 16px;">시너지 효과 극대화</td>
+            <td style="padding:12px 16px;">가장 안정적인 수급 구조</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>방문요양센터 홍보는 소개를 대체하는 게 아닙니다. <strong>소개의 효과를 두 배로 만들어주는 역할</strong>을 합니다.</p>
+
+      <!-- CTA 2: 무료 상담 -->
+      <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);padding:28px 32px;border-radius:14px;margin:36px 0;text-align:center;border:1px solid #bbf7d0;">
+        <p style="font-weight:700;color:#166534;font-size:1.1rem;margin-bottom:10px;">📞 소개와 온라인 마케팅, 두 채널을 함께 운영하고 싶으신가요?</p>
+        <p style="color:#374151;margin-bottom:20px;">우리 센터에 맞는 전략을 <strong>무료 상담</strong>으로 확인하세요.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;padding:14px 36px;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem;">💬 무료 상담 신청하기 →</a>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: '할까 말까'가 아닌 '언제 시작하느냐'의 문제입니다</h2>
+
+      <p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.2;margin:20px 0;">
+        <li>✅ 지금 보호자들은 <strong>네이버 검색으로 센터를 찾습니다.</strong></li>
+        <li>✅ 첫 페이지에 없으면 <strong>비교 대상에조차 들지 못합니다.</strong></li>
+        <li>✅ 클릭 후 신뢰를 주는 <strong>콘텐츠가 상담 전화로 이어집니다.</strong></li>
+        <li>✅ 소개와 온라인 마케팅을 함께해야 <strong>안정적인 수급 구조가 완성됩니다.</strong></li>
+      </ul>
+
+      <p>방문요양센터 마케팅은 더 이상 '할까 말까'의 문제가 아닙니다. <strong>'언제 시작하느냐'의 문제</strong>입니다.</p>
+
+      <p>케어넥 마케팅에게 이 일은 단순한 광고 대행이 아닙니다. 저희는 요양보호사 교육원을 직접 운영하며 이 업계를 경험했습니다. 좋은 서비스를 제공하는데 알려지지 않아 안타까운 원장님의 마음, 충분히 압니다.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:linear-gradient(135deg,#1d4ed8,#2563eb);padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#fff;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">지금 바로 무료 상담을 신청하세요</p>
+        <p style="opacity:0.9;margin-bottom:24px;">현재 검색 노출 상황과 우리 센터에 맞는 마케팅 방향을 솔직하게 말씀드리겠습니다.</p>
+        <a href="/#contact" style="display:inline-block;background:#fff;color:#1d4ed8;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;opacity:0.75;margin-top:16px;">상담받으신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">원장님의 센터가 보호자에게 '발견'되고 '선택'받는 그날까지, 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 // 새 칼럼: 방문요양 홍보, 소개만 기다리다간 뒤처집니다 (가공 버전)
 app.get('/column/home-care-online-marketing-guide', (c) => {
   return c.html(getColumnPageHTML({
@@ -4012,6 +4281,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
         
         function loadRelatedArticles(currentId) {
             const articles = [
+                { id: 15, title: "방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?", category: "마케팅 전략", slug: "why-some-centers-get-inquiries" },
                 { id: 14, title: "방문요양센터 홍보, 소개만 기다리다간 뒤처집니다", category: "온라인 마케팅", slug: "home-care-online-marketing-guide" },
                 { id: 13, title: "용인방문요양 홍보, 미루면 경쟁센터에 수급자 뺏기는 이유", category: "지역 마케팅", slug: "yongin-blog-marketing-secret" },
                 { id: 12, title: "방문요양 홍보, 전단지 1,000장보다 효과적인 이것의 비밀", category: "온라인 마케팅", slug: "flyer-vs-online-marketing" },
