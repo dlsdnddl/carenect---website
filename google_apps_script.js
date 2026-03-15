@@ -15,7 +15,8 @@ function doPost(e) {
     sheet.appendRow([
       timestamp,           // 접수일시
       data.name || '',     // 이름
-      data.phone || '',    // 전화번호  
+      data.phone || '',    // 전화번호
+      data.email || '',    // 이메일 ← 추가
       data.company || '',  // 회사명
       data.message || ''   // 문의내용
     ]);
