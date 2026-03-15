@@ -661,13 +661,13 @@ Allow: /`
 app.post('/api/contact', async (c) => {
   try {
     const body = await c.req.json()
-    const { name, phone, company, message } = body
+    const { name, phone, email, company, message } = body
 
     // 필수 필드 검증
-    if (!name || !phone) {
+    if (!name || !phone || !email) {
       return c.json({ 
         success: false, 
-        message: '이름과 전화번호는 필수 입력 항목입니다.' 
+        message: '성함, 연락처, 이메일은 필수 입력 항목입니다.' 
       }, 400)
     }
 
@@ -676,19 +676,19 @@ app.post('/api/contact', async (c) => {
     if (env.DB) {
       // contacts 테이블에 데이터 삽입
       const result = await env.DB.prepare(`
-        INSERT INTO contacts (name, phone, company, message) 
-        VALUES (?, ?, ?, ?)
-      `).bind(name, phone, company || null, message || null).run();
+        INSERT INTO contacts (name, phone, email, company, message) 
+        VALUES (?, ?, ?, ?, ?)
+      `).bind(name, phone, email || null, company || null, message || null).run();
       
-      console.log('Contact saved to D1:', { id: result.meta.last_row_id, name, phone, company, message })
+      console.log('Contact saved to D1:', { id: result.meta.last_row_id, name, phone, email, company, message })
     } else {
       // 로컬 개발환경에서는 콘솔에만 출력
-      console.log('Contact form submission (local):', { name, phone, company, message })
+      console.log('Contact form submission (local):', { name, phone, email, company, message })
     }
 
     // 구글 스프레드시트에도 저장 시도
     try {
-      await saveToGoogleSheets({ name, phone, company, message }, env.GOOGLE_SHEETS_URL);
+      await saveToGoogleSheets({ name, phone, email, company, message }, env.GOOGLE_SHEETS_URL);
     } catch (error) {
       console.log('Google Sheets save failed:', error);
       // 구글 스프레드시트 저장 실패해도 D1 저장은 성공으로 처리
@@ -716,7 +716,7 @@ app.get('/admin/contacts', async (c) => {
     if (env.DB) {
       // D1 데이터베이스에서 상담신청 데이터 조회
       const result = await env.DB.prepare(`
-        SELECT id, name, phone, company, message, created_at 
+        SELECT id, name, phone, email, company, message, created_at 
         FROM contacts 
         ORDER BY created_at DESC 
         LIMIT 100
@@ -805,6 +805,7 @@ app.get('/admin/contacts', async (c) => {
                               <th>번호</th>
                               <th>이름</th>
                               <th>전화번호</th>
+                              <th>이메일</th>
                               <th>회사명</th>
                               <th>메시지</th>
                               <th>신청일시</th>
@@ -816,6 +817,7 @@ app.get('/admin/contacts', async (c) => {
                               <td>${contact.id}</td>
                               <td><strong>${contact.name}</strong></td>
                               <td><a href="tel:${contact.phone}" style="color: #3182f6;">${contact.phone}</a></td>
+                              <td><a href="mailto:${contact.email || ''}" style="color: #3182f6;">${contact.email || '-'}</a></td>
                               <td>${contact.company || '-'}</td>
                               <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${contact.message || ''}">${contact.message || '-'}</td>
                               <td>${new Date(contact.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })}</td>
@@ -884,7 +886,7 @@ app.get('/admin/contacts', async (c) => {
 
 // 구글 스프레드시트 저장 함수
 async function saveToGoogleSheets(
-  data: { name: string, phone: string, company?: string, message?: string },
+  data: { name: string, phone: string, email?: string, company?: string, message?: string },
   googleSheetsUrl?: string
 ) {
   try {
@@ -902,6 +904,7 @@ async function saveToGoogleSheets(
       body: JSON.stringify({
         name: data.name,
         phone: data.phone,
+        email: data.email || '',
         company: data.company || '',
         message: data.message || '',
         timestamp: new Date().toISOString()
@@ -4545,6 +4548,10 @@ app.get('/', (c) => {
                                     <input type="tel" id="phone" name="phone" required>
                                 </div>
                                 <div class="form-group">
+                                    <label for="email">이메일 *</label>
+                                    <input type="email" id="email" name="email" required placeholder="example@email.com">
+                                </div>
+                                <div class="form-group">
                                     <label for="company">센터명/기관명</label>
                                     <input type="text" id="company" name="company">
                                 </div>
@@ -4617,7 +4624,7 @@ app.get('/', (c) => {
                 </div>
                 <div class="modal-body">
                     <h4>1. 수집하는 개인정보 항목</h4>
-                    <p>필수항목: 성함, 연락처<br>선택항목: 센터명/기관명, 문의사항</p>
+                    <p>필수항목: 성함, 연락처, 이메일<br>선택항목: 센터명/기관명, 문의사항</p>
                     
                     <h4>2. 개인정보의 수집 및 이용 목적</h4>
                     <p>- 상담 서비스 제공 및 상담 내용 확인<br>- 서비스 관련 안내 및 문의사항 답변<br>- 마케팅 서비스 제안 및 정보 제공</p>

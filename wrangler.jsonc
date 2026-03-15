@@ -8,7 +8,7 @@
   ],
   "vars": {
     "GOOGLE_SHEETS_URL": "https://script.google.com/macros/s/AKfycbwh3SNDaE2JP3bghQhyPdbmGENjD4q0sy2nKCxVHGi_wnIs839l9OzBkoyPbnFK4qY/exec"
-  }
+  },
   // "kv_namespaces": [
   //   {
   //     "binding": "MY_KV_NAMESPACE",
@@ -21,13 +21,13 @@
   //     "bucket_name": "my-bucket"
   //   }
   // ],
-  // "d1_databases": [
-  //   {
-  //     "binding": "DB",
-  //     "database_name": "webapp-production", 
-  //     "database_id": "placeholder-will-be-updated-when-created"
-  //   }
-  // ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "webapp-production", 
+      "database_id": "a74f0d81-8e5b-4118-9968-c4f7771ed839"
+    }
+  ]
   // "ai": {
   //   "binding": "AI"
   // }

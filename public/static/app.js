@@ -194,6 +194,7 @@ function initializeContactForm() {
             const data = {
                 name: formData.get('name'),
                 phone: formData.get('phone'),
+                email: formData.get('email'),
                 company: formData.get('company'),
                 message: formData.get('message')
             };
