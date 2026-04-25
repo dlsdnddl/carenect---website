@@ -149,14 +149,13 @@ app.get('/column', (c) => {
                                 <span class="column-category">지역 마케팅</span>
                                 <span class="column-date">2026.04.10</span>
                             </div>
-                            <h3>전주방문요양 홍보, 온라인 안 하시면 수급자가 경쟁 센터로 넘어가고 있습니다</h3>
+                            <h3>전주방문요양 홍보, 온라인마케팅 안 하시면 수급자가 경쟁 센터로 넘어갑니다</h3>
                             <p class="column-excerpt">
                                 입소문만으로 운영하시는 전주방문요양센터 원장님께 드리는 현실적인 조언. 보호자들은 이미 네이버로 센터를 비교하고 있습니다. 온라인 홍보를 시작하지 않은 오늘이, 경쟁 센터에게 유리한 시간이 되고 있습니다.
                             </p>
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 1,500</span>
                                 <span><i class="fas fa-heart"></i> 116</span>
-                                <span><i class="fas fa-comment"></i> 0</span>
                             </div>
                         </article>
 
@@ -173,7 +172,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 969</span>
                                 <span><i class="fas fa-heart"></i> 101</span>
-                                <span><i class="fas fa-comment"></i> 20</span>
                             </div>
                         </article>
 
@@ -190,7 +188,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 48</span>
                                 <span><i class="fas fa-heart"></i> 5</span>
-                                <span><i class="fas fa-comment"></i> 2</span>
                             </div>
                         </article>
 
@@ -207,7 +204,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 156</span>
                                 <span><i class="fas fa-heart"></i> 12</span>
-                                <span><i class="fas fa-comment"></i> 4</span>
                             </div>
                         </article>
 
@@ -224,7 +220,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 387</span>
                                 <span><i class="fas fa-heart"></i> 24</span>
-                                <span><i class="fas fa-comment"></i> 9</span>
                             </div>
                         </article>
 
@@ -240,7 +235,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 124</span>
                                 <span><i class="fas fa-heart"></i> 8</span>
-                                <span><i class="fas fa-comment"></i> 5</span>
                             </div>
                         </article>
 
@@ -256,7 +250,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 89</span>
                                 <span><i class="fas fa-heart"></i> 6</span>
-                                <span><i class="fas fa-comment"></i> 3</span>
                             </div>
                         </article>
 
@@ -272,7 +265,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 127</span>
                                 <span><i class="fas fa-heart"></i> 9</span>
-                                <span><i class="fas fa-comment"></i> 4</span>
                             </div>
                         </article>
 
@@ -288,7 +280,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 234</span>
                                 <span><i class="fas fa-heart"></i> 18</span>
-                                <span><i class="fas fa-comment"></i> 7</span>
                             </div>
                         </article>
 
@@ -304,7 +295,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 856</span>
                                 <span><i class="fas fa-heart"></i> 67</span>
-                                <span><i class="fas fa-comment"></i> 18</span>
                             </div>
                         </article>
 
@@ -320,7 +310,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 1,254</span>
                                 <span><i class="fas fa-heart"></i> 89</span>
-                                <span><i class="fas fa-comment"></i> 23</span>
                             </div>
                         </article>
 
@@ -336,7 +325,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 2,156</span>
                                 <span><i class="fas fa-heart"></i> 147</span>
-                                <span><i class="fas fa-comment"></i> 45</span>
                             </div>
                         </article>
 
@@ -352,7 +340,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 1,876</span>
                                 <span><i class="fas fa-heart"></i> 125</span>
-                                <span><i class="fas fa-comment"></i> 34</span>
                             </div>
                         </article>
 
@@ -368,7 +355,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 3,245</span>
                                 <span><i class="fas fa-heart"></i> 198</span>
-                                <span><i class="fas fa-comment"></i> 67</span>
                             </div>
                         </article>
 
@@ -384,7 +370,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 2,687</span>
                                 <span><i class="fas fa-heart"></i> 156</span>
-                                <span><i class="fas fa-comment"></i> 52</span>
                             </div>
                         </article>
 
@@ -400,7 +385,6 @@ app.get('/column', (c) => {
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 4,123</span>
                                 <span><i class="fas fa-heart"></i> 267</span>
-                                <span><i class="fas fa-comment"></i> 89</span>
                             </div>
                         </article>
                     </div>
@@ -3520,7 +3504,7 @@ app.get('/column/jeonju-home-care-online-marketing', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'jeonju-home-care-online-marketing',
     id: 16,
-    title: '전주방문요양 홍보, 온라인 안 하시면 수급자가 경쟁 센터로 넘어가고 있습니다',
+    title: '전주방문요양 홍보, 온라인마케팅 안 하시면 수급자가 경쟁 센터로 넘어갑니다',
     description: '전주 지역 방문요양센터 원장님께 드리는 현실적인 조언. 보호자들은 이미 네이버로 센터를 비교하고 있습니다. 입소문만으로는 부족한 시대, 전주방문요양 온라인 홍보 전략과 실제 성공 사례를 확인하세요.',
     category: '지역 마케팅',
     date: '2026.04.10',
@@ -3743,11 +3727,11 @@ app.get('/column/jeonju-home-care-online-marketing', (c) => {
       <p><strong>좋은 센터는 알려져야 합니다.</strong> 알려지지 않으면, 그 돌봄을 받을 수 있었던 어르신과 보호자가 다른 곳을 선택하게 됩니다.</p>
 
       <!-- 최종 CTA -->
-      <div style="background:linear-gradient(135deg,#1d4ed8,#2563eb);padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#fff;">
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
         <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">지금 무료 진단으로 우리 센터의 온라인 현황을 확인하세요</p>
-        <p style="opacity:0.9;margin-bottom:24px;">전주 지역 검색 노출 상황과 경쟁 센터 분석, 맞춤 홍보 방향을 솔직하게 안내해 드립니다.</p>
-        <a href="/#contact" style="display:inline-block;background:#fff;color:#1d4ed8;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
-        <p style="font-size:0.85rem;opacity:0.75;margin-top:16px;">상담받으신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+        <p style="color:#374151;margin-bottom:24px;">전주 지역 검색 노출 상황과 경쟁 센터 분석, 맞춤 홍보 방향을 솔직하게 안내해 드립니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">상담받으신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
       </div>
 
       <p style="text-align:center;color:#6b7280;margin-top:16px;">원장님의 좋은 센터가 보호자에게 제대로 알려지는 그날까지, 케어넥 마케팅이 함께하겠습니다. 💙</p>
@@ -3989,11 +3973,11 @@ app.get('/column/why-some-centers-get-inquiries', (c) => {
       <p>케어넥 마케팅에게 이 일은 단순한 광고 대행이 아닙니다. 저희는 요양보호사 교육원을 직접 운영하며 이 업계를 경험했습니다. 좋은 서비스를 제공하는데 알려지지 않아 안타까운 원장님의 마음, 충분히 압니다.</p>
 
       <!-- 최종 CTA -->
-      <div style="background:linear-gradient(135deg,#1d4ed8,#2563eb);padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#fff;">
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
         <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">지금 바로 무료 상담을 신청하세요</p>
-        <p style="opacity:0.9;margin-bottom:24px;">현재 검색 노출 상황과 우리 센터에 맞는 마케팅 방향을 솔직하게 말씀드리겠습니다.</p>
-        <a href="/#contact" style="display:inline-block;background:#fff;color:#1d4ed8;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
-        <p style="font-size:0.85rem;opacity:0.75;margin-top:16px;">상담받으신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+        <p style="color:#374151;margin-bottom:24px;">현재 검색 노출 상황과 우리 센터에 맞는 마케팅 방향을 솔직하게 말씀드리겠습니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">상담받으신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
       </div>
 
       <p style="text-align:center;color:#6b7280;margin-top:16px;">원장님의 센터가 보호자에게 '발견'되고 '선택'받는 그날까지, 케어넥 마케팅이 함께하겠습니다. 💙</p>
@@ -4544,7 +4528,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
         
         function loadRelatedArticles(currentId) {
             const articles = [
-                { id: 16, title: "전주방문요양 홍보, 온라인 안 하시면 수급자가 경쟁 센터로 넘어가고 있습니다", category: "지역 마케팅", slug: "jeonju-home-care-online-marketing" },
+                { id: 16, title: "전주방문요양 홍보, 온라인마케팅 안 하시면 수급자가 경쟁 센터로 넘어갑니다", category: "지역 마케팅", slug: "jeonju-home-care-online-marketing" },
                 { id: 15, title: "방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?", category: "마케팅 전략", slug: "why-some-centers-get-inquiries" },
                 { id: 14, title: "방문요양센터 홍보, 소개만 기다리다간 뒤처집니다", category: "온라인 마케팅", slug: "home-care-online-marketing-guide" },
                 { id: 13, title: "용인방문요양 홍보, 미루면 경쟁센터에 수급자 뺏기는 이유", category: "지역 마케팅", slug: "yongin-blog-marketing-secret" },
