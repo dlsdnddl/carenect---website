@@ -143,6 +143,23 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 새 칼럼: 전주방문요양 홍보, 온라인 안 하면 수급자를 뺏깁니다 -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/jeonju-home-care-online-marketing'">
+                            <div class="column-meta">
+                                <span class="column-category">지역 마케팅</span>
+                                <span class="column-date">2026.04.10</span>
+                            </div>
+                            <h3>전주방문요양 홍보, 온라인 안 하시면 수급자가 경쟁 센터로 넘어가고 있습니다</h3>
+                            <p class="column-excerpt">
+                                입소문만으로 운영하시는 전주방문요양센터 원장님께 드리는 현실적인 조언. 보호자들은 이미 네이버로 센터를 비교하고 있습니다. 온라인 홍보를 시작하지 않은 오늘이, 경쟁 센터에게 유리한 시간이 되고 있습니다.
+                            </p>
+                            <div class="column-stats">
+                                <span><i class="fas fa-eye"></i> 1,500</span>
+                                <span><i class="fas fa-heart"></i> 116</span>
+                                <span><i class="fas fa-comment"></i> 0</span>
+                            </div>
+                        </article>
+
                         <!-- 새 칼럼: 방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까? -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/why-some-centers-get-inquiries'">
                             <div class="column-meta">
@@ -626,6 +643,12 @@ app.get('/sitemap.xml', (c) => {
     <url>
         <loc>https://carenect.kr/column/yongin-blog-marketing-secret</loc>
         <lastmod>2026-01-21</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://carenect.kr/column/jeonju-home-care-online-marketing</loc>
+        <lastmod>2026-04-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -3492,6 +3515,246 @@ app.get('/column/yongin-blog-marketing-secret', (c) => {
   }))
 })
 
+// 새 칼럼: 전주방문요양 홍보, 온라인 안 하면 수급자를 뺏깁니다
+app.get('/column/jeonju-home-care-online-marketing', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'jeonju-home-care-online-marketing',
+    id: 16,
+    title: '전주방문요양 홍보, 온라인 안 하시면 수급자가 경쟁 센터로 넘어가고 있습니다',
+    description: '전주 지역 방문요양센터 원장님께 드리는 현실적인 조언. 보호자들은 이미 네이버로 센터를 비교하고 있습니다. 입소문만으로는 부족한 시대, 전주방문요양 온라인 홍보 전략과 실제 성공 사례를 확인하세요.',
+    category: '지역 마케팅',
+    date: '2026.04.10',
+    keywords: ['전주방문요양', '전주방문요양센터', '전주방문요양 홍보', '전주방문요양 마케팅', '방문요양 온라인 마케팅', '방문요양 수급자 모집', '전주 방문요양 블로그', '전주 네이버플레이스', '방문요양센터 홍보 방법', '방문요양 온라인광고', '방문요양 블로그 마케팅', '케어넥 마케팅', '방문요양 무료진단', '전북 방문요양 마케팅'],
+    content: `
+      <p style="font-size:1.1rem;color:#374151;line-height:1.9;margin-bottom:24px;">
+        <strong>"입소문이면 충분하지, 굳이 블로그까지 해야 해?"</strong><br>
+        <strong>"어르신들이 인터넷을 보겠어? 온라인 홍보가 효과가 있을까?"</strong><br>
+        <strong>"홍보비 쓸 돈으로 차라리 요양보호사 복지를 높이는 게 낫지 않을까?"</strong>
+      </p>
+
+      <p>전주에서 방문요양센터를 운영하시는 원장님이라면 이런 고민, 한 번쯤 해보셨을 겁니다.</p>
+
+      <p>충분히 이해합니다. 방문요양은 사람과 사람이 만나는 돌봄 서비스니까요. 진심 어린 서비스를 제공하면 자연히 소문이 나고, 그게 가장 강한 홍보라고 믿으셨겠죠.</p>
+
+      <p>그런데 현실은 달라졌습니다. 오늘 이 글 하나로 <strong>전주방문요양 홍보를 온라인으로 해야 하는 이유</strong>, 지금 검색창에서 어떤 경쟁이 벌어지고 있는지, 그리고 원장님 센터가 무엇을 준비해야 하는지 명확하게 짚어드리겠습니다.</p>
+
+      <p>저는 장기요양기관 전문 온라인 마케터로, 다수의 방문요양센터가 수급자를 안정적으로 늘리는 과정을 직접 함께해 왔습니다.</p>
+
+      <!-- 핵심 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 온라인 홍보가 만드는 세 가지 변화</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2.2;">
+          <li>✔ 24시간, 365일 — 보호자가 검색할 때마다 센터가 노출됩니다</li>
+          <li>✔ 원장님의 돌봄 철학과 진정성을 콘텐츠로 직접 전달할 수 있습니다</li>
+          <li>✔ 지인 소개로는 절대 닿지 못하는 새로운 보호자를 만날 수 있습니다</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 전주방문요양 홍보 — 지금 검색창을 직접 열어보세요</h2>
+
+      <p>가장 먼저 확인하셔야 할 것은 <strong>지금 이 순간에도 보호자들이 검색하고 있다</strong>는 사실입니다.</p>
+
+      <p>한번 직접 해보시면 바로 체감하실 수 있습니다. 네이버 검색창에 <strong>'전주방문요양'</strong>을 입력해 보세요.</p>
+
+      <ul style="padding-left:20px;line-height:2.2;margin:20px 0;">
+        <li>상단에 파워링크 광고가 자리를 잡고 있고</li>
+        <li>그 아래로 네이버 플레이스(지도) 결과가 펼쳐지며</li>
+        <li>블로그 글들이 연달아 등장합니다</li>
+      </ul>
+
+      <p>이미 전주 지역 방문요양센터들이 온라인에서 치열하게 경쟁하고 있는 겁니다.</p>
+
+      <p>보호자들의 행동 방식이 완전히 달라졌기 때문입니다. 예전에는 "동네에 좋은 데 없어?"라고 지인에게 물었지만, 지금 40~60대 보호자 세대는 <strong>스마트폰으로 먼저 검색</strong>합니다. 전국에 방문요양 제공 기관이 1만 8천 곳이 넘는 시대 — 보호자들은 검색이라는 필터를 통해 센터를 선별합니다.</p>
+
+      <p style="background:#fef2f2;border-left:4px solid #ef4444;padding:16px 20px;border-radius:8px;font-weight:600;color:#991b1b;margin:20px 0;">
+        온라인에 없는 센터 = 보호자에게 존재하지 않는 센터<br>
+        보호자가 센터를 찾는 그 길목에 우리 간판이 없는 것과 같습니다.
+      </p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 보호자는 이런 과정으로 센터를 고릅니다</h2>
+
+      <p>홍보의 방향을 잡으려면 먼저 <strong>보호자의 의사결정 흐름</strong>을 이해해야 합니다.</p>
+
+      <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:0.95rem;">
+        <thead>
+          <tr style="background:#1d4ed8;color:#fff;">
+            <th style="padding:12px 16px;text-align:left;">단계</th>
+            <th style="padding:12px 16px;text-align:left;">보호자 행동</th>
+            <th style="padding:12px 16px;text-align:left;">센터 대응 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#f8fafc;">
+            <td style="padding:12px 16px;font-weight:600;">① 검색</td>
+            <td style="padding:12px 16px;">'전주방문요양' 네이버 검색</td>
+            <td style="padding:12px 16px;">첫 페이지 노출 확보</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-weight:600;">② 클릭·탐색</td>
+            <td style="padding:12px 16px;">눈에 띄는 글·광고 클릭 후 내용 확인</td>
+            <td style="padding:12px 16px;">클릭을 유도하는 제목과 썸네일</td>
+          </tr>
+          <tr style="background:#f8fafc;">
+            <td style="padding:12px 16px;font-weight:600;">③ 판단</td>
+            <td style="padding:12px 16px;">센터장 인사말·서비스 철학·전문성 확인</td>
+            <td style="padding:12px 16px;">신뢰를 쌓는 진정성 있는 콘텐츠</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-weight:600;">④ 추리기</td>
+            <td style="padding:12px 16px;">2~3곳으로 후보 압축</td>
+            <td style="padding:12px 16px;">경쟁 센터보다 더 깊은 정보 제공</td>
+          </tr>
+          <tr style="background:#f8fafc;">
+            <td style="padding:12px 16px;font-weight:600;">⑤ 상담 전화</td>
+            <td style="padding:12px 16px;">가장 신뢰 가는 곳에 전화</td>
+            <td style="padding:12px 16px;">전화번호·플레이스 정보 최신화</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>실제로 블로그와 네이버 플레이스를 꾸준히 운영한 센터가 <strong>6개월 만에 수급자 70명 이상을 유치하고 2호점 오픈까지 준비</strong>한 사례가 있습니다. 이것이 방문요양 온라인 홍보의 실질적인 힘입니다.</p>
+
+      <p style="background:#fef2f2;border-left:4px solid #ef4444;padding:16px 20px;border-radius:8px;font-weight:600;color:#991b1b;margin:20px 0;">
+        온라인에서 우리 센터를 제대로 보여주지 않으면, 보호자의 선택지에 처음부터 들어가지 못합니다.
+      </p>
+
+      <!-- CTA 1: 무료 마케팅 진단 -->
+      <div style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);padding:28px 32px;border-radius:14px;margin:36px 0;text-align:center;border:1px solid #bae6fd;">
+        <p style="font-weight:700;color:#0369a1;font-size:1.1rem;margin-bottom:10px;">💡 우리 센터가 전주 검색에서 어떻게 보이는지 궁금하신가요?</p>
+        <p style="color:#374151;margin-bottom:20px;">현재 노출 현황과 경쟁 센터 분석을 <strong>무료로 진단</strong>해드립니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:14px 36px;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem;">🔍 무료 마케팅 진단 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:12px;">신청하신다고 반드시 진행하셔야 하는 건 아닙니다. 궁금한 점만 여쭤보셔도 됩니다.</p>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. "입소문만으로 충분하다"는 이제 위험한 착각입니다</h2>
+
+      <p>오프라인 입소문이 중요하지 않다는 말이 아닙니다.</p>
+
+      <p>방문요양의 특성상 지역 신뢰와 입소문은 여전히 강력합니다. 문제는 <strong>입소문'만'으로 성장할 수 있는 시대가 끝났다</strong>는 점입니다.</p>
+
+      <p>이유는 분명합니다. 이제 60대 어르신의 스마트폰 사용률이 95%를 넘었고, 입소문을 들은 보호자조차 <strong>전화하기 전에 먼저 검색창을 엽니다.</strong></p>
+
+      <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:0.95rem;">
+        <thead>
+          <tr style="background:#6b7280;color:#fff;">
+            <th style="padding:12px 16px;text-align:left;">상황</th>
+            <th style="padding:12px 16px;text-align:left;">온라인 정보 없을 때</th>
+            <th style="padding:12px 16px;text-align:left;">온라인 정보 잘 갖춰진 경우</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fef2f2;">
+            <td style="padding:12px 16px;font-weight:600;">입소문 후 검색</td>
+            <td style="padding:12px 16px;">정보 없음 → 불안감 → 다른 센터 선택</td>
+            <td style="padding:12px 16px;">블로그·플레이스 확인 → 신뢰 상승 → 전화</td>
+          </tr>
+          <tr style="background:#f0fdf4;">
+            <td style="padding:12px 16px;font-weight:600;">신규 보호자 검색</td>
+            <td style="padding:12px 16px;">검색 결과에 없음 → 기회 자체가 없음</td>
+            <td style="padding:12px 16px;">첫 페이지 노출 → 클릭 → 상담 전화</td>
+          </tr>
+          <tr style="background:#fef2f2;">
+            <td style="padding:12px 16px;font-weight:600;">소개 예정자 확인</td>
+            <td style="padding:12px 16px;">아무것도 안 나옴 → 소개 의지 약해짐</td>
+            <td style="padding:12px 16px;">콘텐츠 확인 → "역시 좋은 곳이네" → 적극 소개</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>전주방문요양 마케팅은 입소문을 밀어내는 것이 아닙니다. <strong>입소문의 효과를 두 배, 세 배로 증폭시키는 장치</strong>입니다.</p>
+
+      <!-- 온라인 홍보 효과 박스 -->
+      <div style="background:linear-gradient(135deg,#fefce8,#fef9c3);border-left:4px solid #eab308;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#713f12;margin-bottom:12px;">🏆 온라인 홍보가 만드는 실질적인 변화</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2.2;color:#374151;">
+          <li>• 검색 첫 페이지 노출 → 신규 보호자 문의 지속 증가</li>
+          <li>• 블로그 콘텐츠 → 센터 철학과 전문성 전달, 신뢰 자동 형성</li>
+          <li>• 네이버 플레이스 최적화 → 위치·연락처·후기를 한눈에 제공</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 지금 시작하지 않으면 3개월 뒤 격차가 벌어집니다</h2>
+
+      <p>가장 중요한 것은 <strong>'타이밍'</strong>입니다.</p>
+
+      <p>방문요양 업계는 아직 온라인 마케팅을 본격적으로 활용하지 않는 센터가 많습니다. 지금 시작하면 상대적으로 빠르게 상위 노출을 확보할 수 있습니다. 꾸준히 블로그를 운영하면 <strong>1~2개월 안에 검색 결과 상단에 오르기 시작한다</strong>는 실전 데이터가 있습니다.</p>
+
+      <p>하지만 이 기회의 창은 점점 좁아지고 있습니다. 전주 지역만 봐도 파워링크를 걸고, 블로그를 쌓고, 플레이스를 정비하는 센터들이 늘고 있습니다. 경쟁 센터들이 온라인에서 자리를 굳히고 나면, 그 뒤를 따라잡는 데는 몇 배의 시간과 비용이 들어갑니다.</p>
+
+      <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:0.95rem;">
+        <thead>
+          <tr style="background:#1d4ed8;color:#fff;">
+            <th style="padding:12px 16px;text-align:left;">시작 시점</th>
+            <th style="padding:12px 16px;text-align:left;">노출 시작 예상</th>
+            <th style="padding:12px 16px;text-align:left;">경쟁 환경</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#f0fdf4;">
+            <td style="padding:12px 16px;font-weight:600;color:#166534;">지금 바로</td>
+            <td style="padding:12px 16px;">1~2개월 후</td>
+            <td style="padding:12px 16px;">아직 경쟁 여유 있음, 선점 가능</td>
+          </tr>
+          <tr style="background:#fef9c3;">
+            <td style="padding:12px 16px;font-weight:600;color:#854d0e;">3개월 후</td>
+            <td style="padding:12px 16px;">4~5개월 후</td>
+            <td style="padding:12px 16px;">경쟁 센터가 상위 자리 점령 시작</td>
+          </tr>
+          <tr style="background:#fef2f2;">
+            <td style="padding:12px 16px;font-weight:600;color:#991b1b;">6개월 후</td>
+            <td style="padding:12px 16px;">8개월 이상</td>
+            <td style="padding:12px 16px;">경쟁 센터 밀어내기 — 비용·시간 2~3배</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>콘텐츠는 쌓일수록 힘이 됩니다. 3개월 뒤 전주 검색 결과를 장악하고 있는 센터가 될지, 아직 시작도 못하고 있을지 — 그 차이는 오늘의 결정에서 갈립니다.</p>
+
+      <!-- CTA 2: 무료 상담 -->
+      <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);padding:28px 32px;border-radius:14px;margin:36px 0;text-align:center;border:1px solid #bbf7d0;">
+        <p style="font-weight:700;color:#166534;font-size:1.1rem;margin-bottom:10px;">📞 전주 지역 맞춤 온라인 홍보 전략이 궁금하신가요?</p>
+        <p style="color:#374151;margin-bottom:20px;">센터 현황을 먼저 파악하고, 가장 효과적인 방향을 <strong>무료 상담</strong>으로 안내해 드립니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;padding:14px 36px;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem;">💬 무료 상담 신청하기 →</a>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 좋은 센터는 반드시 알려져야 합니다</h2>
+
+      <p>오늘 핵심을 정리하면 이렇습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.4;margin:20px 0;">
+        <li>✅ 보호자들은 이미 <strong>온라인에서 센터를 검색하고, 비교하고, 선택</strong>하고 있습니다.</li>
+        <li>✅ 입소문만으로는 그 선택지에 들어가기 어렵습니다.</li>
+        <li>✅ 경쟁은 지금 이 순간에도 치열해지고 있습니다.</li>
+        <li>✅ 지금 시작하는 센터가 <strong>3개월 뒤 전주 검색 상위</strong>를 차지합니다.</li>
+      </ul>
+
+      <p>전주방문요양 홍보는 단순히 광고를 하자는 이야기가 아닙니다. 원장님이 가지고 계신 돌봄 철학, 요양보호사 선생님들의 진심, 센터의 따뜻한 분위기 — 이런 가치들을 온라인을 통해 보호자에게 전달하자는 것입니다.</p>
+
+      <p><strong>좋은 센터는 알려져야 합니다.</strong> 알려지지 않으면, 그 돌봄을 받을 수 있었던 어르신과 보호자가 다른 곳을 선택하게 됩니다.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:linear-gradient(135deg,#1d4ed8,#2563eb);padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#fff;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">지금 무료 진단으로 우리 센터의 온라인 현황을 확인하세요</p>
+        <p style="opacity:0.9;margin-bottom:24px;">전주 지역 검색 노출 상황과 경쟁 센터 분석, 맞춤 홍보 방향을 솔직하게 안내해 드립니다.</p>
+        <a href="/#contact" style="display:inline-block;background:#fff;color:#1d4ed8;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;opacity:0.75;margin-top:16px;">상담받으신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">원장님의 좋은 센터가 보호자에게 제대로 알려지는 그날까지, 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 // 새 칼럼: 방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?
 app.get('/column/why-some-centers-get-inquiries', (c) => {
   return c.html(getColumnPageHTML({
@@ -4281,6 +4544,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
         
         function loadRelatedArticles(currentId) {
             const articles = [
+                { id: 16, title: "전주방문요양 홍보, 온라인 안 하시면 수급자가 경쟁 센터로 넘어가고 있습니다", category: "지역 마케팅", slug: "jeonju-home-care-online-marketing" },
                 { id: 15, title: "방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?", category: "마케팅 전략", slug: "why-some-centers-get-inquiries" },
                 { id: 14, title: "방문요양센터 홍보, 소개만 기다리다간 뒤처집니다", category: "온라인 마케팅", slug: "home-care-online-marketing-guide" },
                 { id: 13, title: "용인방문요양 홍보, 미루면 경쟁센터에 수급자 뺏기는 이유", category: "지역 마케팅", slug: "yongin-blog-marketing-secret" },
