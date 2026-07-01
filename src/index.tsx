@@ -58,6 +58,14 @@ app.get('/column', (c) => {
         <meta name="keywords" content="방문요양 마케팅 칼럼, 요양원 홍보 노하우, 실버산업 마케팅 전략, 케어넥 마케팅 칼럼, 방문요양 성공사례">
         <meta name="theme-color" content="#3182f6">
         
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+        <link rel="manifest" href="/static/site.webmanifest">
+        <meta name="msapplication-TileColor" content="#3182f6">
+        <meta name="theme-color" content="#3182f6">
+        
         ${getAnalyticsScripts()}
         
         <!-- Fonts -->
@@ -4292,8 +4300,15 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
         <meta name="author" content="케어넥 마케팅">
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
         <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-        <meta name="google-site-verification" content="your-google-verification-code-here">
+        <meta name="google-site-verification" content="g7bAcvJ2LXQWjFrGaAYylorVcYD4u2rgHXZjCD6XoFY">
         <link rel="canonical" href="https://carenect.kr/column/${slug}">
+        
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+        <link rel="manifest" href="/static/site.webmanifest">
+        <meta name="msapplication-TileColor" content="#3182f6">
         
         <!-- Open Graph Meta Tags -->
         <meta property="og:title" content="${title}">
@@ -4583,6 +4598,13 @@ app.get('/', (c) => {
         <meta name="author" content="케어넥 마케팅">
         <meta name="theme-color" content="#3182f6">
         
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+        <link rel="manifest" href="/static/site.webmanifest">
+        <meta name="msapplication-TileColor" content="#3182f6">
+        
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://carenect.kr">
@@ -4665,6 +4687,27 @@ app.get('/', (c) => {
                 }
               }
             ]
+          }
+        }
+        </script>
+        
+        <!-- WebSite 스키마: 구글 검색 결과에 한글 사이트명 표시 -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "케어넥 마케팅",
+          "alternateName": ["CareNect", "케어넥"],
+          "url": "https://carenect.kr",
+          "description": "방문요양, 주간보호, 요양원 등 실버산업 전문 마케팅",
+          "inLanguage": "ko-KR",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://carenect.kr/column?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
           }
         }
         </script>
