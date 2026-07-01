@@ -151,6 +151,22 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 새 칼럼 ID:17: 방문요양 마케팅 흐름 변화 2026 -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-marketing-trend-2026'">
+                            <div class="column-meta">
+                                <span class="column-category">마케팅 전략</span>
+                                <span class="column-date">2026.05.26</span>
+                            </div>
+                            <h3>방문요양 마케팅, 이제는 이렇게 흐름이 바뀌었습니다. 놓치면 뒤처집니다.</h3>
+                            <p class="column-excerpt">
+                                2026년 네이버 검색은 키워드 반복이 아닌 AI 신뢰도 평가로 바뀌었습니다. "잘하는 곳", "믿을만한 곳" 검색에서 선택받는 센터의 조건, 14년 경력 전문가가 현장에서 느끼는 변화를 솔직하게 전합니다.
+                            </p>
+                            <div class="column-stats">
+                                <span><i class="fas fa-eye"></i> 312</span>
+                                <span><i class="fas fa-heart"></i> 47</span>
+                            </div>
+                        </article>
+
                         <!-- 새 칼럼: 전주방문요양 홍보, 온라인 안 하면 수급자를 뺏깁니다 -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/jeonju-home-care-online-marketing'">
                             <div class="column-meta">
@@ -635,6 +651,12 @@ app.get('/sitemap.xml', (c) => {
     <url>
         <loc>https://carenect.kr/column/yongin-blog-marketing-secret</loc>
         <lastmod>2026-01-21</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://carenect.kr/column/home-care-marketing-trend-2026</loc>
+        <lastmod>2026-05-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -3747,6 +3769,229 @@ app.get('/column/jeonju-home-care-online-marketing', (c) => {
   }))
 })
 
+// 새 칼럼 ID:17: 방문요양 마케팅, 이제는 이렇게 흐름이 바뀌었습니다
+app.get('/column/home-care-marketing-trend-2026', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'home-care-marketing-trend-2026',
+    id: 17,
+    title: '방문요양 마케팅, 이제는 이렇게 흐름이 바뀌었습니다. 놓치면 뒤처집니다.',
+    description: '2026년 방문요양 마케팅의 흐름이 바뀌었습니다. 키워드 반복은 이제 통하지 않습니다. AI 기반 신뢰도 평가 시대, 보호자가 "잘하는 곳"을 검색할 때 선택받는 센터의 조건을 14년 경력 전문가가 솔직하게 분석합니다.',
+    category: '마케팅 전략',
+    date: '2026.05.26',
+    keywords: ['방문요양 마케팅', '방문요양 마케팅 트렌드', '방문요양 검색 변화', '네이버 AI 검색', '방문요양 복합키워드', '방문요양 신뢰 콘텐츠', '방문요양 상위노출', '방문요양 잘하는곳', '방문요양 믿을만한곳', '방문요양센터 홍보', '케어넥 마케팅', '방문요양 무료상담', '방문요양 수급자 모집', '방문요양 블로그 마케팅'],
+    content: `
+      <p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+        <strong>"블로그를 꾸준히 쓰는데도 예전 같지 않습니다."</strong><br>
+        <strong>"키워드만 잘 넣으면 되는 거 아닌가요?"</strong><br>
+        <strong>"왜 우리 센터는 검색이 안 될까요?"</strong>
+      </p>
+
+      <p>원장님, 최근 이런 고민을 하고 계신다면 혼자만의 문제가 아닙니다.</p>
+
+      <p>솔직하게 말씀드리겠습니다. <strong>2026년, 방문요양 마케팅의 흐름이 완전히 달라졌습니다.</strong></p>
+
+      <p>예전처럼 '방문요양'이라는 키워드를 글 안에 반복해서 넣고, 글자 수를 채우는 방식으로는 더 이상 상위 노출이 되지 않습니다. 검색 환경 자체가 근본적으로 바뀌었기 때문입니다.</p>
+
+      <p>오늘은 실제 현장에서 느끼는 변화, 그리고 지금부터 반드시 준비해야 할 방향을 말씀드리겠습니다.</p>
+
+      <!-- 케어넥 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
+          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
+          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 2026년, 네이버 검색이 이렇게 바뀌었습니다</h2>
+
+      <p>방문요양센터 홍보를 고민하신다면, 먼저 <strong>지금 검색이 어떻게 작동하는지</strong> 이해하셔야 합니다.</p>
+
+      <p>가장 큰 변화는 <strong>AI 기반 신뢰도 평가</strong>의 등장입니다. 정보성 검색어를 입력하면 상단에 AI가 요약한 정보가 먼저 뜨고, 그 아래로 블로그와 지식iN이 이어지는 구조입니다.</p>
+
+      <p>핵심은 여기 있습니다. 네이버 AI는 이제 이걸 판단합니다.</p>
+
+      <div style="background:#f8fafc;border-radius:12px;padding:24px 28px;margin:24px 0;border:1px solid #e5e7eb;">
+        <p style="font-weight:700;color:#374151;margin-bottom:12px;">AI가 콘텐츠를 평가하는 기준</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2.2;color:#4b5563;">
+          <li>🔍 <strong>"이 글이 진짜 도움이 되는가?"</strong></li>
+          <li>🏢 <strong>"이 센터가 정말 믿을 만한 곳인가?"</strong></li>
+          <li>📋 <strong>"이 정보가 실제 경험에서 나온 것인가?"</strong></li>
+        </ul>
+      </div>
+
+      <p>단순히 키워드를 많이 넣은 글은 오히려 <strong>역효과</strong>가 납니다. AI가 저품질 글을 걸러내고, 진짜 전문성과 신뢰가 느껴지는 콘텐츠만 위로 올리는 방향으로 바뀌었기 때문입니다.</p>
+
+      <p style="background:#fef2f2;border-left:4px solid #ef4444;padding:16px 20px;border-radius:8px;font-weight:600;color:#991b1b;margin:20px 0;">
+        예전 방식 그대로 하면, 지금 시대에는 오히려 손해입니다.
+      </p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. '키워드'보다 '질문'을 준비해야 합니다</h2>
+
+      <p>예전에는 이런 단순 키워드만 잘 잡아도 어느 정도 노출이 됐습니다.</p>
+
+      <div style="background:#f1f5f9;border-radius:10px;padding:20px 24px;margin:20px 0;font-family:monospace;color:#374151;line-height:2;">
+        "방문요양" / "방문요양센터" / "OO 방문요양"
+      </div>
+
+      <p>하지만 지금 보호자들은 이렇게 검색하지 않습니다. 자신의 상황을 그대로 검색창에 입력합니다.</p>
+
+      <div style="background:#eff6ff;border-radius:10px;padding:20px 24px;margin:20px 0;line-height:2.2;color:#1e40af;">
+        💬 "수원 방문요양 잘하는 곳"<br>
+        💬 "부모님 방문요양 믿을 만한 곳"<br>
+        💬 "장기요양등급 받으면 방문요양 가능한가요"<br>
+        💬 "방문요양센터 선택 기준"
+      </div>
+
+      <p>검색이 점점 <strong>'대화형'</strong>으로 바뀌고 있습니다. 보호자들이 더 똑똑해졌고, 단순히 센터 목록을 보는 것이 아니라 <strong>"여기가 정말 좋은 곳인지"</strong> 직접 확인하려 합니다.</p>
+
+      <p>저희가 관리하는 방문요양센터들에서도 실제로 이런 변화가 나타나고 있습니다.</p>
+
+      <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:0.95rem;">
+        <thead>
+          <tr style="background:#1d4ed8;color:#fff;">
+            <th style="padding:12px 16px;text-align:left;">예전 유입 키워드</th>
+            <th style="padding:12px 16px;text-align:left;">최근 유입 키워드</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#f8fafc;">
+            <td style="padding:12px 16px;">○○ 방문요양</td>
+            <td style="padding:12px 16px;color:#1d4ed8;font-weight:600;">○○ 방문요양 잘하는 곳</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;">방문요양 비용</td>
+            <td style="padding:12px 16px;color:#1d4ed8;font-weight:600;">○○ 방문요양 믿을 만한 곳</td>
+          </tr>
+          <tr style="background:#f8fafc;">
+            <td style="padding:12px 16px;">방문요양센터</td>
+            <td style="padding:12px 16px;color:#1d4ed8;font-weight:600;">방문요양센터 추천 후기</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>이 변화를 만들어낸 건 단순히 키워드를 많이 넣어서가 아닙니다. 센터의 운영 철학, 서비스 특징, 실제 돌봄 사례, 상담 과정을 꾸준히 콘텐츠로 축적했기 때문입니다.</p>
+
+      <!-- 중간 CTA -->
+      <div style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);padding:28px 32px;border-radius:14px;margin:36px 0;text-align:center;border:1px solid #bae6fd;">
+        <p style="font-weight:700;color:#0369a1;font-size:1.1rem;margin-bottom:10px;">💡 우리 센터는 지금 어떤 키워드로 검색되고 있을까요?</p>
+        <p style="color:#374151;margin-bottom:20px;">현재 노출 현황과 경쟁 센터 분석을 <strong>무료로 진단</strong>해드립니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:14px 36px;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem;">🔍 무료 진단 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:12px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 상위 노출되는 센터의 3가지 공통점</h2>
+
+      <p>"그럼 어떻게 해야 하나요?" 많은 원장님들이 이렇게 물으십니다. AI 시대가 되면서 오히려 콘텐츠의 본질은 더 단순해졌습니다.</p>
+
+      <p><strong>첫째, 실제 경험이 담긴 콘텐츠입니다.</strong></p>
+      <p>센터 소개 홍보 문구보다 이런 글이 훨씬 효과적입니다.</p>
+      <div style="background:#f8fafc;border-left:4px solid #6b7280;padding:16px 20px;border-radius:8px;margin:16px 0;color:#374151;line-height:1.9;font-style:italic;">
+        "저희 센터에서 3년간 OO 어르신을 케어하며 느낀 것은..."<br>
+        "보호자분들이 가장 많이 물어보시는 건 요양등급 신청 방법입니다..."<br>
+        "방문요양은 언제 신청하는 게 좋을까요? 저희가 자주 받는 질문입니다."
+      </div>
+      <p>보호자가 궁금해하는 내용을 직접 답변하는 방식이, AI도 보호자도 모두 신뢰하는 콘텐츠가 됩니다.</p>
+
+      <p><strong>둘째, 지역성을 자연스럽게 보여줘야 합니다.</strong></p>
+      <p>'부천 방문요양', '분당 방문요양' 같은 키워드를 억지로 반복하는 것이 아니라, 해당 지역에서 어떤 서비스를 제공하고 어떤 사례가 있었는지를 자연스럽게 담아야 합니다.</p>
+
+      <p><strong>셋째, 꾸준함이 가장 큰 경쟁력입니다.</strong></p>
+
+      <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:0.95rem;">
+        <thead>
+          <tr style="background:#1d4ed8;color:#fff;">
+            <th style="padding:12px 16px;text-align:left;">시작 시점</th>
+            <th style="padding:12px 16px;text-align:left;">효과 시작 시기</th>
+            <th style="padding:12px 16px;text-align:left;">경쟁 상황</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#f0fdf4;">
+            <td style="padding:12px 16px;font-weight:600;color:#166534;">지금 시작</td>
+            <td style="padding:12px 16px;">3개월 후</td>
+            <td style="padding:12px 16px;">경쟁 센터보다 빠른 선점</td>
+          </tr>
+          <tr style="background:#fef9c3;">
+            <td style="padding:12px 16px;font-weight:600;color:#854d0e;">3개월 후 시작</td>
+            <td style="padding:12px 16px;">6개월 후에야 효과</td>
+            <td style="padding:12px 16px;">경쟁 센터가 이미 상위 점령</td>
+          </tr>
+          <tr style="background:#fef2f2;">
+            <td style="padding:12px 16px;font-weight:600;color:#991b1b;">6개월 후 시작</td>
+            <td style="padding:12px 16px;">1년 후에야 효과</td>
+            <td style="padding:12px 16px;">경쟁 센터 밀어내기 2~3배 비용</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>블로그 마케팅은 광고처럼 오늘 올리고 내일 결과가 나오는 구조가 아닙니다. <strong>6개월, 1년 동안 축적된 콘텐츠가 광고비 없이도 지속적으로 문의를 만들어냅니다.</strong></p>
+
+      <!-- 케어넥 신뢰 박스 -->
+      <div style="background:linear-gradient(135deg,#fefce8,#fef9c3);border-left:4px solid #eab308;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#713f12;margin-bottom:12px;">🏆 케어넥 마케팅이 신뢰받는 이유</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;color:#374151;">
+          <li>• 마케팅 14년 경력의 검증된 노하우</li>
+          <li>• 요양보호사 교육원 운영 출신 — 업계를 아는 마케터</li>
+          <li>• 실제 성과: 6개월 만에 수급자 70명+, 2호점 확장 준비</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 지금 움직이지 않으면 뒤처지는 이유</h2>
+
+      <p>원장님, 솔직하게 말씀드릴게요.</p>
+
+      <p>알고리즘이 바뀌었다는 건 사실 <strong>새로운 기회</strong>이기도 합니다. 예전 방식으로 상위를 차지하고 있던 센터들도 지금은 흔들리고 있습니다.</p>
+
+      <p>반대로 지금 제대로 된 콘텐츠를 쌓기 시작하면, 신뢰도 높은 새 콘텐츠가 기존 글을 밀어내고 올라갈 수 있습니다.</p>
+
+      <p>그리고 방문요양은 일반적인 소비재와 다릅니다. 오늘 검색했다고 오늘 바로 계약하는 경우보다, <strong>몇 주, 몇 달 뒤 부모님 상황이 달라졌을 때 다시 검색하는 경우</strong>가 훨씬 많습니다.</p>
+
+      <p>그래서 지금 당장 문의가 오지 않더라도 온라인에서 꾸준히 보이고, 신뢰를 주는 콘텐츠를 발행하는 것이 무엇보다 중요합니다. <strong>정말 방문요양이 필요한 순간이 왔을 때, 검색 결과에서 다시 만나게 된 우리 센터를 더 신뢰하게 됩니다.</strong></p>
+
+      <p style="background:#f0fdf4;border-left:4px solid #22c55e;padding:16px 20px;border-radius:8px;font-weight:600;color:#166534;margin:20px 0;">
+        6개월 후, 보호자가 "OO동 방문요양 믿을만한 곳"을 검색했을 때, 거기에 우리 센터가 있느냐 없느냐 — 그 차이가 수급자 모집의 차이로 직결됩니다.
+      </p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: '검색되는 센터'가 아닌 '추천받는 센터'가 목표입니다</h2>
+
+      <p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.4;margin:20px 0;">
+        <li>✅ 2026년 검색은 키워드 일치가 아닌 <strong>AI 기반 신뢰도 평가</strong>로 바뀌었습니다.</li>
+        <li>✅ <strong>"잘하는 곳", "믿을만한 곳"</strong> 같은 복합 키워드 검색이 주류가 됐습니다.</li>
+        <li>✅ 상위 노출되려면 <strong>센터 철학·실제 경험·돌봄 사례</strong>가 담긴 콘텐츠가 필요합니다.</li>
+        <li>✅ 신뢰는 하루아침에 쌓이지 않습니다. <strong>꾸준히 쌓인 콘텐츠가 가장 큰 자산</strong>입니다.</li>
+      </ul>
+
+      <p>변화는 이미 시작됐습니다. 지금부터 준비하는 센터와 그렇지 않은 센터의 차이는 앞으로 더 크게 벌어질 것입니다.</p>
+
+      <p>케어넥 마케팅은 이 변화를 누구보다 빠르게 파악하고 대응하고 있습니다. 저희 클라이언트들이 복합 키워드 검색에서 상위 노출되는 이유도 여기에 있습니다.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">우리 센터 검색 현황, 무료로 분석해드립니다</p>
+        <p style="color:#374151;margin-bottom:24px;">바뀐 알고리즘에 맞는 전략을 솔직하게 말씀드리겠습니다.<br>부담 없이 상담 신청해 주세요.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">변화한 시대에서 먼저 움직이는 센터가 기회를 잡습니다. 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 // 새 칼럼: 방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?
 app.get('/column/why-some-centers-get-inquiries', (c) => {
   return c.html(getColumnPageHTML({
@@ -4543,6 +4788,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
         
         function loadRelatedArticles(currentId) {
             const articles = [
+                { id: 17, title: "방문요양 마케팅, 이제는 이렇게 흐름이 바뀌었습니다. 놓치면 뒤처집니다.", category: "마케팅 전략", slug: "home-care-marketing-trend-2026" },
                 { id: 16, title: "전주방문요양 홍보, 온라인마케팅 안 하시면 수급자가 경쟁 센터로 넘어갑니다", category: "지역 마케팅", slug: "jeonju-home-care-online-marketing" },
                 { id: 15, title: "방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?", category: "마케팅 전략", slug: "why-some-centers-get-inquiries" },
                 { id: 14, title: "방문요양센터 홍보, 소개만 기다리다간 뒤처집니다", category: "온라인 마케팅", slug: "home-care-online-marketing-guide" },
