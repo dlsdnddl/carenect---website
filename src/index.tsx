@@ -4766,8 +4766,8 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
         function shareKakao() {
             if (navigator.share) {
                 navigator.share({
-                    title: "${title.replace(/'/g, "\\'")}",
-                    text: "${description.replace(/'/g, "\\'")}",
+                    title: "${title.replace(/'/g, "\\'").replace(/"/g, '\\"')}",
+                    text: "${description.replace(/'/g, "\\'").replace(/"/g, '\\"')}",
                     url: window.location.href
                 });
             } else {
