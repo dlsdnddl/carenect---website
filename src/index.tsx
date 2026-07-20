@@ -847,7 +847,7 @@ app.get('/diagnosis', (c) => {
     }
     .option-btn.selected .option-dot-inner { opacity: 1; }
 
-    /* next btn */
+    /* prev/next btn footer */
     .q-footer {
       position: fixed;
       bottom: 0;
@@ -859,12 +859,30 @@ app.get('/diagnosis', (c) => {
       display: none;
       z-index: 50;
     }
-    .q-footer.visible { display: block; }
-    .btn-next {
-      display: block;
+    .q-footer.visible { display: flex; }
+    .q-footer-inner {
+      display: flex;
+      gap: 10px;
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
+    }
+    .btn-prev {
+      flex: 0 0 auto;
+      width: 52px;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-prev:active { transform: scale(0.97); background: #e5e7eb; }
+    .btn-next {
+      flex: 1;
       background: linear-gradient(135deg, #3182f6, #2563eb);
       color: #fff;
       font-size: 1.05rem;
@@ -875,7 +893,12 @@ app.get('/diagnosis', (c) => {
       cursor: pointer;
       transition: transform 0.15s;
     }
-    .btn-next:active { transform: scale(0.98); }
+    .btn-next:disabled {
+      background: #d1d5db;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-next:active:not(:disabled) { transform: scale(0.98); }
 
     /* ── Result Screen ── */
     .result-wrap {
@@ -1141,6 +1164,7 @@ app.get('/diagnosis', (c) => {
       .intro-title { font-size: 2rem; }
       .q-text { font-size: 1.28rem; }
       .q-footer { padding: 16px 24px; }
+      .btn-prev { width: 58px; padding: 16px; }
       .btn-next { font-size: 1.1rem; padding: 18px; }
     }
   </style>
@@ -1221,9 +1245,12 @@ app.get('/diagnosis', (c) => {
   </div>
 </div>
 
-<!-- Next 버튼 (고정 하단) -->
+<!-- 이전/다음 버튼 (고정 하단) -->
 <div class="q-footer" id="qFooter">
-  <button class="btn-next" id="btnNext">다음 →</button>
+  <div class="q-footer-inner">
+    <button class="btn-prev" id="btnPrev" title="이전 문항">←</button>
+    <button class="btn-next" id="btnNext" disabled>다음 →</button>
+  </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════
@@ -1515,9 +1542,14 @@ function renderQuestion(idx) {
     list.appendChild(btn);
   });
 
-  // 이미 답한 경우 Next 버튼 표시
-  document.getElementById('qFooter').classList.toggle('visible', answers[idx] !== null);
+  // 항상 하단 푸터 표시 (이전 버튼 때문에 항상 보임)
+  document.getElementById('qFooter').classList.add('visible');
+  // 이미 답한 경우 Next 버튼 활성화, 아직 안 답한 경우 비활성화
+  document.getElementById('btnNext').disabled = (answers[idx] === null);
   updateProgress(idx);
+
+  // 이전 버튼: 첫 문항(Q1)이면 숨기기
+  document.getElementById('btnPrev').style.visibility = idx === 0 ? 'hidden' : 'visible';
 
   // 마지막 질문이면 버튼 텍스트 변경
   document.getElementById('btnNext').textContent =
@@ -1530,14 +1562,9 @@ function selectOption(qIdx, score, clickedBtn) {
   // UI 업데이트
   document.querySelectorAll('#optionsList .option-btn').forEach(b => b.classList.remove('selected'));
   clickedBtn.classList.add('selected');
-  // 진행 버튼 표시 (약간의 딜레이로 UX 개선)
-  setTimeout(() => {
-    document.getElementById('qFooter').classList.add('visible');
-    // 자동 진행: 모바일에서 탭하면 바로 넘어가도록 (마지막 질문은 결과로)
-    if (currentQ < 9) {
-      setTimeout(() => goNext(), 350);
-    }
-  }, 150);
+  // 다음 버튼 활성화 (자동 진행 없음 — 사용자가 직접 버튼 클릭)
+  document.getElementById('qFooter').classList.add('visible');
+  document.getElementById('btnNext').disabled = false;
 }
 
 // ── 다음 질문 / 결과 ───────────────────────────────────────────────────────
@@ -1639,6 +1666,15 @@ function renderFeedback() {
   }
 }
 
+// ── 이전 질문 ──────────────────────────────────────────────────────────────
+function goPrev() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion(currentQ);
+    window.scrollTo(0, 0);
+  }
+}
+
 // ── 이벤트 바인딩 ──────────────────────────────────────────────────────────
 document.getElementById('btnStart').addEventListener('click', () => {
   document.getElementById('progressWrap').classList.add('visible');
@@ -1647,6 +1683,7 @@ document.getElementById('btnStart').addEventListener('click', () => {
 });
 
 document.getElementById('btnNext').addEventListener('click', goNext);
+document.getElementById('btnPrev').addEventListener('click', goPrev);
 
 document.getElementById('btnRetry').addEventListener('click', () => {
   currentQ = 0;
@@ -1681,15 +1718,16 @@ document.getElementById('btnLead').addEventListener('click', async () => {
   const grade = GRADES.find(g => total >= g.min && total <= g.max) || GRADES[3];
 
   try {
-    await fetch('/api/contact', {
+    await fetch('/api/diagnosis-lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name,
         phone,
-        email: '',
-        company: center,
-        message: '[자가진단 리포트 요청] 점수: ' + total + '점 / ' + grade.name + ' — ' + center
+        center,
+        score: total,
+        grade: grade.name,
+        answers: answers.map((s, i) => ({ q: QUESTIONS[i].label, score: s }))
       })
     });
   } catch(e) { /* silent */ }
@@ -1888,6 +1926,75 @@ app.post('/api/contact', async (c) => {
       success: false, 
       message: '오류가 발생했습니다. 다시 시도해주세요.' 
     }, 500)
+  }
+})
+
+// ─── 자가진단 정밀리포트 신청 API (무료상담과 별도 시트에 저장) ─────────────
+app.post('/api/diagnosis-lead', async (c) => {
+  try {
+    const body = await c.req.json()
+    const { name, phone, center, score, grade, answers: answerData } = body
+
+    if (!name || !phone) {
+      return c.json({ success: false, message: '성함과 연락처는 필수입니다.' }, 400)
+    }
+
+    const { env } = c;
+
+    // D1에 저장 (diagnosis_leads 테이블)
+    if (env.DB) {
+      await env.DB.prepare(`
+        CREATE TABLE IF NOT EXISTS diagnosis_leads (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL,
+          phone TEXT NOT NULL,
+          center TEXT,
+          score INTEGER,
+          grade TEXT,
+          answers TEXT,
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+      `).run();
+
+      await env.DB.prepare(`
+        INSERT INTO diagnosis_leads (name, phone, center, score, grade, answers)
+        VALUES (?, ?, ?, ?, ?, ?)
+      `).bind(
+        name, phone,
+        center || null,
+        score ?? null,
+        grade || null,
+        answerData ? JSON.stringify(answerData) : null
+      ).run();
+    }
+
+    // 구글 스프레드시트 별도 시트('자가진단')에 저장
+    try {
+      if (env.GOOGLE_SHEETS_URL) {
+        await fetch(env.GOOGLE_SHEETS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sheet: '자가진단',          // Apps Script에서 시트 분기용 필드
+            name,
+            phone,
+            email: '',
+            company: center || '',
+            message: '[자가진단 정밀리포트] ' + score + '점 / ' + grade,
+            score: score ?? '',
+            grade: grade || '',
+            timestamp: new Date().toISOString()
+          })
+        });
+      }
+    } catch (e) {
+      console.log('Diagnosis Google Sheets save failed:', e);
+    }
+
+    return c.json({ success: true, message: '접수되었습니다!' })
+  } catch (error) {
+    console.error('Diagnosis lead error:', error);
+    return c.json({ success: false, message: '오류가 발생했습니다.' }, 500)
   }
 })
 
@@ -6169,6 +6276,41 @@ app.get('/', (c) => {
                                 서비스 자세히 보기
                             </button>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── 자가진단 배너 ── -->
+            <section style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#1d4ed8 100%);padding:36px 20px;position:relative;overflow:hidden;">
+                <!-- 배경 장식 -->
+                <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:rgba(255,255,255,0.04);border-radius:50%;pointer-events:none;"></div>
+                <div style="position:absolute;bottom:-30px;left:-20px;width:140px;height:140px;background:rgba(255,255,255,0.03);border-radius:50%;pointer-events:none;"></div>
+
+                <div style="max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:28px;">
+                    <!-- 왼쪽 텍스트 -->
+                    <div style="flex:1;min-width:240px;">
+                        <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:99px;padding:5px 14px;font-size:0.78rem;font-weight:600;color:#93c5fd;margin-bottom:14px;">
+                            <i class="fas fa-stethoscope" style="font-size:0.75rem;"></i> 무료 1분 진단
+                        </div>
+                        <h2 style="font-size:1.35rem;font-weight:800;color:#fff;line-height:1.4;margin-bottom:10px;word-break:keep-all;">
+                            우리 센터 온라인 경쟁력,<br>
+                            <span style="color:#60a5fa;">지금 몇 점인지 아시나요?</span>
+                        </h2>
+                        <p style="font-size:0.9rem;color:#bfdbfe;line-height:1.65;word-break:keep-all;">
+                            10개 질문, 1분이면 점수 확인 완료.<br>
+                            연락처 없이 바로 무료로 진단해드립니다.
+                        </p>
+                    </div>
+
+                    <!-- 오른쪽 CTA -->
+                    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;">
+                        <a href="/diagnosis" style="display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1d4ed8;font-size:1rem;font-weight:800;padding:16px 28px;border-radius:14px;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,0.25);transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+                            <i class="fas fa-chart-bar"></i>
+                            무료 자가진단 시작하기 →
+                        </a>
+                        <p style="font-size:0.78rem;color:#93c5fd;margin:0;">
+                            <i class="fas fa-lock" style="margin-right:4px;font-size:0.72rem;"></i>가입 없이, 연락처 입력 없이 끝까지 무료
+                        </p>
                     </div>
                 </div>
             </section>
