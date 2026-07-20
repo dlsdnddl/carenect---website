@@ -1654,20 +1654,17 @@ function renderFeedback() {
   // 점수 낮은 순 정렬
   items.sort((a, b) => a.score - b.score);
 
-  const MAX_SHOW = 5;
-  const shown = items.slice(0, MAX_SHOW);
-  const hidden = items.length - shown.length;
-
   const list = document.getElementById('feedbackList');
   list.innerHTML = '';
 
-  if (shown.length === 0) {
+  if (items.length === 0) {
     list.innerHTML = '<p style="color:#6b7280;font-size:0.9rem;text-align:center;padding:16px 0;">모든 항목이 우수합니다! 현재 수준을 유지해 주세요. 👍</p>';
     document.getElementById('feedbackSection').style.display = 'none';
     return;
   }
 
-  shown.forEach(item => {
+  // 전체 항목 표시 (숨기지 않음)
+  items.forEach(item => {
     const card = document.createElement('div');
     card.className = 'feedback-card';
     const isZero = item.score === 0;
@@ -1680,12 +1677,8 @@ function renderFeedback() {
     list.appendChild(card);
   });
 
-  if (hidden > 0) {
-    const more = document.getElementById('feedbackMore');
-    more.style.display = 'block';
-    document.getElementById('feedbackMoreText').textContent =
-      '+ ' + hidden + '개 항목은 정밀 리포트에서 전체 확인 가능합니다.';
-  }
+  // 하단 "정밀 리포트" 유도 문구 숨김
+  document.getElementById('feedbackMore').style.display = 'none';
 }
 
 // ── 이전 질문 ──────────────────────────────────────────────────────────────
