@@ -1983,22 +1983,21 @@ app.post('/api/diagnosis-lead', async (c) => {
       ).run();
     }
 
-    // 구글 스프레드시트 별도 시트('자가진단')에 저장
+    // 구글 스프레드시트 '자가진단' 시트에 저장 (문항별 점수 포함)
     try {
       if (env.GOOGLE_SHEETS_URL) {
         await fetch(env.GOOGLE_SHEETS_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            sheet: '자가진단',          // Apps Script에서 시트 분기용 필드
+            sheet: '자가진단',
             name,
             phone,
-            email: '',
             company: center || '',
-            message: '[자가진단 정밀리포트] ' + score + '점 / ' + grade,
             score: score ?? '',
             grade: grade || '',
-            timestamp: new Date().toISOString()
+            message: '[자가진단 정밀리포트] ' + score + '점 / ' + grade,
+            answers: answerData || []   // ← 문항별 점수 배열 추가
           })
         });
       }
