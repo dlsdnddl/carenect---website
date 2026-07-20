@@ -1299,9 +1299,26 @@ app.get('/diagnosis', (c) => {
 
     <!-- Lead form -->
     <div class="lead-section">
-      <h3>🔍 이 점수는 시작일 뿐입니다</h3>
-      <p>우리 지역 경쟁 센터들은 몇 점일까요?<br>
-      정밀 진단 리포트와 <strong style="color:#fff;">'경쟁 센터 분석'</strong>을 무료로 보내드립니다.</p>
+      <h3>📞 점수만으론 부족합니다,<br>직접 봐드리겠습니다</h3>
+      <p>자동 리포트가 아닙니다.<br>
+      연락처를 남겨주시면 <strong style="color:#fff;">전화 10분</strong>으로<br>
+      대표님 지역 경쟁 현황을 직접 분석해드립니다.</p>
+
+      <!-- 제공 내용 리스트 -->
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:#bfdbfe;">
+          <div style="width:22px;height:22px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.72rem;">①</div>
+          <span>우리 지역 경쟁 센터 <strong style="color:#fff;">검색 현황 직접 확인</strong></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:#bfdbfe;">
+          <div style="width:22px;height:22px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.72rem;">②</div>
+          <span>지금 당장 고쳐야 할 <strong style="color:#fff;">1순위 항목</strong> 짚어드림</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:#bfdbfe;">
+          <div style="width:22px;height:22px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.72rem;">③</div>
+          <span>개선 시 <strong style="color:#fff;">예상 변화</strong> 솔직하게 설명</span>
+        </div>
+      </div>
 
       <div id="leadFormWrap">
         <div class="lead-form">
@@ -1309,24 +1326,29 @@ app.get('/diagnosis', (c) => {
           <input class="lead-input" type="tel"  id="leadPhone" placeholder="연락처 (010-0000-0000)">
           <input class="lead-input" type="text" id="leadCenter" placeholder="센터명 / 지역 (예: 행복케어 / 노원구)">
           <button class="btn-lead" id="btnLead">
-            <i class="fas fa-paper-plane" style="margin-right:6px;"></i>무료 정밀 리포트 받기
+            <i class="fas fa-phone-alt" style="margin-right:6px;"></i>무료로 직접 분석 받기
           </button>
         </div>
-        <p class="lead-note"><i class="fas fa-lock"></i> 개인정보는 마케팅 상담 목적 외에 사용되지 않습니다.</p>
+        <p class="lead-note">
+          <i class="fas fa-shield-alt" style="margin-right:4px;"></i>
+          가입 없이 · 비용 없이 · 영업 압박 없이
+        </p>
       </div>
 
       <div class="lead-success" id="leadSuccess">
         <i class="fas fa-check-circle"></i>
-        <p>접수되었습니다!<br>빠른 시일 내에 연락드리겠습니다. 😊</p>
+        <p>접수되었습니다! 😊<br>
+        <strong style="color:#fff;font-size:1rem;">곧 직접 전화드리겠습니다.</strong><br>
+        <span style="font-size:0.85rem;color:#93c5fd;">대표님 지역을 실제로 검색해보고 연락드립니다.</span></p>
       </div>
     </div>
 
     <!-- Final CTA -->
     <div class="cta-section">
-      <h3>📞 진단 결과를 직접 설명 들으시겠어요?</h3>
-      <p>15분 무료 전화 상담을 신청하세요.<br>
-      부담 없이 진단 결과만 들으셔도 됩니다.</p>
-      <a href="/#contact" class="btn-consult">무료 상담 신청 →</a>
+      <h3>⏱️ 지금 바로 전화 상담도 가능합니다</h3>
+      <p>기다리지 않고 바로 연결되길 원하신다면<br>
+      아래 버튼으로 상담 신청해주세요.</p>
+      <a href="/#contact" class="btn-consult">바로 상담 신청하기 →</a>
       <button class="btn-retry" id="btnRetry">
         <i class="fas fa-redo" style="margin-right:6px;"></i>다시 진단하기
       </button>
