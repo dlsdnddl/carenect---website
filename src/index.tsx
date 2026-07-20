@@ -94,6 +94,7 @@ app.get('/column', (c) => {
                         <li><a href="/#proof">실적</a></li>
                         <li><a href="/#faq">FAQ</a></li>
                         <li><a href="/column">칼럼</a></li>
+                        <li><a href="/diagnosis">자가진단</a></li>
                         <li><a href="/#contact">상담신청</a></li>
                     </ul>
                 </nav>
@@ -119,6 +120,7 @@ app.get('/column', (c) => {
                     <li><a href="/#proof" onclick="closeMobileMenu()">실적</a></li>
                     <li><a href="/#faq" onclick="closeMobileMenu()">FAQ</a></li>
                     <li><a href="/column" onclick="closeMobileMenu()">칼럼</a></li>
+                    <li><a href="/diagnosis" onclick="closeMobileMenu()">자가진단</a></li>
                     <li><a href="/#contact" onclick="closeMobileMenu()">상담신청</a></li>
                 </ul>
             </div>
@@ -584,6 +586,1122 @@ app.get('/column', (c) => {
   `)
 })
 
+// ─── 자가진단 페이지 ───────────────────────────────────────────────────────────
+app.get('/diagnosis', (c) => {
+  return c.html(`<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리 센터 온라인 마케팅 자가진단 | 케어넥 마케팅</title>
+  <meta name="description" content="10개 질문에 체크만 하면 우리 센터의 온라인 경쟁력 점수가 나옵니다. 별도 가입 없이 1분 안에 무료로 진단하세요.">
+  <meta name="keywords" content="방문요양 마케팅 자가진단, 방문요양 온라인 경쟁력, 방문요양센터 마케팅 점수, 케어넥 마케팅">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://carenect.kr/diagnosis">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+  <meta name="theme-color" content="#3182f6">
+
+  <!-- OG -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://carenect.kr/diagnosis">
+  <meta property="og:title" content="우리 센터 온라인 마케팅 자가진단 | 케어넥 마케팅">
+  <meta property="og:description" content="10개 질문으로 우리 센터 온라인 경쟁력 점수를 즉시 확인하세요.">
+
+  ${getAnalyticsScripts()}
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f0f4ff;
+      color: #1a202c;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .diag-header {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .diag-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #3182f6;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .diag-logo i { font-size: 1.1rem; }
+    .diag-logo span { color: #1a202c; }
+
+    /* ── Progress Bar ── */
+    .progress-wrap {
+      background: #fff;
+      padding: 10px 20px 0;
+      display: none;
+    }
+    .progress-wrap.visible { display: block; }
+    .progress-label {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-bar-bg {
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3182f6, #60a5fa);
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    /* ── Screens ── */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ── Intro Screen ── */
+    .intro-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+      text-align: center;
+    }
+    .intro-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #3182f6;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 22px;
+      border: 1px solid #bfdbfe;
+    }
+    .intro-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #111827;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+    .intro-title .highlight { color: #3182f6; }
+    .intro-subtitle {
+      font-size: 1rem;
+      color: #4b5563;
+      line-height: 1.75;
+      margin-bottom: 32px;
+      word-break: keep-all;
+    }
+    .intro-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+      text-align: left;
+    }
+    .intro-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+    .intro-feature-item .icon {
+      width: 36px;
+      height: 36px;
+      background: #eff6ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3182f6;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .btn-start {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #3182f6, #2563eb);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(49,130,246,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-start:active { transform: scale(0.98); }
+    .intro-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #9ca3af;
+    }
+    .intro-note i { margin-right: 4px; }
+
+    /* ── Question Screen ── */
+    .q-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+    .q-num {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #3182f6;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+    .q-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.55;
+      margin-bottom: 28px;
+      word-break: keep-all;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border: 2px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #374151;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .option-btn:active { transform: scale(0.99); }
+    .option-btn.selected {
+      border-color: #3182f6;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .option-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #d1d5db;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .option-btn.selected .option-dot {
+      border-color: #3182f6;
+      background: #3182f6;
+    }
+    .option-dot-inner {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .option-btn.selected .option-dot-inner { opacity: 1; }
+
+    /* next btn */
+    .q-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      padding: 14px 20px;
+      border-top: 1px solid #e5e7eb;
+      display: none;
+      z-index: 50;
+    }
+    .q-footer.visible { display: block; }
+    .btn-next {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #3182f6, #2563eb);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .btn-next:active { transform: scale(0.98); }
+
+    /* ── Result Screen ── */
+    .result-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Score gauge */
+    .score-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 24px 28px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      margin-bottom: 20px;
+    }
+    .score-grade-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+    .gauge-container {
+      position: relative;
+      width: 200px;
+      height: 110px;
+      margin: 0 auto 20px;
+      overflow: hidden;
+    }
+    .gauge-svg { width: 200px; height: 110px; }
+    .gauge-bg { fill: none; stroke: #e5e7eb; stroke-width: 18; stroke-linecap: round; }
+    .gauge-fill { fill: none; stroke-width: 18; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1); }
+    .gauge-score-text {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+    .gauge-score-num {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .gauge-score-label { font-size: 0.78rem; color: #6b7280; margin-top: 2px; }
+    .score-headline {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+    .score-desc {
+      font-size: 0.95rem;
+      color: #4b5563;
+      line-height: 1.75;
+      word-break: keep-all;
+      text-align: left;
+    }
+
+    /* Feedback section */
+    .feedback-section {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+    .feedback-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feedback-title i { color: #f59e0b; }
+    .feedback-card {
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .feedback-card:last-child { margin-bottom: 0; }
+    .feedback-card-q {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .feedback-card-q .score-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #f59e0b;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .feedback-card-q .score-dot.zero { background: #ef4444; }
+    .feedback-card-text {
+      font-size: 0.88rem;
+      color: #374151;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .feedback-more {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #6b7280;
+      text-align: center;
+      padding: 10px;
+      background: #f9fafb;
+      border-radius: 8px;
+    }
+    .feedback-more i { color: #3182f6; margin-right: 4px; }
+
+    /* Lead form section */
+    .lead-section {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      border-radius: 20px;
+      padding: 28px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(29,78,216,0.3);
+    }
+    .lead-section h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .lead-section p {
+      font-size: 0.88rem;
+      color: #bfdbfe;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+    .lead-form { display: flex; flex-direction: column; gap: 10px; }
+    .lead-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      font-family: inherit;
+      background: rgba(255,255,255,0.95);
+      color: #111827;
+      outline: none;
+    }
+    .lead-input::placeholder { color: #9ca3af; }
+    .btn-lead {
+      width: 100%;
+      background: #fff;
+      color: #1d4ed8;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: transform 0.15s;
+    }
+    .btn-lead:active { transform: scale(0.98); }
+    .lead-note {
+      font-size: 0.78rem;
+      color: #93c5fd;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Lead success */
+    .lead-success {
+      display: none;
+      text-align: center;
+      padding: 12px 0 4px;
+    }
+    .lead-success i { font-size: 2.2rem; color: #4ade80; margin-bottom: 10px; }
+    .lead-success p { color: #bfdbfe; font-size: 0.95rem; line-height: 1.6; }
+
+    /* CTA section */
+    .cta-section {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      text-align: center;
+    }
+    .cta-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .cta-section p {
+      font-size: 0.88rem;
+      color: #6b7280;
+      margin-bottom: 18px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .btn-consult {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #3182f6, #2563eb);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s;
+    }
+    .btn-consult:active { transform: scale(0.98); }
+    .btn-retry {
+      display: block;
+      width: 100%;
+      background: transparent;
+      border: 2px solid #e5e7eb;
+      color: #6b7280;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-family: inherit;
+    }
+
+    /* Grade colours */
+    .grade-green  { color: #16a34a; }
+    .grade-yellow { color: #d97706; }
+    .grade-orange { color: #ea580c; }
+    .grade-red    { color: #dc2626; }
+    .badge-green  { background: #dcfce7; color: #166534; }
+    .badge-yellow { background: #fef9c3; color: #854d0e; }
+    .badge-orange { background: #ffedd5; color: #9a3412; }
+    .badge-red    { background: #fee2e2; color: #991b1b; }
+    .gauge-green  { stroke: #22c55e; }
+    .gauge-yellow { stroke: #f59e0b; }
+    .gauge-orange { stroke: #f97316; }
+    .gauge-red    { stroke: #ef4444; }
+
+    /* Desktop adjustments */
+    @media (min-width: 640px) {
+      .intro-title { font-size: 2rem; }
+      .q-text { font-size: 1.28rem; }
+      .q-footer { padding: 16px 24px; }
+      .btn-next { font-size: 1.1rem; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="diag-header">
+  <a class="diag-logo" href="/">
+    <i class="fas fa-heartbeat"></i>
+    <span>케어넥 마케팅</span>
+  </a>
+  <a href="/#contact" style="font-size:0.82rem;color:#3182f6;font-weight:600;text-decoration:none;">
+    <i class="fas fa-phone-alt" style="margin-right:4px;"></i>무료상담
+  </a>
+</header>
+
+<!-- ── Progress bar (hidden on intro) ── -->
+<div class="progress-wrap" id="progressWrap">
+  <div class="progress-label">
+    <span id="progressText">1 / 10</span>
+    <span id="progressPct">10%</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill" style="width:10%"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 0: INTRO
+════════════════════════════════════════════════════ -->
+<div class="screen active" id="screen-intro">
+  <div class="intro-wrap">
+    <div class="intro-badge"><i class="fas fa-stethoscope"></i> 무료 온라인 경쟁력 진단</div>
+    <h1 class="intro-title">
+      우리 센터<br>
+      온라인 마케팅<br>
+      <span class="highlight">자가진단</span>
+    </h1>
+    <p class="intro-subtitle">
+      10개 질문에 체크만 하면,<br>
+      우리 센터의 온라인 경쟁력 점수가 나옵니다.<br>
+      <strong>약 1분 소요</strong>
+    </p>
+
+    <div class="intro-features">
+      <div class="intro-feature-item">
+        <div class="icon"><i class="fas fa-check"></i></div>
+        <span>별도 가입 없이 바로 진행</span>
+      </div>
+      <div class="intro-feature-item">
+        <div class="icon"><i class="fas fa-bolt"></i></div>
+        <span>결과는 즉시 확인 가능</span>
+      </div>
+      <div class="intro-feature-item">
+        <div class="icon"><i class="fas fa-chart-bar"></i></div>
+        <span>점수 + 개선 포인트 자동 분석</span>
+      </div>
+    </div>
+
+    <button class="btn-start" id="btnStart">
+      <i class="fas fa-play-circle" style="margin-right:8px;"></i>무료로 진단 시작하기
+    </button>
+    <p class="intro-note">
+      <i class="fas fa-lock"></i>연락처 입력 없이 끝까지 무료로 확인됩니다
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 1~10: QUESTIONS (동적 생성)
+════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-question">
+  <div class="q-wrap">
+    <div class="q-num" id="qNum">Q1 / 10</div>
+    <div class="q-text" id="qText"></div>
+    <div class="options-list" id="optionsList"></div>
+  </div>
+</div>
+
+<!-- Next 버튼 (고정 하단) -->
+<div class="q-footer" id="qFooter">
+  <button class="btn-next" id="btnNext">다음 →</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 2: RESULT
+════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-result">
+  <div class="result-wrap">
+
+    <!-- Score gauge card -->
+    <div class="score-card">
+      <div class="score-grade-badge" id="gradeBadge"></div>
+
+      <div class="gauge-container">
+        <svg class="gauge-svg" viewBox="0 0 200 110">
+          <!-- 반원 배경 -->
+          <path class="gauge-bg"
+            d="M 20 100 A 80 80 0 0 1 180 100"
+            style="stroke-dasharray:251.2; stroke-dashoffset:0;" />
+          <!-- 반원 채움 -->
+          <path class="gauge-fill" id="gaugeFill"
+            d="M 20 100 A 80 80 0 0 1 180 100"
+            style="stroke-dasharray:251.2; stroke-dashoffset:251.2;" />
+        </svg>
+        <div class="gauge-score-text">
+          <div class="gauge-score-num" id="gaugeNum">0</div>
+          <div class="gauge-score-label">/ 100점</div>
+        </div>
+      </div>
+
+      <div class="score-headline" id="scoreHeadline"></div>
+      <div class="score-desc" id="scoreDesc"></div>
+    </div>
+
+    <!-- Feedback section -->
+    <div class="feedback-section" id="feedbackSection">
+      <div class="feedback-title">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>개선이 필요한 부분</span>
+      </div>
+      <div id="feedbackList"></div>
+      <div class="feedback-more" id="feedbackMore" style="display:none;">
+        <i class="fas fa-file-alt"></i>
+        <span id="feedbackMoreText"></span>
+      </div>
+    </div>
+
+    <!-- Lead form -->
+    <div class="lead-section">
+      <h3>🔍 이 점수는 시작일 뿐입니다</h3>
+      <p>우리 지역 경쟁 센터들은 몇 점일까요?<br>
+      정밀 진단 리포트와 <strong style="color:#fff;">'경쟁 센터 분석'</strong>을 무료로 보내드립니다.</p>
+
+      <div id="leadFormWrap">
+        <div class="lead-form">
+          <input class="lead-input" type="text" id="leadName" placeholder="성함">
+          <input class="lead-input" type="tel"  id="leadPhone" placeholder="연락처 (010-0000-0000)">
+          <input class="lead-input" type="text" id="leadCenter" placeholder="센터명 / 지역 (예: 행복케어 / 노원구)">
+          <button class="btn-lead" id="btnLead">
+            <i class="fas fa-paper-plane" style="margin-right:6px;"></i>무료 정밀 리포트 받기
+          </button>
+        </div>
+        <p class="lead-note"><i class="fas fa-lock"></i> 개인정보는 마케팅 상담 목적 외에 사용되지 않습니다.</p>
+      </div>
+
+      <div class="lead-success" id="leadSuccess">
+        <i class="fas fa-check-circle"></i>
+        <p>접수되었습니다!<br>빠른 시일 내에 연락드리겠습니다. 😊</p>
+      </div>
+    </div>
+
+    <!-- Final CTA -->
+    <div class="cta-section">
+      <h3>📞 진단 결과를 직접 설명 들으시겠어요?</h3>
+      <p>15분 무료 전화 상담을 신청하세요.<br>
+      부담 없이 진단 결과만 들으셔도 됩니다.</p>
+      <a href="/#contact" class="btn-consult">무료 상담 신청 →</a>
+      <button class="btn-retry" id="btnRetry">
+        <i class="fas fa-redo" style="margin-right:6px;"></i>다시 진단하기
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════ -->
+<script>
+// ── 질문 데이터 ────────────────────────────────────────────────────────────
+const QUESTIONS = [
+  {
+    q: "네이버에서 '우리 지역명 + 방문요양'(예: 노원구 방문요양)을 검색했을 때, 우리 센터가 첫 페이지에 보이시나요?",
+    options: [
+      { label: "네, 상단에 잘 보입니다", score: 10 },
+      { label: "첫 페이지 아래쪽에 겨우 보입니다", score: 5 },
+      { label: "안 보이거나 확인해본 적 없습니다", score: 0 }
+    ],
+    feedback: {
+      0: "보호자가 '지역명+방문요양'으로 검색했을 때 우리 센터가 안 보인다면, 아무리 서비스가 좋아도 선택지에 오르지 못합니다. 지금 이 키워드는 경쟁 센터가 가져가고 있을 가능성이 높습니다.",
+      5: "검색에 노출은 되지만 아래쪽에 있으면 클릭으로 이어지기 어렵습니다. 대부분의 보호자는 상위 3~5개 안에서 결정합니다."
+    },
+    label: "검색 노출"
+  },
+  {
+    q: "네이버 플레이스(지도)에 우리 센터가 등록되어 있고, 정보가 최신 상태인가요?",
+    options: [
+      { label: "등록되어 있고 사진·정보도 최신입니다", score: 10 },
+      { label: "등록은 되어 있으나 오래되고 부실합니다", score: 5 },
+      { label: "등록 안 했거나 모르겠습니다", score: 0 }
+    ],
+    feedback: {
+      0: "네이버 플레이스는 지역 기반 검색에서 가장 먼저 노출되는 영역입니다. 여기에 등록되어 있지 않으면, 지도·검색 결과에서 우리 센터가 통째로 빠져 있는 셈입니다.",
+      5: "플레이스 정보가 오래되면 보호자에게 '운영을 안 하나?'라는 인상을 줄 수 있습니다. 사진과 정보만 최신화해도 신뢰도가 올라갑니다."
+    },
+    label: "네이버 플레이스"
+  },
+  {
+    q: "네이버 플레이스에 방문자 리뷰(또는 블로그 리뷰)가 몇 개 정도 있나요?",
+    options: [
+      { label: "10개 이상", score: 10 },
+      { label: "1~9개", score: 5 },
+      { label: "거의 없음 / 0개", score: 0 }
+    ],
+    feedback: {
+      0: "요양 서비스는 '믿고 맡길 수 있는가'가 핵심입니다. 리뷰가 없으면 보호자는 판단할 근거가 없어 불안해합니다. 리뷰는 온라인상의 입소문입니다.",
+      5: "리뷰가 조금 있지만 아직 신뢰를 주기엔 부족합니다. 리뷰 개수가 일정 수준을 넘으면 문의 전환율이 눈에 띄게 올라갑니다."
+    },
+    label: "리뷰"
+  },
+  {
+    q: "우리 센터 이름으로 운영 중인 블로그가 있나요?",
+    options: [
+      { label: "네, 꾸준히 운영 중입니다", score: 10 },
+      { label: "만들어뒀지만 방치 상태입니다", score: 3 },
+      { label: "없습니다", score: 0 }
+    ],
+    feedback: {
+      0: "블로그는 우리 센터의 전문성과 진정성을 보여주는 가장 강력한 공간입니다. 없다면, 보호자가 우리 센터를 깊이 알아볼 창구 자체가 없는 상태입니다.",
+      3: "블로그를 만들어두고 방치하면 오히려 역효과입니다. 마지막 글이 오래된 블로그는 '운영이 중단된 센터'처럼 보일 수 있습니다."
+    },
+    label: "블로그 운영"
+  },
+  {
+    q: "블로그에 마지막으로 글을 올린 게 언제인가요?",
+    options: [
+      { label: "최근 2주 이내", score: 10 },
+      { label: "1~3개월 전", score: 5 },
+      { label: "3개월 이상 / 블로그 없음", score: 0 }
+    ],
+    feedback: {
+      0: "블로그가 3개월 이상 멈춰 있으면, 네이버는 '활동이 없는 곳'으로 판단해 노출을 줄입니다. 꾸준함이 곧 검색 순위입니다.",
+      5: "업데이트 주기가 다소 깁니다. 보호자와 검색엔진 모두 '최근에도 활발히 운영 중'이라는 신호를 좋아합니다."
+    },
+    label: "블로그 최신성"
+  },
+  {
+    q: "인스타그램, 유튜브(쇼츠), 스레드 등 SNS 채널을 운영하고 계신가요?",
+    options: [
+      { label: "하나 이상 꾸준히 운영 중", score: 10 },
+      { label: "계정만 있고 방치 상태", score: 3 },
+      { label: "없습니다", score: 0 }
+    ],
+    feedback: {
+      0: "요즘 보호자, 특히 40~50대 자녀 세대는 인스타그램·유튜브에서도 센터를 찾아봅니다. SNS가 없다면 이 세대와 만날 접점을 놓치고 있는 것입니다.",
+      3: "계정만 있고 관리가 안 되면 없는 것과 비슷합니다. 마지막 게시물이 오래돼 있으면 오히려 부정적인 인상을 줄 수 있습니다."
+    },
+    label: "SNS 채널"
+  },
+  {
+    q: "보호자가 온라인으로 문의할 수 있는 창구(카톡 채널, 전화 연결 버튼, 문의 폼 등)가 마련되어 있나요?",
+    options: [
+      { label: "여러 창구가 잘 갖춰져 있습니다", score: 10 },
+      { label: "전화번호 정도만 있습니다", score: 5 },
+      { label: "딱히 없습니다", score: 0 }
+    ],
+    feedback: {
+      0: "관심이 생긴 보호자가 '어떻게 문의하지?'에서 막히면 그대로 이탈합니다. 마음먹은 순간 바로 연결될 창구가 있어야 문의가 실제 상담으로 이어집니다.",
+      5: "전화만 가능하면, 전화가 부담스러운 보호자를 놓칩니다. 카톡 채널 등 비대면 창구를 더하면 문의 문턱이 크게 낮아집니다."
+    },
+    label: "문의 창구"
+  },
+  {
+    q: "온라인 광고(네이버 파워링크, 당근, 인스타 광고 등)를 집행해본 적 있나요?",
+    options: [
+      { label: "현재 진행 중이거나 자주 합니다", score: 10 },
+      { label: "예전에 잠깐 해봤습니다", score: 5 },
+      { label: "해본 적 없습니다", score: 0 }
+    ],
+    feedback: {
+      0: "자연 노출만으로는 한계가 있습니다. 특히 경쟁이 치열한 지역일수록, 정확히 필요한 순간의 보호자에게 도달하는 광고가 상담 문의를 빠르게 늘려줍니다.",
+      5: "광고는 한 번의 시도보다 데이터를 쌓아 최적화할수록 효율이 올라갑니다. 잠깐 해보고 멈추면 효과를 판단하기 어렵습니다."
+    },
+    label: "온라인 광고"
+  },
+  {
+    q: "우리 센터의 강점(예: 특정 질환 케어, 남자 요양보호사 보유 등)이 온라인에 명확히 정리되어 있나요?",
+    options: [
+      { label: "네, 검색하면 강점이 잘 드러납니다", score: 10 },
+      { label: "정보는 있으나 강점이 안 드러납니다", score: 5 },
+      { label: "온라인에 정보 자체가 거의 없습니다", score: 0 }
+    ],
+    feedback: {
+      0: "아무리 좋은 강점이 있어도 온라인에 드러나지 않으면 보호자는 알 수 없습니다. '어느 센터나 비슷하다'는 인상 속에 묻히게 됩니다.",
+      5: "정보는 있지만 우리 센터만의 차별점이 부각되지 않고 있습니다. 강점을 명확히 내세우면 '이 센터여야 하는 이유'가 생깁니다."
+    },
+    label: "강점 노출"
+  },
+  {
+    q: "현재 신규 상담 문의가 어느 경로로 가장 많이 들어오나요?",
+    options: [
+      { label: "온라인 검색·SNS를 보고 문의", score: 10 },
+      { label: "소개·입소문 위주", score: 5 },
+      { label: "신규 문의가 거의 없습니다", score: 0 }
+    ],
+    feedback: {
+      0: "신규 문의가 거의 없다는 것은 온라인상에서 우리 센터가 보호자에게 '발견되지 않고 있다'는 가장 직접적인 신호입니다. 발견되기만 해도 문의는 늘어납니다.",
+      5: "입소문은 소중한 자산이지만, 그것만으로는 성장에 한계가 있습니다. 온라인 유입이 더해지면, 입소문이 닿지 않는 새로운 보호자층까지 확보할 수 있습니다."
+    },
+    label: "문의 유입 경로"
+  }
+];
+
+// ── 등급 정의 ──────────────────────────────────────────────────────────────
+const GRADES = [
+  {
+    min: 80, max: 100,
+    emoji: "🟢", name: "지역 상위권 센터",
+    headline: "온라인 경쟁력, 지역 상위권입니다.",
+    desc: "대표님 센터는 온라인에서 이미 잘 자리 잡고 있습니다. 대부분의 센터가 놓치는 부분까지 챙기고 계시네요. 다만 상위권일수록 경쟁 센터도 곧 따라오기 마련입니다. 지금의 우위를 '유지·확대'하는 전략이 필요한 단계입니다. 잘하고 계신 만큼, 작은 최적화로도 상담 전환율을 더 끌어올릴 수 있습니다.",
+    colorClass: "grade-green", badgeClass: "badge-green", gaugeClass: "gauge-green"
+  },
+  {
+    min: 55, max: 79,
+    emoji: "🟡", name: "성장 잠재력 구간",
+    headline: "기본기는 있지만, 새는 곳이 있습니다.",
+    desc: "대표님 센터는 온라인 마케팅의 기본은 갖추고 있습니다. 하지만 몇 가지 구멍 때문에 들어올 수 있는 상담 문의를 놓치고 있을 가능성이 큽니다. 특히 꾸준함(블로그·SNS 업데이트)과 노출(검색 상위 진입)에서 조금만 보완하면, 지금보다 눈에 띄게 문의가 늘어날 수 있는 위치입니다.",
+    colorClass: "grade-yellow", badgeClass: "badge-yellow", gaugeClass: "gauge-yellow"
+  },
+  {
+    min: 30, max: 54,
+    emoji: "🟠", name: "기회 손실 구간",
+    headline: "지금 이 순간에도, 문의가 경쟁 센터로 가고 있습니다.",
+    desc: "보호자들은 요양 서비스를 찾을 때 대부분 먼저 온라인으로 검색합니다. 그런데 지금 상태로는 검색해도 우리 센터가 잘 보이지 않을 가능성이 높습니다. 즉, 우리 지역의 보호자들이 우리 센터 대신 온라인에서 잘 보이는 경쟁 센터로 향하고 있다는 뜻입니다. 다행히 이 구간은 조금만 손봐도 성과가 가장 빠르게 나타나는 구간이기도 합니다.",
+    colorClass: "grade-orange", badgeClass: "badge-orange", gaugeClass: "gauge-orange"
+  },
+  {
+    min: 0, max: 29,
+    emoji: "🔴", name: "방치 상태",
+    headline: "온라인상에서, 우리 센터는 아직 '없는 것'과 같습니다.",
+    desc: "지금은 보호자가 온라인에서 우리 센터를 찾기가 매우 어려운 상태입니다. 안타깝지만 실력 있는 센터인데도 '검색되지 않아서' 문의를 못 받는 경우가 정말 많습니다. 반대로 말하면, 지금부터 제대로 시작하면 가장 극적인 변화를 만들 수 있다는 뜻이기도 합니다. 첫 단추만 잘 끼우면 됩니다.",
+    colorClass: "grade-red", badgeClass: "badge-red", gaugeClass: "gauge-red"
+  }
+];
+
+// ── 상태 변수 ──────────────────────────────────────────────────────────────
+let currentQ = 0;
+let answers = new Array(10).fill(null); // 각 질문에 선택된 score
+
+// ── 화면 전환 ──────────────────────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ── 진행바 업데이트 ────────────────────────────────────────────────────────
+function updateProgress(qIdx) {
+  const pct = Math.round(((qIdx + 1) / 10) * 100);
+  document.getElementById('progressText').textContent = (qIdx + 1) + ' / 10';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+// ── 질문 렌더링 ────────────────────────────────────────────────────────────
+function renderQuestion(idx) {
+  const qd = QUESTIONS[idx];
+  document.getElementById('qNum').textContent = 'Q' + (idx + 1) + ' / 10  ·  ' + qd.label;
+  document.getElementById('qText').textContent = qd.q;
+
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+  qd.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[idx] === opt.score ? ' selected' : '');
+    btn.innerHTML =
+      '<div class="option-dot"><div class="option-dot-inner"></div></div>' +
+      '<span>' + opt.label + '</span>';
+    btn.addEventListener('click', () => selectOption(idx, opt.score, btn));
+    list.appendChild(btn);
+  });
+
+  // 이미 답한 경우 Next 버튼 표시
+  document.getElementById('qFooter').classList.toggle('visible', answers[idx] !== null);
+  updateProgress(idx);
+
+  // 마지막 질문이면 버튼 텍스트 변경
+  document.getElementById('btnNext').textContent =
+    idx === 9 ? '결과 보기 →' : '다음 →';
+}
+
+// ── 옵션 선택 ──────────────────────────────────────────────────────────────
+function selectOption(qIdx, score, clickedBtn) {
+  answers[qIdx] = score;
+  // UI 업데이트
+  document.querySelectorAll('#optionsList .option-btn').forEach(b => b.classList.remove('selected'));
+  clickedBtn.classList.add('selected');
+  // 진행 버튼 표시 (약간의 딜레이로 UX 개선)
+  setTimeout(() => {
+    document.getElementById('qFooter').classList.add('visible');
+    // 자동 진행: 모바일에서 탭하면 바로 넘어가도록 (마지막 질문은 결과로)
+    if (currentQ < 9) {
+      setTimeout(() => goNext(), 350);
+    }
+  }, 150);
+}
+
+// ── 다음 질문 / 결과 ───────────────────────────────────────────────────────
+function goNext() {
+  if (answers[currentQ] === null) return;
+  if (currentQ < 9) {
+    currentQ++;
+    renderQuestion(currentQ);
+    window.scrollTo(0, 0);
+  } else {
+    showResult();
+  }
+}
+
+// ── 결과 화면 ──────────────────────────────────────────────────────────────
+function showResult() {
+  const total = answers.reduce((s, v) => s + (v ?? 0), 0);
+  const grade = GRADES.find(g => total >= g.min && total <= g.max) || GRADES[3];
+
+  // 등급 배지
+  const badge = document.getElementById('gradeBadge');
+  badge.textContent = grade.emoji + ' ' + grade.name;
+  badge.className = 'score-grade-badge ' + grade.badgeClass;
+
+  // 점수 숫자 (카운트업)
+  const numEl = document.getElementById('gaugeNum');
+  numEl.className = 'gauge-score-num ' + grade.colorClass;
+  let count = 0;
+  const timer = setInterval(() => {
+    count = Math.min(count + 2, total);
+    numEl.textContent = count;
+    if (count >= total) clearInterval(timer);
+  }, 20);
+
+  // 게이지 호 채우기 (반원 = 251.2px 둘레)
+  const fill = document.getElementById('gaugeFill');
+  fill.className = 'gauge-fill ' + grade.gaugeClass;
+  requestAnimationFrame(() => {
+    const offset = 251.2 * (1 - total / 100);
+    fill.style.strokeDashoffset = offset;
+  });
+
+  // 헤드라인·설명
+  document.getElementById('scoreHeadline').textContent = grade.headline;
+  document.getElementById('scoreDesc').textContent = grade.desc;
+
+  // 피드백 생성
+  renderFeedback();
+
+  document.getElementById('qFooter').classList.remove('visible');
+  document.getElementById('progressWrap').classList.remove('visible');
+  showScreen('result');
+}
+
+// ── 피드백 렌더링 (최대 4~5개, 0점 우선) ─────────────────────────────────
+function renderFeedback() {
+  // 피드백이 있는 항목 수집 (점수 오름차순)
+  const items = [];
+  answers.forEach((score, i) => {
+    if (score !== null && score < 10) {
+      const fb = QUESTIONS[i].feedback[score];
+      if (fb) items.push({ score, label: QUESTIONS[i].label, text: fb, qIdx: i });
+    }
+  });
+  // 점수 낮은 순 정렬
+  items.sort((a, b) => a.score - b.score);
+
+  const MAX_SHOW = 5;
+  const shown = items.slice(0, MAX_SHOW);
+  const hidden = items.length - shown.length;
+
+  const list = document.getElementById('feedbackList');
+  list.innerHTML = '';
+
+  if (shown.length === 0) {
+    list.innerHTML = '<p style="color:#6b7280;font-size:0.9rem;text-align:center;padding:16px 0;">모든 항목이 우수합니다! 현재 수준을 유지해 주세요. 👍</p>';
+    document.getElementById('feedbackSection').style.display = 'none';
+    return;
+  }
+
+  shown.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'feedback-card';
+    const isZero = item.score === 0;
+    card.innerHTML =
+      '<div class="feedback-card-q">' +
+        '<div class="score-dot' + (isZero ? ' zero' : '') + '">' + item.score + '</div>' +
+        '<span>Q. ' + item.label + '</span>' +
+      '</div>' +
+      '<div class="feedback-card-text">' + item.text + '</div>';
+    list.appendChild(card);
+  });
+
+  if (hidden > 0) {
+    const more = document.getElementById('feedbackMore');
+    more.style.display = 'block';
+    document.getElementById('feedbackMoreText').textContent =
+      '+ ' + hidden + '개 항목은 정밀 리포트에서 전체 확인 가능합니다.';
+  }
+}
+
+// ── 이벤트 바인딩 ──────────────────────────────────────────────────────────
+document.getElementById('btnStart').addEventListener('click', () => {
+  document.getElementById('progressWrap').classList.add('visible');
+  showScreen('question');
+  renderQuestion(0);
+});
+
+document.getElementById('btnNext').addEventListener('click', goNext);
+
+document.getElementById('btnRetry').addEventListener('click', () => {
+  currentQ = 0;
+  answers = new Array(10).fill(null);
+  document.getElementById('progressWrap').classList.add('visible');
+  showScreen('question');
+  renderQuestion(0);
+  // 리포트 폼 초기화
+  document.getElementById('leadFormWrap').style.display = 'block';
+  document.getElementById('leadSuccess').style.display = 'none';
+  ['leadName','leadPhone','leadCenter'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+});
+
+// ── 리드 폼 제출 ───────────────────────────────────────────────────────────
+document.getElementById('btnLead').addEventListener('click', async () => {
+  const name   = document.getElementById('leadName').value.trim();
+  const phone  = document.getElementById('leadPhone').value.trim();
+  const center = document.getElementById('leadCenter').value.trim();
+
+  if (!name || !phone) {
+    alert('성함과 연락처는 필수입니다.');
+    return;
+  }
+
+  const btn = document.getElementById('btnLead');
+  btn.textContent = '전송 중...';
+  btn.disabled = true;
+
+  const total = answers.reduce((s, v) => s + (v ?? 0), 0);
+  const grade = GRADES.find(g => total >= g.min && total <= g.max) || GRADES[3];
+
+  try {
+    await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        phone,
+        email: '',
+        company: center,
+        message: '[자가진단 리포트 요청] 점수: ' + total + '점 / ' + grade.name + ' — ' + center
+      })
+    });
+  } catch(e) { /* silent */ }
+
+  document.getElementById('leadFormWrap').style.display = 'none';
+  document.getElementById('leadSuccess').style.display = 'block';
+});
+</script>
+</body>
+</html>`)
+})
+
 // Sitemap.xml route
 app.get('/sitemap.xml', (c) => {
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -599,6 +1717,12 @@ app.get('/sitemap.xml', (c) => {
         <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://carenect.kr/diagnosis</loc>
+        <lastmod>2026-07-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
     </url>
     <url>
         <loc>https://carenect.kr/column/flyer-vs-online-marketing</loc>
@@ -4617,6 +5741,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
                         <li><a href="/#proof">실적</a></li>
                         <li><a href="/#faq">FAQ</a></li>
                         <li><a href="/column">칼럼</a></li>
+                        <li><a href="/diagnosis">자가진단</a></li>
                         <li><a href="/#contact">상담신청</a></li>
                     </ul>
                 </nav>
@@ -4642,6 +5767,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
                     <li><a href="/#proof" onclick="closeMobileMenu()">실적</a></li>
                     <li><a href="/#faq" onclick="closeMobileMenu()">FAQ</a></li>
                     <li><a href="/column" onclick="closeMobileMenu()">칼럼</a></li>
+                    <li><a href="/diagnosis" onclick="closeMobileMenu()">자가진단</a></li>
                     <li><a href="/#contact" onclick="closeMobileMenu()">상담신청</a></li>
                 </ul>
             </div>
@@ -4986,6 +6112,7 @@ app.get('/', (c) => {
                         <li><a href="#proof">실적</a></li>
                         <li><a href="#faq">FAQ</a></li>
                         <li><a href="/column">칼럼</a></li>
+                        <li><a href="/diagnosis">자가진단</a></li>
                         <li><a href="#contact">상담신청</a></li>
                     </ul>
                 </nav>
@@ -5011,6 +6138,7 @@ app.get('/', (c) => {
                     <li><a href="#proof" onclick="closeMobileMenu()">실적</a></li>
                     <li><a href="#faq" onclick="closeMobileMenu()">FAQ</a></li>
                     <li><a href="/column" onclick="closeMobileMenu()">칼럼</a></li>
+                    <li><a href="/diagnosis" onclick="closeMobileMenu()">자가진단</a></li>
                     <li><a href="#contact" onclick="closeMobileMenu()">상담신청</a></li>
                 </ul>
             </div>
