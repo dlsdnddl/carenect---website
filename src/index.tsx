@@ -167,13 +167,25 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:18: 네이버 플레이스 관리 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-naver-place-guide'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.04</span>
+                            </div>
+                            <h3><a href="/column/home-care-naver-place-guide" style="color:inherit;text-decoration:none;">방문요양센터 네이버 플레이스, 무엇부터 해야 상담 전화가 올까요?</a></h3>
+                            <p class="column-excerpt">
+                                플레이스 등록은 했는데 전화가 안 온다면, 보호자가 비교할 때 보는 5가지가 비어 있을 가능성이 큽니다. 기본 정보부터 리뷰 답글까지, 이번 주에 바로 고칠 수 있는 순서를 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 새 칼럼 ID:17: 방문요양 마케팅 흐름 변화 2026 -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-marketing-trend-2026'">
                             <div class="column-meta">
                                 <span class="column-category">마케팅 전략</span>
                                 <span class="column-date">2026.05.26</span>
                             </div>
-                            <h3>방문요양 마케팅, 이제는 이렇게 흐름이 바뀌었습니다. 놓치면 뒤처집니다.</h3>
+                            <h3><a href="/column/home-care-marketing-trend-2026" style="color:inherit;text-decoration:none;">방문요양 마케팅, 이제는 이렇게 흐름이 바뀌었습니다. 놓치면 뒤처집니다.</a></h3>
                             <p class="column-excerpt">
                                 2026년 네이버 검색은 키워드 반복이 아닌 AI 신뢰도 평가로 바뀌었습니다. "잘하는 곳", "믿을만한 곳" 검색에서 선택받는 센터의 조건, 14년 경력 전문가가 현장에서 느끼는 변화를 솔직하게 전합니다.
                             </p>
@@ -189,7 +201,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">지역 마케팅</span>
                                 <span class="column-date">2026.04.10</span>
                             </div>
-                            <h3>전주방문요양 홍보, 온라인마케팅 안 하시면 수급자가 경쟁 센터로 넘어갑니다</h3>
+                            <h3><a href="/column/jeonju-home-care-online-marketing" style="color:inherit;text-decoration:none;">전주방문요양 홍보, 온라인마케팅 안 하시면 수급자가 경쟁 센터로 넘어갑니다</a></h3>
                             <p class="column-excerpt">
                                 입소문만으로 운영하시는 전주방문요양센터 원장님께 드리는 현실적인 조언. 보호자들은 이미 네이버로 센터를 비교하고 있습니다. 온라인 홍보를 시작하지 않은 오늘이, 경쟁 센터에게 유리한 시간이 되고 있습니다.
                             </p>
@@ -205,7 +217,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">마케팅 전략</span>
                                 <span class="column-date">2026.03.15</span>
                             </div>
-                            <h3>방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?</h3>
+                            <h3><a href="/column/why-some-centers-get-inquiries" style="color:inherit;text-decoration:none;">방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?</a></h3>
                             <p class="column-excerpt">
                                 서비스 품질은 비슷한데 왜 어떤 센터는 전화가 끊이지 않고, 어떤 센터는 조용할까요? 보호자가 센터를 선택하는 4단계 과정과 방문요양 마케팅이 필수인 진짜 이유를 14년 경력 전문가가 솔직하게 분석합니다.
                             </p>
@@ -221,7 +233,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">온라인 마케팅</span>
                                 <span class="column-date">2026.02.28</span>
                             </div>
-                            <h3>방문요양센터 홍보, 소개만 기다리다간 뒤처집니다</h3>
+                            <h3><a href="/column/home-care-online-marketing-guide" style="color:inherit;text-decoration:none;">방문요양센터 홍보, 소개만 기다리다간 뒤처집니다</a></h3>
                             <p class="column-excerpt">
                                 40~60대 보호자는 이미 네이버로 센터를 고릅니다. 블로그가 쌓는 '신뢰'와 플레이스가 만드는 '첫인상', 두 채널이 맞물려야 수급자가 늘어나는 구조가 됩니다. 지금 시작하지 않으면 3개월 뒤가 달라집니다.
                             </p>
@@ -237,7 +249,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">지역 마케팅</span>
                                 <span class="column-date">2026.01.21</span>
                             </div>
-                            <h3>용인방문요양 홍보, 미루면 경쟁센터에 수급자 뺏기는 이유</h3>
+                            <h3><a href="/column/yongin-blog-marketing-secret" style="color:inherit;text-decoration:none;">용인방문요양 홍보, 미루면 경쟁센터에 수급자 뺏기는 이유</a></h3>
                             <p class="column-excerpt">
                                 블로그+네이버 플레이스 마케팅으로 반년 만에 수급자 70명 이상 유치, 2호점 오픈까지. 방문요양센터 온라인 홍보 성공 사례를 공개합니다.
                             </p>
@@ -253,7 +265,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">온라인 마케팅</span>
                                 <span class="column-date">2026.01.09</span>
                             </div>
-                            <h3>방문요양 홍보, 전단지 1,000장보다 효과적인 '이것'의 비밀</h3>
+                            <h3><a href="/column/flyer-vs-online-marketing" style="color:inherit;text-decoration:none;">방문요양 홍보, 전단지 1,000장보다 효과적인 '이것'의 비밀</a></h3>
                             <p class="column-excerpt">
                                 "전단지 1,000장 뿌려도 전화 한 통 없어요." 60대 어르신의 스마트폰 사용률 95%, 4060 자녀 세대의 온라인 검색이 의사결정을 좌우합니다. 전단지를 넘어선 진짜 효과적인 마케팅 비밀을 공개합니다.
                             </p>
@@ -268,7 +280,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">지역 마케팅</span>
                                 <span class="column-date">2025.11.15</span>
                             </div>
-                            <h3>수원 방문요양 마케팅, 광고비만 날리고 계신가요?</h3>
+                            <h3><a href="/column/suwon-home-care-marketing" style="color:inherit;text-decoration:none;">수원 방문요양 마케팅, 광고비만 날리고 계신가요?</a></h3>
                             <p class="column-excerpt">
                                 "같은 수원인데 왜 저 센터만 대기자가 줄을 설까?" 수원 4개 구별 맞춤 전략으로 월 문의 12건 달성한 실제 사례. 지역 특성을 모르면 마케팅 비용만 낭비됩니다.
                             </p>
@@ -283,7 +295,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">전환율 최적화</span>
                                 <span class="column-date">2025.11.12</span>
                             </div>
-                            <h3>방문요양 전환율이 안 오르는 진짜 이유 5가지 (필독)</h3>
+                            <h3><a href="/column/home-care-conversion-strategy" style="color:inherit;text-decoration:none;">방문요양 전환율이 안 오르는 진짜 이유 5가지 (필독)</a></h3>
                             <p class="column-excerpt">
                                 "상담은 많은데 계약은 왜 안 될까요?" 방문요양은 신뢰 산업입니다. 검색부터 계약까지 5단계 고객 여정에서 놓치는 5가지 핵심 이탈 지점과 전환율을 3배 높이는 실전 설계 전략을 공개합니다.
                             </p>
@@ -298,7 +310,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">브랜딩 전략</span>
                                 <span class="column-date">2025.11.08</span>
                             </div>
-                            <h3>주간보호센터 홍보 이렇게 하세요, 3개월 만에 인지도 2배 오른 비결</h3>
+                            <h3><a href="/column/day-care-branding-strategy" style="color:inherit;text-decoration:none;">주간보호센터 홍보 이렇게 하세요, 3개월 만에 인지도 2배 오른 비결</a></h3>
                             <p class="column-excerpt">
                                 "시설과 프로그램은 자신 있는데 어떻게 알려야 할지 막막합니다." 보호자의 불안을 해소하고 신뢰를 구축하는 브랜딩 전략으로 3개월 만에 인지도 2배 증가를 달성한 실전 노하우를 공개합니다.
                             </p>
@@ -313,7 +325,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">온라인 홍보</span>
                                 <span class="column-date">2025.11.04</span>
                             </div>
-                            <h3>주간보호센터 홍보, 2주 만에 문의 3배 늘린 진짜 온라인 전략</h3>
+                            <h3><a href="/column/day-care-online-strategy" style="color:inherit;text-decoration:none;">주간보호센터 홍보, 2주 만에 문의 3배 늘린 진짜 온라인 전략</a></h3>
                             <p class="column-excerpt">
                                 "전단지도 돌리고, 블로그도 만들어봤는데 왜 문의가 안 올까요?" 많은 주간보호센터가 겪는 고민을 해결하는 실전 온라인 전략 3가지를 공개합니다. 2주 만에 문의 3배 증가를 만든 검증된 방법입니다.
                             </p>
@@ -328,7 +340,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">온라인 홍보</span>
                                 <span class="column-date">2025.10.28</span>
                             </div>
-                            <h3>방문요양홍보, 경쟁 센터보다 상담 2배 늘리는 비결 공개</h3>
+                            <h3><a href="/column/home-care-promotion-strategy" style="color:inherit;text-decoration:none;">방문요양홍보, 경쟁 센터보다 상담 2배 늘리는 비결 공개</a></h3>
                             <p class="column-excerpt">
                                 "홍보를 해야 한다는 건 아는데, 어디서부터 시작해야 할지 모르겠어요." 이런 고민을 하는 방문요양센터 대표님들을 위해 실전에서 바로 적용 가능한 온라인 홍보 전략을 공개합니다.
                             </p>
@@ -343,7 +355,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">SEO 마케팅</span>
                                 <span class="column-date">2025.10.15</span>
                             </div>
-                            <h3>방문요양 키워드로 네이버 상위노출 달성하는 5단계 전략</h3>
+                            <h3><a href="/column/seo-marketing-strategy" style="color:inherit;text-decoration:none;">방문요양 키워드로 네이버 상위노출 달성하는 5단계 전략</a></h3>
                             <p class="column-excerpt">
                                 실제 50여 개 센터에서 검증된 5단계 키워드 전략으로 '지역명 + 방문요양' 검색에서 네이버 상위노출을 달성한 구체적인 방법론을 단계별로 공개합니다.
                             </p>
@@ -358,7 +370,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">유튜브 마케팅</span>
                                 <span class="column-date">2025.10.12</span>
                             </div>
-                            <h3>요양원 유튜브 쇼츠로 월 상담 문의 300% 증가시킨 콘텐츠 전략</h3>
+                            <h3><a href="/column/youtube-shorts-strategy" style="color:inherit;text-decoration:none;">요양원 유튜브 쇼츠로 월 상담 문의 300% 증가시킨 콘텐츠 전략</a></h3>
                             <p class="column-excerpt">
                                 요양원이 유튜브 쇼츠를 활용해 월 상담 문의를 300% 증가시킨 실제 사례와 구체적인 콘텐츠 전략, 채널 운영 노하우를 단계별로 공개합니다.
                             </p>
@@ -373,7 +385,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">SNS 마케팅</span>
                                 <span class="column-date">2025.10.08</span>
                             </div>
-                            <h3>인스타그램과 스레드로 실버케어 브랜딩 완성하기</h3>
+                            <h3><a href="/column/sns-branding-strategy" style="color:inherit;text-decoration:none;">인스타그램과 스레드로 실버케어 브랜딩 완성하기</a></h3>
                             <p class="column-excerpt">
                                 MZ세대 보호자들이 주요 의사결정자가 되는 시대, 인스타그램과 스레드를 활용해 실버케어 브랜딩을 완성하는 구체적인 전략과 노하우를 단계별로 공개합니다.
                             </p>
@@ -388,7 +400,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">업계 트렌드</span>
                                 <span class="column-date">2025.10.05</span>
                             </div>
-                            <h3>2026년 실버산업 마케팅 트렌드</h3>
+                            <h3><a href="/column/2026-industry-trends" style="color:inherit;text-decoration:none;">2026년 실버산업 마케팅 트렌드</a></h3>
                             <p class="column-excerpt">
                                 2026년 실버산업 마케팅의 대세와 주요 트렌드를 예측하고, 앞으로 주목해야 할 마케팅 채널과 전략 방향을 데이터와 전문가 인사이트로 분석합니다.
                             </p>
@@ -403,7 +415,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">마케팅 전략</span>
                                 <span class="column-date">2025.09.28</span>
                             </div>
-                            <h3>요양보호사교육원 vs 방문요양 vs 요양원</h3>
+                            <h3><a href="/column/three-sectors-comparison" style="color:inherit;text-decoration:none;">요양보호사교육원 vs 방문요양 vs 요양원</a></h3>
                             <p class="column-excerpt">
                                 요양보호사교육원, 방문요양, 요양원의 특성과 차이점을 분석하고, 각 서비스별 최적화된 마케팅 전략과 고객 유치 방법을 비교 분석합니다.
                             </p>
@@ -418,7 +430,7 @@ app.get('/column', (c) => {
                                 <span class="column-category">케이스 스터디</span>
                                 <span class="column-date">2025.07.20</span>
                             </div>
-                            <h3>지방 소도시 요양원이 6개월 만에 대기자 명단을 만든 비결</h3>
+                            <h3><a href="/column/small-city-success-case" style="color:inherit;text-decoration:none;">지방 소도시 요양원이 6개월 만에 대기자 명단을 만든 비결</a></h3>
                             <p class="column-excerpt">
                                 경쟁이 치열한 수도권이 아닌 지방 소도시 요양원이 단 6개월 만에 대기자 명단을 만들어낸 놀라운 비결과 전략을 실제 사례로 자세히 공개합니다.
                             </p>
@@ -1770,31 +1782,34 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 })
 
 // Sitemap.xml route
-// 사이트맵: 칼럼을 추가하면 SITEMAP_COLUMNS 에 [slug, 발행일] 한 줄만 추가하면 됨.
-// (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 이 라우트 대신 정적 파일이 서빙됨)
-const SITEMAP_COLUMNS: [string, string][] = [
-  ['home-care-marketing-trend-2026', '2026-05-26'],
-  ['jeonju-home-care-online-marketing', '2026-04-10'],
-  ['why-some-centers-get-inquiries', '2026-03-15'],
-  ['home-care-online-marketing-guide', '2026-02-28'],
-  ['yongin-blog-marketing-secret', '2026-01-21'],
-  ['flyer-vs-online-marketing', '2026-01-09'],
-  ['suwon-home-care-marketing', '2025-11-15'],
-  ['home-care-conversion-strategy', '2025-11-12'],
-  ['day-care-branding-strategy', '2025-11-08'],
-  ['day-care-online-strategy', '2025-11-04'],
-  ['home-care-promotion-strategy', '2025-10-28'],
-  ['seo-marketing-strategy', '2025-10-15'],
-  ['youtube-shorts-strategy', '2025-10-12'],
-  ['sns-branding-strategy', '2025-10-08'],
-  ['2026-industry-trends', '2025-10-05'],
-  ['three-sectors-comparison', '2025-09-28'],
-  ['small-city-success-case', '2025-07-20'],
+// 칼럼 목록 (사이트맵·관련 칼럼·공유 이미지가 모두 이 목록을 씀)
+// 새 칼럼을 추가하면 여기에 한 줄 추가. 공유 이미지는 scripts/make_og_images.py 로 생성.
+// (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
+type ColumnInfo = { slug: string; date: string; category: string; title: string }
+const COLUMNS: ColumnInfo[] = [
+  { slug: 'home-care-naver-place-guide', date: '2026-12-04', category: '원장님 실무 Q&A', title: '방문요양센터 네이버 플레이스, 무엇부터 해야 상담 전화가 올까요?' },
+  { slug: 'home-care-marketing-trend-2026', date: '2026-05-26', category: '마케팅 전략', title: '방문요양 마케팅, 이제는 이렇게 흐름이 바뀌었습니다. 놓치면 뒤처집니다.' },
+  { slug: 'jeonju-home-care-online-marketing', date: '2026-04-10', category: '지역 마케팅', title: '전주방문요양 홍보, 온라인마케팅 안 하시면 수급자가 경쟁 센터로 넘어갑니다' },
+  { slug: 'why-some-centers-get-inquiries', date: '2026-03-15', category: '마케팅 전략', title: '방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?' },
+  { slug: 'home-care-online-marketing-guide', date: '2026-02-28', category: '온라인 마케팅', title: '방문요양센터 홍보, 소개만 기다리다간 뒤처집니다 — 보호자가 먼저 연락하게 만드는 온라인 전략' },
+  { slug: 'yongin-blog-marketing-secret', date: '2026-01-21', category: '지역 마케팅', title: '용인방문요양 홍보, 미루면 경쟁센터에 수급자 뺏기는 이유' },
+  { slug: 'flyer-vs-online-marketing', date: '2026-01-09', category: '온라인 마케팅', title: "방문요양 홍보, 전단지 1,000장보다 효과적인 '이것'의 비밀" },
+  { slug: 'suwon-home-care-marketing', date: '2025-11-15', category: '지역 마케팅', title: '수원 방문요양 마케팅, 광고비만 날리고 계신가요?' },
+  { slug: 'home-care-conversion-strategy', date: '2025-11-12', category: '전환율 최적화', title: '방문요양 전환율이 안 오르는 진짜 이유 5가지 (필독)' },
+  { slug: 'day-care-branding-strategy', date: '2025-11-08', category: '브랜딩 전략', title: '주간보호센터 홍보 이렇게 하세요, 3개월 만에 인지도 2배 오른 비결' },
+  { slug: 'day-care-online-strategy', date: '2025-11-04', category: '온라인 홍보', title: '주간보호센터 홍보, 2주 만에 문의 3배 늘린 진짜 온라인 전략' },
+  { slug: 'home-care-promotion-strategy', date: '2025-10-28', category: '온라인 홍보', title: '방문요양홍보, 경쟁 센터보다 상담 2배 늘리는 비결 공개' },
+  { slug: 'seo-marketing-strategy', date: '2025-10-15', category: 'SEO 마케팅', title: '방문요양 키워드로 네이버 상위노출 달성하는 5단계 전략' },
+  { slug: 'youtube-shorts-strategy', date: '2025-10-12', category: '유튜브 마케팅', title: '요양원 유튜브 쇼츠로 월 상담 문의 300% 증가시킨 콘텐츠 전략' },
+  { slug: 'sns-branding-strategy', date: '2025-10-08', category: 'SNS 마케팅', title: '인스타그램과 스레드로 실버케어 브랜딩 완성하기' },
+  { slug: '2026-industry-trends', date: '2025-10-05', category: '업계 트렌드', title: '2026년 실버산업 마케팅 트렌드' },
+  { slug: 'three-sectors-comparison', date: '2025-09-28', category: '마케팅 전략', title: '요양보호사교육원 vs 방문요양 vs 요양원' },
+  { slug: 'small-city-success-case', date: '2025-07-20', category: '케이스 스터디', title: '지방 소도시 요양원이 6개월 만에 대기자 명단을 만든 비결' },
 ]
 
 app.get('/sitemap.xml', (c) => {
   const today = new Date().toISOString().split('T')[0]
-  const latestColumn = SITEMAP_COLUMNS.map(([, d]) => d).sort().reverse()[0]
+  const latestColumn = COLUMNS.map((col) => col.date).sort().reverse()[0]
   const url = (loc: string, lastmod: string, changefreq: string, priority: string) => `
     <url>
         <loc>https://carenect.kr${loc}</loc>
@@ -1807,7 +1822,7 @@ app.get('/sitemap.xml', (c) => {
     url('/', today, 'weekly', '1.0') +
     url('/column', latestColumn, 'weekly', '0.8') +
     url('/diagnosis', '2026-07-20', 'monthly', '0.9') +
-    SITEMAP_COLUMNS.map(([slug, d]) => url(`/column/${slug}`, d, 'monthly', '0.9')).join('') + `
+    COLUMNS.map((col) => url(`/column/${col.slug}`, col.date, 'monthly', '0.9')).join('') + `
 </urlset>`
 
   return c.text(sitemap, 200, {
@@ -2180,6 +2195,187 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/home-care-naver-place-guide', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'home-care-naver-place-guide',
+    id: 18,
+    title: '방문요양센터 네이버 플레이스, 무엇부터 해야 상담 전화가 올까요?',
+    description: '방문요양센터 네이버 플레이스는 등록보다 관리가 중요합니다. 보호자가 지도에서 센터를 비교할 때 보는 5가지와, 원장님이 이번 주에 바로 고칠 수 있는 플레이스 관리 순서, 리뷰를 늘릴 때 하면 안 되는 것까지 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.04',
+    keywords: ['방문요양 네이버 플레이스', '방문요양센터 플레이스', '네이버 스마트플레이스 방문요양', '방문요양 플레이스 리뷰', '방문요양 플레이스 관리', '방문요양 플레이스 상위노출', '주간보호센터 네이버 플레이스', '방문요양센터 홍보', '방문요양 수급자 모집', '케어넥 마케팅'],
+    content: `
+      <p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+        <strong>"네이버 플레이스 등록은 해뒀는데, 전화가 거의 안 옵니다."</strong><br>
+        <strong>"리뷰는 어떻게 받아야 하는 건가요?"</strong><br>
+        <strong>"플레이스랑 블로그 중에 뭐부터 해야 하죠?"</strong>
+      </p>
+
+      <p>원장님, 상담하다 보면 가장 자주 듣는 질문들입니다.</p>
+
+      <p>먼저 답부터 드리겠습니다.</p>
+
+      <div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+        <p style="margin:0;color:#14532d;line-height:1.9;">네이버 플레이스는 <strong>'등록'해 두는 곳이 아니라, 보호자가 센터를 비교할 때 이기도록 '관리'하는 곳</strong>입니다. 손보는 순서는 <strong>① 기본 정보 → ② 사진 → ③ 소개글 → ④ 소식 → ⑤ 리뷰와 답글</strong>입니다.</p>
+      </div>
+
+      <p>오늘은 이 순서대로, 원장님이 이번 주 안에 직접 고칠 수 있는 것들만 정리해 드리겠습니다.</p>
+
+      <!-- 케어넥 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
+          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
+          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 보호자는 플레이스에서 무엇을 보고 전화하나요?</h2>
+
+      <p>보호자가 센터를 찾는 과정은 거의 비슷합니다. <strong>"○○동 방문요양"을 검색하고, 지도에 뜬 센터 몇 곳을 하나씩 눌러 비교한 다음, 마음에 드는 곳에 전화합니다.</strong></p>
+
+      <p>이때 보호자가 확인하는 것은 다섯 가지입니다.</p>
+
+      <div style="background:#f8fafc;border-radius:12px;padding:24px 28px;margin:24px 0;border:1px solid #e5e7eb;">
+        <ul style="list-style:none;padding:0;margin:0;line-height:2.2;color:#4b5563;">
+          <li>📍 <strong>가까운가, 연락은 잘 되는가</strong> — 주소, 서비스 지역, 전화번호, 운영 시간</li>
+          <li>📷 <strong>어떤 곳인가</strong> — 사무실과 사람이 보이는 사진</li>
+          <li>📝 <strong>우리 부모님께 맞는가</strong> — 소개글에 적힌 돌봄 내용과 상담 절차</li>
+          <li>💬 <strong>다른 가족은 어땠나</strong> — 리뷰</li>
+          <li>🔄 <strong>지금도 잘 운영되는 곳인가</strong> — 최근 소식, 리뷰 답글</li>
+        </ul>
+      </div>
+
+      <p>보호자는 이 다섯 가지를 <strong>몇 분 안에, 여러 센터를 나란히 놓고</strong> 봅니다. 서비스 품질이 비슷하다면, 이 화면에서 더 믿음이 가는 센터가 전화를 받습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 등록은 했는데 전화가 안 오는 센터, 무엇이 다른가요?</h2>
+
+      <p>현장에서 플레이스를 점검해 보면, 전화가 안 오는 센터에는 공통된 빈틈이 있습니다.</p>
+
+      <div style="overflow-x:auto;margin:24px 0;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.95rem;min-width:520px;">
+          <thead>
+            <tr style="background:#f1f5f9;">
+              <th style="padding:12px 14px;text-align:left;border-bottom:2px solid #e2e8f0;">항목</th>
+              <th style="padding:12px 14px;text-align:left;border-bottom:2px solid #e2e8f0;">흔한 빈틈</th>
+              <th style="padding:12px 14px;text-align:left;border-bottom:2px solid #e2e8f0;">보호자가 느끼는 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">사진</td><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">간판이나 로고 한 장뿐</td><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">"어떤 사람들이 하는 곳이지?"</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">소개글</td><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">"정성을 다하겠습니다" 한두 줄</td><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">"다른 곳이랑 뭐가 다르지?"</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">운영 시간·전화</td><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">비어 있거나, 걸어도 안 받는 번호</td><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">"연락이 잘 안 되는 곳인가?"</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">소식</td><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">마지막 글이 1년 전</td><td style="padding:12px 14px;border-bottom:1px solid #e5e7eb;">"지금도 운영하나?"</td></tr>
+            <tr><td style="padding:12px 14px;">리뷰</td><td style="padding:12px 14px;">리뷰가 없거나, 답글이 하나도 없음</td><td style="padding:12px 14px;">"관리가 안 되는 곳 같다"</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="background:#fef2f2;border-left:4px solid #ef4444;padding:16px 20px;border-radius:8px;font-weight:600;color:#991b1b;margin:20px 0;">
+        보호자는 빈칸을 '아직 안 채웠구나'로 읽지 않습니다. '관리가 안 되는 곳'으로 읽습니다.
+      </p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 이번 주에 무엇부터 고치면 되나요?</h2>
+
+      <p>아래 순서대로 하시면 됩니다. 앞의 것일수록 시간은 적게 들고 효과는 바로 보입니다.</p>
+
+      <h3 style="font-size:1.2rem;font-weight:700;color:#1d4ed8;margin:32px 0 12px;">① 기본 정보 — 30분이면 끝납니다</h3>
+      <ul style="padding-left:20px;line-height:2;margin:12px 0 20px;">
+        <li><strong>센터 이름</strong>은 간판, 장기요양기관 지정 명칭과 똑같이 맞춥니다. 이름이 다르면 보호자가 같은 곳인지 헷갈립니다.</li>
+        <li><strong>전화번호</strong>는 실제로 받을 수 있는 번호로 둡니다. 사무실이 자주 비면 휴대폰 착신을 걸어 두세요.</li>
+        <li><strong>운영 시간</strong>과 <strong>서비스 지역</strong>(예: ○○구 전 지역)을 빠짐없이 적습니다.</li>
+        <li><strong>대표 키워드</strong> 칸에는 보호자가 실제로 검색하는 말("○○동 방문요양", "치매 방문요양" 등)을 넣습니다.</li>
+      </ul>
+
+      <h3 style="font-size:1.2rem;font-weight:700;color:#1d4ed8;margin:32px 0 12px;">② 사진 — '사람'이 보여야 합니다</h3>
+      <ul style="padding-left:20px;line-height:2;margin:12px 0 20px;">
+        <li>상담 공간과 사무실 내부, 원장님과 사회복지사가 함께 나온 사진을 올립니다.</li>
+        <li>요양보호사 교육 모습, 장기요양기관 지정서처럼 믿음을 주는 자료도 좋습니다.</li>
+        <li>어르신이 나오는 사진은 <strong>반드시 본인과 보호자의 동의</strong>를 받고, 얼굴이 드러나지 않게 찍는 편이 안전합니다.</li>
+      </ul>
+
+      <h3 style="font-size:1.2rem;font-weight:700;color:#1d4ed8;margin:32px 0 12px;">③ 소개글 — 보호자의 질문 순서대로 씁니다</h3>
+      <p>소개글은 "최선을 다하겠습니다"가 아니라, 보호자가 전화해서 물어볼 내용에 미리 답하는 글이어야 합니다.</p>
+      <div style="background:#f8fafc;border-radius:12px;padding:20px 24px;margin:16px 0 20px;border:1px solid #e5e7eb;line-height:2;color:#374151;">
+        누가 운영하는 곳인가요? → 어떤 어르신을 주로 돌보나요? (치매, 거동 불편 등) → 요양보호사는 어떻게 정해지나요? → 상담은 어떻게 진행되나요? → 장기요양등급 신청도 도와주나요?
+      </div>
+
+      <h3 style="font-size:1.2rem;font-weight:700;color:#1d4ed8;margin:32px 0 12px;">④ 소식 — 한 달에 두세 번이면 충분합니다</h3>
+      <p>거창한 글이 아니어도 됩니다. 요양보호사 교육 소식, 폭염·독감철 어르신 건강 안내, 장기요양등급 신청 방법처럼 <strong>보호자에게 도움이 되는 짧은 글</strong>이면 됩니다. 최근 날짜의 소식 하나가 "지금도 잘 운영되는 곳"이라는 신호가 됩니다.</p>
+
+      <h3 style="font-size:1.2rem;font-weight:700;color:#1d4ed8;margin:32px 0 12px;">⑤ 리뷰와 답글 — 답글이 리뷰만큼 중요합니다</h3>
+      <p>서비스를 받고 계신 가족 중 만족하시는 분께, 문자로 리뷰 링크를 보내 정중하게 부탁드리는 것으로 충분합니다. 그리고 <strong>모든 리뷰에 답글</strong>을 다세요. 보호자는 리뷰보다 답글에서 센터의 태도를 읽습니다.</p>
+      <p>단, 답글에 <strong>어르신 이름이나 병명 같은 개인정보는 절대 쓰지 마세요.</strong> 좋은 뜻으로 쓴 답글이 오히려 문제가 될 수 있습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 리뷰를 늘릴 때, 하면 안 되는 것은 무엇인가요?</h2>
+
+      <p>급한 마음에 무리하면 지금까지 쌓은 신뢰까지 잃습니다. 다음 세 가지는 피하셔야 합니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.2;margin:20px 0;">
+        <li>❌ <strong>대가를 주고 받는 리뷰</strong> — 네이버 운영 정책에 걸릴 수 있고, 보호자도 금방 알아챕니다.</li>
+        <li>❌ <strong>직원이나 지인이 쓴 가짜 리뷰</strong> — 비슷한 말투의 리뷰가 몰리면 오히려 의심을 삽니다.</li>
+        <li>❌ <strong>본인부담금 면제·할인을 내세운 홍보</strong> — 장기요양기관이 본인부담금을 면제하거나 깎아 주며 수급자를 모으는 것은 <strong>노인장기요양보험법으로 금지된 행위</strong>입니다. 플레이스 소개글과 소식에도 쓰시면 안 됩니다.</li>
+      </ul>
+
+      <p style="background:#fffbeb;border-left:4px solid #f59e0b;padding:16px 20px;border-radius:8px;font-weight:600;color:#92400e;margin:20px 0;">
+        리뷰는 빨리 늘리는 것보다, 진짜 가족의 목소리가 꾸준히 쌓이는 것이 훨씬 강합니다.
+      </p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 플레이스만 잘하면 되나요, 블로그도 해야 하나요?</h2>
+
+      <p>둘은 하는 일이 다릅니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.2;margin:20px 0;">
+        <li><strong>플레이스</strong>는 센터를 <strong>찾은 보호자가 전화할지 결정하는 곳</strong>입니다.</li>
+        <li><strong>블로그</strong>는 아직 센터를 모르는 보호자가 <strong>"치매 어머니 방문요양 어떻게 시작하나요?" 같은 질문을 검색하다가 우리 센터를 처음 알게 되는 곳</strong>입니다.</li>
+      </ul>
+
+      <p>그래서 순서는 <strong>플레이스를 먼저 정비하고, 그다음 블로그로 찾아오는 보호자를 늘리는 것</strong>이 맞습니다. 블로그로 사람을 모아도, 마지막에 들르는 플레이스가 비어 있으면 전화로 이어지지 않기 때문입니다.</p>
+
+      <p>블로그로 보호자에게 먼저 발견되는 방법은 <a href="/column/home-care-online-marketing-guide" style="color:#2563eb;font-weight:600;">방문요양센터 홍보, 보호자가 먼저 연락하게 만드는 온라인 전략</a>에서 자세히 다뤘습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 플레이스는 센터의 '두 번째 상담실'입니다</h2>
+
+      <p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.4;margin:20px 0;">
+        <li>✅ 보호자는 지도에서 <strong>여러 센터를 나란히 놓고</strong> 비교한 뒤 전화합니다.</li>
+        <li>✅ 손보는 순서는 <strong>기본 정보 → 사진 → 소개글 → 소식 → 리뷰와 답글</strong>입니다.</li>
+        <li>✅ 소개글은 <strong>보호자가 전화해서 물어볼 질문</strong>에 미리 답하는 글이어야 합니다.</li>
+        <li>✅ 가짜 리뷰와 <strong>본인부담금 할인 홍보</strong>는 신뢰와 센터를 함께 위험하게 합니다.</li>
+      </ul>
+
+      <p>원장님이 직접 상담하지 못하는 시간에도, 플레이스는 보호자를 맞이하고 있습니다. 그 상담실이 잘 정돈되어 있는지 이번 주에 한 번 살펴보세요.</p>
+
+      <p>우리 센터 플레이스가 지금 몇 점인지 궁금하시다면, <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보실 수 있습니다.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">우리 센터 네이버 플레이스, 무료로 점검해드립니다</p>
+        <p style="color:#374151;margin-bottom:24px;">보호자 눈에 무엇이 비어 보이는지, 무엇부터 고치면 되는지<br>솔직하게 말씀드리겠습니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">보호자가 먼저 믿고 전화하는 센터, 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 app.get('/column/seo-marketing-strategy', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'seo-marketing-strategy',
@@ -5680,6 +5876,21 @@ app.get('/column/home-care-online-marketing-guide', (c) => {
 })
 
 // Column Page HTML Generator Function
+// 관련 칼럼: 같은 카테고리 최신순 → 부족하면 전체 최신순으로 채워 3개 (서버에서 실제 링크로 렌더링)
+function getRelatedColumnsHTML(slug: string, category: string) {
+  const others = COLUMNS.filter((col) => col.slug !== slug)
+  const picked = [
+    ...others.filter((col) => col.category === category),
+    ...others.filter((col) => col.category !== category),
+  ].slice(0, 3)
+  return picked.map((col) =>
+    '<div class="related-article">' +
+      '<div class="related-article-category">' + col.category + '</div>' +
+      '<h3><a href="/column/' + col.slug + '">' + col.title + '</a></h3>' +
+    '</div>'
+  ).join('')
+}
+
 function getColumnPageHTML({slug, id, title, description, category, date, keywords, content}) {
   const structuredData = {
     "@context": "https://schema.org",
@@ -5718,7 +5929,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
     },
     "image": {
       "@type": "ImageObject",
-      "url": "https://carenect.kr/static/column-" + id + ".jpg",
+      "url": "https://carenect.kr/static/og/" + slug + ".png",
       "width": 1200,
       "height": 630
     },
@@ -5758,7 +5969,9 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
         <meta property="og:description" content="${description}">
         <meta property="og:type" content="article">
         <meta property="og:url" content="https://carenect.kr/column/${slug}">
-        <meta property="og:image" content="https://carenect.kr/static/column-${id}.jpg">
+        <meta property="og:image" content="https://carenect.kr/static/og/${slug}.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
         <meta property="og:site_name" content="케어넥 마케팅">
         <meta property="article:author" content="케어넥 마케팅">
         <meta property="article:published_time" content="${date.replace(/\./g, '-')}">
@@ -5769,10 +5982,8 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="${title}">
         <meta name="twitter:description" content="${description}">
-        <meta name="twitter:image" content="https://carenect.kr/static/column-${id}.jpg">
-        
-        <!-- Canonical URL -->
-        <link rel="canonical" href="https://carenect.kr/column/${slug}">
+        <meta name="twitter:image" content="https://carenect.kr/static/og/${slug}.png">
+
         
         <!-- Structured Data -->
         <script type="application/ld+json">
@@ -5898,6 +6109,18 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
                 </div>
             </article>
 
+            <!-- 자가진단 유도 -->
+            <section class="column-diagnosis-cta">
+                <div class="container">
+                    <a href="/diagnosis" style="display:block;max-width:800px;margin:0 auto 40px;padding:28px 32px;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #bfdbfe;text-decoration:none;color:#1e3a8a;">
+                        <p style="font-size:0.9rem;font-weight:700;color:#2563eb;margin:0 0 6px;">무료 · 3분 · 10문항</p>
+                        <p style="font-size:1.25rem;font-weight:800;margin:0 0 8px;">우리 센터 온라인 홍보, 몇 점일까요?</p>
+                        <p style="color:#374151;margin:0 0 14px;line-height:1.7;">네이버 플레이스·블로그·후기 관리 상태를 10개 질문으로 점검하고, 바로 고칠 점을 알려드립니다.</p>
+                        <span style="font-weight:700;color:#2563eb;">자가진단 시작하기 →</span>
+                    </a>
+                </div>
+            </section>
+
             <!-- CTA Section -->
             <section class="column-cta-section">
                 <div class="container">
@@ -5917,7 +6140,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
                 <div class="container">
                     <h2>관련 칼럼</h2>
                     <div class="related-grid">
-                        <!-- Related articles will be populated by JavaScript -->
+                        ${getRelatedColumnsHTML(slug, category)}
                     </div>
                 </div>
             </section>
@@ -5981,42 +6204,6 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
             });
         }
         
-        // Load related articles
-        document.addEventListener('DOMContentLoaded', function() {
-            loadRelatedArticles(${id});
-        });
-        
-        function loadRelatedArticles(currentId) {
-            const articles = [
-                { id: 17, title: "방문요양 마케팅, 이제는 이렇게 흐름이 바뀌었습니다. 놓치면 뒤처집니다.", category: "마케팅 전략", slug: "home-care-marketing-trend-2026" },
-                { id: 16, title: "전주방문요양 홍보, 온라인마케팅 안 하시면 수급자가 경쟁 센터로 넘어갑니다", category: "지역 마케팅", slug: "jeonju-home-care-online-marketing" },
-                { id: 15, title: "방문요양센터 마케팅, 왜 어떤 센터는 문의가 넘치고 어떤 센터는 조용할까?", category: "마케팅 전략", slug: "why-some-centers-get-inquiries" },
-                { id: 14, title: "방문요양센터 홍보, 소개만 기다리다간 뒤처집니다", category: "온라인 마케팅", slug: "home-care-online-marketing-guide" },
-                { id: 13, title: "용인방문요양 홍보, 미루면 경쟁센터에 수급자 뺏기는 이유", category: "지역 마케팅", slug: "yongin-blog-marketing-secret" },
-                { id: 12, title: "방문요양 홍보, 전단지 1,000장보다 효과적인 이것의 비밀", category: "온라인 마케팅", slug: "flyer-vs-online-marketing" },
-                { id: 1, title: "방문요양 키워드로 네이버 상위노출 달성하는 5단계 전략", category: "SEO 마케팅", slug: "seo-marketing-strategy" },
-                { id: 2, title: "요양원 유튜브 쇼츠로 월 상담 문의 300% 증가시킨 콘텐츠 전략", category: "유튜브 마케팅", slug: "youtube-shorts-strategy" },
-                { id: 3, title: "인스타그램과 스레드로 실버케어 브랜딩 완성하기", category: "SNS 마케팅", slug: "sns-branding-strategy" },
-                { id: 4, title: "2026년 실버산업 마케팅 트렌드", category: "업계 트렌드", slug: "2026-industry-trends" },
-                { id: 5, title: "요양보호사교육원 vs 방문요양 vs 요양원", category: "마케팅 전략", slug: "three-sectors-comparison" },
-                { id: 6, title: "지방 소도시 요양원이 6개월 만에 대기자 명단을 만든 비결", category: "케이스 스터디", slug: "small-city-success-case" }
-            ];
-            
-            // 현재 칼럼 제외 후 랜덤 셔플
-            const filtered = articles.filter(article => article.id !== currentId);
-            const shuffled = filtered.sort(() => Math.random() - 0.5);
-            const relatedArticles = shuffled.slice(0, 3);
-            const relatedGrid = document.querySelector('.related-grid');
-            
-            if (relatedGrid) {
-                relatedGrid.innerHTML = relatedArticles.map(article => 
-                    '<div class="related-article">' +
-                        '<div class="related-article-category">' + article.category + '</div>' +
-                        '<h3><a href="/column/' + article.slug + '">' + article.title + '</a></h3>' +
-                    '</div>'
-                ).join('');
-            }
-        }
         </script>
     </body>
     </html>

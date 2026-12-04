@@ -30,13 +30,14 @@ npx wrangler pages deploy dist --project-name carenect   # 운영 배포
 | `/api/contact` | 무료상담 신청 -> D1 `contacts` + 구글시트 `무료상담` 시트 |
 | `/api/diagnosis-lead` | 자가진단 리드 -> D1 `diagnosis_leads` + 구글시트 `자가진단` 시트 (Q1~Q10 점수 포함) |
 | `/admin/contacts` | 상담신청 조회. `/admin/*` 는 Basic 인증(아이디 admin, 비밀번호는 Cloudflare secret `ADMIN_PASSWORD`). secret 없으면 503 |
-| `/sitemap.xml` | `SITEMAP_COLUMNS` 배열로 생성. public/sitemap.xml 은 두지 말 것 (있으면 정적 파일이 우선 서빙됨) |
+| `/sitemap.xml` | `COLUMNS` 배열로 생성. public/sitemap.xml 은 두지 말 것 (있으면 정적 파일이 우선 서빙됨) |
 | `/robots.txt` | 실제로는 public/robots.txt 가 서빙됨 (index.tsx 라우트는 안 쓰임) |
 
 ## 칼럼 추가 체크리스트 (자주 하는 작업)
 1. `/column/<slug>` 라우트 추가 (기존 칼럼 라우트 복사 후 수정, id 는 겹치지 않게)
 2. `/column` 목록의 `columnGrid` 맨 위에 카드 추가 (날짜, 카테고리, 요약)
-3. `SITEMAP_COLUMNS` 배열(src/index.tsx, sitemap 라우트 바로 위)에 `['slug', 'YYYY-MM-DD']` 추가
+3. `COLUMNS` 배열(src/index.tsx)에 `{ slug, date, category, title }` 한 줄 추가 (사이트맵·관련 칼럼이 자동 반영)
+   - 공유 이미지 생성: `python scripts/make_og_images.py` (public/static/og/<slug>.png)
 4. 한 페이지 카드 수가 넘치면 `data-page` 값 조정
 5. `npm run build` 후 로컬 확인 -> 커밋 -> 배포
 
@@ -47,7 +48,7 @@ npx wrangler pages deploy dist --project-name carenect   # 운영 배포
 
 ## 알려진 이슈 / 개선 후보
 - [해결] `/admin/*` 비밀번호 보호 추가. 비밀번호 설정: `npx wrangler pages secret put ADMIN_PASSWORD --project-name carenect`. 로컬 테스트는 `.dev.vars` 에 `ADMIN_PASSWORD=...` (커밋 금지).
-- [해결] sitemap: 예전엔 오래된 public/sitemap.xml 이 서빙돼 칼럼 11개 누락 + 없는 주소 2개(404) 포함. 정적 파일 삭제, 라우트를 SITEMAP_COLUMNS 기반으로 변경.
+- [해결] sitemap: 예전엔 오래된 public/sitemap.xml 이 서빙돼 칼럼 11개 누락 + 없는 주소 2개(404) 포함. 정적 파일 삭제, 라우트를 COLUMNS 기반으로 변경.
 - [해결] 구글 Apps Script URL 을 secret `SHEETS_WEBHOOK_URL` 로 이전, 예전 URL 배포는 보관 처리.
 - 칼럼 본문이 코드에 인라인으로 들어 있어 파일이 큼. 필요하면 칼럼 데이터를 별도 파일로 분리.
 
@@ -55,3 +56,10 @@ npx wrangler pages deploy dist --project-name carenect   # 운영 배포
 - 변경 후 반드시 `npm run build` 로 빌드 오류 확인.
 - 커밋은 작게, 메시지는 `feat:` / `fix:` / `copy:` 접두어 + 한국어 설명.
 - 비밀값(.dev.vars, API 토큰)은 절대 커밋 금지.
+
+## 칼럼 페이지 공통 요소 (2026-12 정리)
+- 칼럼 목록·사이트맵·관련 칼럼(서버 렌더링, 같은 카테고리 우선)은 모두 `COLUMNS` 배열 하나에서 나옴.
+- 모든 칼럼 하단에 자가진단(/diagnosis) 유도 박스가 자동으로 붙음.
+- 공유 이미지(og:image)는 `public/static/og/<slug>.png`. 홈은 `public/static/og-image.jpg`.
+- 칼럼 id 는 예전 글끼리 겹침(4,5,6). 지금은 id 를 링크나 이미지에 쓰지 않으므로 그대로 둠.
+- 목록 카드의 조회수·좋아요 숫자(column-stats)는 고정값임. 새 카드에는 넣지 않음.
