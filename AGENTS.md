@@ -30,12 +30,13 @@ npx wrangler pages deploy dist --project-name carenect   # 운영 배포
 | `/api/contact` | 무료상담 신청 -> D1 `contacts` + 구글시트 `무료상담` 시트 |
 | `/api/diagnosis-lead` | 자가진단 리드 -> D1 `diagnosis_leads` + 구글시트 `자가진단` 시트 (Q1~Q10 점수 포함) |
 | `/admin/contacts` | 상담신청 조회. `/admin/*` 는 Basic 인증(아이디 admin, 비밀번호는 Cloudflare secret `ADMIN_PASSWORD`). secret 없으면 503 |
-| `/sitemap.xml`, `/robots.txt` | 라우트로 직접 생성 (dist/_routes.json 에서는 제외 설정이므로 public/ 파일과 index.tsx 양쪽 확인) |
+| `/sitemap.xml` | `SITEMAP_COLUMNS` 배열로 생성. public/sitemap.xml 은 두지 말 것 (있으면 정적 파일이 우선 서빙됨) |
+| `/robots.txt` | 실제로는 public/robots.txt 가 서빙됨 (index.tsx 라우트는 안 쓰임) |
 
 ## 칼럼 추가 체크리스트 (자주 하는 작업)
 1. `/column/<slug>` 라우트 추가 (기존 칼럼 라우트 복사 후 수정, id 는 겹치지 않게)
 2. `/column` 목록의 `columnGrid` 맨 위에 카드 추가 (날짜, 카테고리, 요약)
-3. `/sitemap.xml` 라우트에 `<url>` 추가
+3. `SITEMAP_COLUMNS` 배열(src/index.tsx, sitemap 라우트 바로 위)에 `['slug', 'YYYY-MM-DD']` 추가
 4. 한 페이지 카드 수가 넘치면 `data-page` 값 조정
 5. `npm run build` 후 로컬 확인 -> 커밋 -> 배포
 
@@ -46,7 +47,7 @@ npx wrangler pages deploy dist --project-name carenect   # 운영 배포
 
 ## 알려진 이슈 / 개선 후보
 - [해결] `/admin/*` 비밀번호 보호 추가. 비밀번호 설정: `npx wrangler pages secret put ADMIN_PASSWORD --project-name carenect`. 로컬 테스트는 `.dev.vars` 에 `ADMIN_PASSWORD=...` (커밋 금지).
-- [SEO] sitemap.xml 에 일부 칼럼 누락: home-care-promotion-strategy, day-care-online-strategy, day-care-branding-strategy, suwon-home-care-marketing, home-care-conversion-strategy. flyer-vs-online-marketing 은 중복 등록됨.
+- [해결] sitemap: 예전엔 오래된 public/sitemap.xml 이 서빙돼 칼럼 11개 누락 + 없는 주소 2개(404) 포함. 정적 파일 삭제, 라우트를 SITEMAP_COLUMNS 기반으로 변경.
 - [보안] wrangler.jsonc 의 구글 Apps Script URL 이 public repo 에 노출됨 (누구나 시트에 행을 추가할 수 있음). 가능하면 Cloudflare secret 으로 이전.
 - 칼럼 본문이 코드에 인라인으로 들어 있어 파일이 큼. 필요하면 칼럼 데이터를 별도 파일로 분리.
 

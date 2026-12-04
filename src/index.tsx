@@ -1770,105 +1770,44 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 })
 
 // Sitemap.xml route
+// 사이트맵: 칼럼을 추가하면 SITEMAP_COLUMNS 에 [slug, 발행일] 한 줄만 추가하면 됨.
+// (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 이 라우트 대신 정적 파일이 서빙됨)
+const SITEMAP_COLUMNS: [string, string][] = [
+  ['home-care-marketing-trend-2026', '2026-05-26'],
+  ['jeonju-home-care-online-marketing', '2026-04-10'],
+  ['why-some-centers-get-inquiries', '2026-03-15'],
+  ['home-care-online-marketing-guide', '2026-02-28'],
+  ['yongin-blog-marketing-secret', '2026-01-21'],
+  ['flyer-vs-online-marketing', '2026-01-09'],
+  ['suwon-home-care-marketing', '2025-11-15'],
+  ['home-care-conversion-strategy', '2025-11-12'],
+  ['day-care-branding-strategy', '2025-11-08'],
+  ['day-care-online-strategy', '2025-11-04'],
+  ['home-care-promotion-strategy', '2025-10-28'],
+  ['seo-marketing-strategy', '2025-10-15'],
+  ['youtube-shorts-strategy', '2025-10-12'],
+  ['sns-branding-strategy', '2025-10-08'],
+  ['2026-industry-trends', '2025-10-05'],
+  ['three-sectors-comparison', '2025-09-28'],
+  ['small-city-success-case', '2025-07-20'],
+]
+
 app.get('/sitemap.xml', (c) => {
+  const today = new Date().toISOString().split('T')[0]
+  const latestColumn = SITEMAP_COLUMNS.map(([, d]) => d).sort().reverse()[0]
+  const url = (loc: string, lastmod: string, changefreq: string, priority: string) => `
+    <url>
+        <loc>https://carenect.kr${loc}</loc>
+        <lastmod>${lastmod}</lastmod>
+        <changefreq>${changefreq}</changefreq>
+        <priority>${priority}</priority>
+    </url>`
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>https://carenect.kr/</loc>
-        <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>1.0</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column</loc>
-        <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/diagnosis</loc>
-        <lastmod>2026-07-20</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/flyer-vs-online-marketing</loc>
-        <lastmod>2026-01-09</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/seo-marketing-strategy</loc>
-        <lastmod>2025-10-15</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/youtube-shorts-strategy</loc>
-        <lastmod>2025-10-12</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/sns-branding-strategy</loc>
-        <lastmod>2025-10-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/2026-industry-trends</loc>
-        <lastmod>2025-10-05</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/three-sectors-comparison</loc>
-        <lastmod>2025-09-28</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/small-city-success-case</loc>
-        <lastmod>2025-07-20</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/flyer-vs-online-marketing</loc>
-        <lastmod>2026-01-09</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/yongin-blog-marketing-secret</loc>
-        <lastmod>2026-01-21</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/home-care-marketing-trend-2026</loc>
-        <lastmod>2026-05-26</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/jeonju-home-care-online-marketing</loc>
-        <lastmod>2026-04-10</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/why-some-centers-get-inquiries</loc>
-        <lastmod>2026-03-15</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://carenect.kr/column/home-care-online-marketing-guide</loc>
-        <lastmod>2026-02-28</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` +
+    url('/', today, 'weekly', '1.0') +
+    url('/column', latestColumn, 'weekly', '0.8') +
+    url('/diagnosis', '2026-07-20', 'monthly', '0.9') +
+    SITEMAP_COLUMNS.map(([slug, d]) => url(`/column/${slug}`, d, 'monthly', '0.9')).join('') + `
 </urlset>`
 
   return c.text(sitemap, 200, {
