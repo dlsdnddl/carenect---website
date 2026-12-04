@@ -6,9 +6,7 @@
   "compatibility_flags": [
     "nodejs_compat"
   ],
-  "vars": {
-    "GOOGLE_SHEETS_URL": "https://script.google.com/macros/s/AKfycbwh3SNDaE2JP3bghQhyPdbmGENjD4q0sy2nKCxVHGi_wnIs839l9OzBkoyPbnFK4qY/exec"
-  },
+  // 구글 시트 주소는 secret SHEETS_WEBHOOK_URL 로 관리 (여기 적지 말 것)
   // "kv_namespaces": [
   //   {
   //     "binding": "MY_KV_NAMESPACE",

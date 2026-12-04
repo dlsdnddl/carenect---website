@@ -43,12 +43,12 @@ npx wrangler pages deploy dist --project-name carenect   # 운영 배포
 ## 구글시트 연동
 - `google_apps_script.js` 가 구글 Apps Script 원본임. 이 repo에서 수정해도 반영되지 않음:
   스프레드시트 > 확장 프로그램 > Apps Script 에 붙여넣고 **[배포] > [배포 관리] > 연필 > 새 버전 > 배포** 를 해야 적용됨 (저장만 하면 안 됨).
-- 서버는 `GOOGLE_SHEETS_URL`(wrangler.jsonc vars)로 POST. `sheet` 필드('무료상담'/'자가진단')로 시트 분기.
+- 서버는 Cloudflare secret `SHEETS_WEBHOOK_URL` 로 POST (주소를 코드·wrangler.jsonc 에 적지 말 것). `sheet` 필드('무료상담'/'자가진단')로 시트 분기.
 
 ## 알려진 이슈 / 개선 후보
 - [해결] `/admin/*` 비밀번호 보호 추가. 비밀번호 설정: `npx wrangler pages secret put ADMIN_PASSWORD --project-name carenect`. 로컬 테스트는 `.dev.vars` 에 `ADMIN_PASSWORD=...` (커밋 금지).
 - [해결] sitemap: 예전엔 오래된 public/sitemap.xml 이 서빙돼 칼럼 11개 누락 + 없는 주소 2개(404) 포함. 정적 파일 삭제, 라우트를 SITEMAP_COLUMNS 기반으로 변경.
-- [보안] wrangler.jsonc 의 구글 Apps Script URL 이 public repo 에 노출됨 (누구나 시트에 행을 추가할 수 있음). 가능하면 Cloudflare secret 으로 이전.
+- [해결] 구글 Apps Script URL 을 secret `SHEETS_WEBHOOK_URL` 로 이전, 예전 URL 배포는 보관 처리.
 - 칼럼 본문이 코드에 인라인으로 들어 있어 파일이 큼. 필요하면 칼럼 데이터를 별도 파일로 분리.
 
 ## 작업 규칙

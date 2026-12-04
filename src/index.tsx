@@ -5,7 +5,7 @@ import { serveStatic } from 'hono/cloudflare-workers'
 
 type Bindings = {
   DB: D1Database;
-  GOOGLE_SHEETS_URL?: string;
+  SHEETS_WEBHOOK_URL?: string; // 구글 Apps Script 웹앱 주소 (Cloudflare secret, 코드/설정에 쓰지 말 것)
   ADMIN_PASSWORD?: string;
 }
 
@@ -1878,7 +1878,7 @@ app.post('/api/contact', async (c) => {
 
     // 구글 스프레드시트에도 저장 시도
     try {
-      await saveToGoogleSheets({ name, phone, email, company, message }, env.GOOGLE_SHEETS_URL);
+      await saveToGoogleSheets({ name, phone, email, company, message }, env.SHEETS_WEBHOOK_URL);
     } catch (error) {
       console.log('Google Sheets save failed:', error);
       // 구글 스프레드시트 저장 실패해도 D1 저장은 성공으로 처리
@@ -1938,8 +1938,8 @@ app.post('/api/diagnosis-lead', async (c) => {
 
     // 구글 스프레드시트 '자가진단' 시트에 저장 (문항별 점수 포함)
     try {
-      if (env.GOOGLE_SHEETS_URL) {
-        await fetch(env.GOOGLE_SHEETS_URL, {
+      if (env.SHEETS_WEBHOOK_URL) {
+        await fetch(env.SHEETS_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
