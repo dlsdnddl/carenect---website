@@ -29,7 +29,7 @@ npx wrangler pages deploy dist --project-name carenect   # 운영 배포
 | `/diagnosis` | 온라인 자가진단 (10문항, 100점 만점, QUESTIONS 배열) |
 | `/api/contact` | 무료상담 신청 -> D1 `contacts` + 구글시트 `무료상담` 시트 |
 | `/api/diagnosis-lead` | 자가진단 리드 -> D1 `diagnosis_leads` + 구글시트 `자가진단` 시트 (Q1~Q10 점수 포함) |
-| `/admin/contacts` | 상담신청 조회 (주의: 현재 인증 없음, 아래 참고) |
+| `/admin/contacts` | 상담신청 조회. `/admin/*` 는 Basic 인증(아이디 admin, 비밀번호는 Cloudflare secret `ADMIN_PASSWORD`). secret 없으면 503 |
 | `/sitemap.xml`, `/robots.txt` | 라우트로 직접 생성 (dist/_routes.json 에서는 제외 설정이므로 public/ 파일과 index.tsx 양쪽 확인) |
 
 ## 칼럼 추가 체크리스트 (자주 하는 작업)
@@ -45,7 +45,7 @@ npx wrangler pages deploy dist --project-name carenect   # 운영 배포
 - 서버는 `GOOGLE_SHEETS_URL`(wrangler.jsonc vars)로 POST. `sheet` 필드('무료상담'/'자가진단')로 시트 분기.
 
 ## 알려진 이슈 / 개선 후보
-- [보안] `/admin/contacts` 에 인증이 없어 URL 만 알면 상담신청자 이름/연락처/이메일이 노출됨. 저장소가 public 이므로 우선 보호 필요 (예: Cloudflare Access, 또는 비밀번호/토큰 검사).
+- [해결] `/admin/*` 비밀번호 보호 추가. 비밀번호 설정: `npx wrangler pages secret put ADMIN_PASSWORD --project-name carenect`. 로컬 테스트는 `.dev.vars` 에 `ADMIN_PASSWORD=...` (커밋 금지).
 - [SEO] sitemap.xml 에 일부 칼럼 누락: home-care-promotion-strategy, day-care-online-strategy, day-care-branding-strategy, suwon-home-care-marketing, home-care-conversion-strategy. flyer-vs-online-marketing 은 중복 등록됨.
 - [보안] wrangler.jsonc 의 구글 Apps Script URL 이 public repo 에 노출됨 (누구나 시트에 행을 추가할 수 있음). 가능하면 Cloudflare secret 으로 이전.
 - 칼럼 본문이 코드에 인라인으로 들어 있어 파일이 큼. 필요하면 칼럼 데이터를 별도 파일로 분리.

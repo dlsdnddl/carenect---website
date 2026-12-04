@@ -1,16 +1,30 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
+import { basicAuth } from 'hono/basic-auth'
 import { serveStatic } from 'hono/cloudflare-workers'
 
 type Bindings = {
   DB: D1Database;
   GOOGLE_SHEETS_URL?: string;
+  ADMIN_PASSWORD?: string;
 }
 
 const app = new Hono<{ Bindings: Bindings }>()
 
 // Enable CORS for API routes
 app.use('/api/*', cors())
+
+// 관리자 페이지 보호: /admin/* 은 비밀번호(ADMIN_PASSWORD secret) 필요.
+// secret 이 설정되지 않았으면 아무도 들어갈 수 없게 막음.
+app.use('/admin/*', async (c, next) => {
+  c.header('Cache-Control', 'no-store')
+  c.header('X-Robots-Tag', 'noindex, nofollow')
+  const password = c.env.ADMIN_PASSWORD
+  if (!password) {
+    return c.text('관리자 비밀번호가 설정되지 않았습니다.', 503)
+  }
+  return basicAuth({ username: 'admin', password, realm: 'carenect-admin' })(c, next)
+})
 
 // Serve static files
 app.use('/static/*', serveStatic({ root: './public' }))
