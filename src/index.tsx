@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:19: 블로그 주제 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-blog-topic-guide'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.04</span>
+                            </div>
+                            <h3><a href="/column/home-care-blog-topic-guide" style="color:inherit;text-decoration:none;">방문요양 블로그, 무슨 주제로 써야 보호자가 찾아올까요?</a></h3>
+                            <p class="column-excerpt">
+                                블로그를 시작했는데 쓸 게 없다면, 보호자의 질문에서 시작하세요. 등급 신청 전부터 요양원 고민까지 4단계별 주제 24가지와 한 편을 쓰는 순서를 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:18: 네이버 플레이스 관리 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-naver-place-guide'">
                             <div class="column-meta">
@@ -1787,6 +1799,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'home-care-blog-topic-guide', date: '2026-12-04', category: '원장님 실무 Q&A', title: '방문요양 블로그, 무슨 주제로 써야 보호자가 찾아올까요?' },
   { slug: 'home-care-naver-place-guide', date: '2026-12-04', category: '원장님 실무 Q&A', title: '방문요양센터 네이버 플레이스, 무엇부터 해야 상담 전화가 올까요?' },
   { slug: 'home-care-marketing-trend-2026', date: '2026-05-26', category: '마케팅 전략', title: '방문요양 마케팅, 이제는 이렇게 흐름이 바뀌었습니다. 놓치면 뒤처집니다.' },
   { slug: 'jeonju-home-care-online-marketing', date: '2026-04-10', category: '지역 마케팅', title: '전주방문요양 홍보, 온라인마케팅 안 하시면 수급자가 경쟁 센터로 넘어갑니다' },
@@ -2195,6 +2208,201 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/home-care-blog-topic-guide', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'home-care-blog-topic-guide',
+    id: 19,
+    title: '방문요양 블로그, 무슨 주제로 써야 보호자가 찾아올까요?',
+    description: '방문요양 블로그 주제는 센터 자랑이 아니라 보호자가 검색하는 질문에서 고릅니다. 등급 신청 전부터 요양원 고민까지 4단계별 블로그 주제 24가지와, 한 편을 쓰는 순서, 꾸준히 운영하는 방법을 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.04',
+    keywords: ['방문요양 블로그', '방문요양 블로그 주제', '방문요양센터 블로그 운영', '방문요양 블로그 글감', '주간보호센터 블로그', '방문요양 블로그 마케팅', '방문요양센터 홍보', '방문요양 수급자 모집', '케어넥 마케팅'],
+    content: `
+      <p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+        <strong>"블로그를 시작하긴 했는데, 뭘 써야 할지 모르겠어요."</strong><br>
+        <strong>"쓰다 보면 결국 센터 소개만 반복하게 됩니다."</strong><br>
+        <strong>"열심히 써도 아무도 안 읽는 것 같아요."</strong>
+      </p>
+
+      <p>원장님, 블로그를 시작한 센터라면 거의 다 한 번은 부딪히는 벽입니다.</p>
+
+      <p>먼저 답부터 드리겠습니다.</p>
+
+      <div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+        <p style="margin:0;color:#14532d;line-height:1.9;">방문요양 블로그 주제는 <strong>'우리 센터 자랑'이 아니라 '보호자가 검색창에 치는 질문'</strong>에서 고릅니다. <strong>질문 하나가 글 한 편</strong>입니다. 질문은 보호자가 돌봄을 시작하는 순서대로 찾으면 끝없이 나옵니다.</p>
+      </div>
+
+      <p>오늘은 그 질문을 어디서 찾는지, 바로 쓸 수 있는 주제 목록, 한 편을 쓰는 방법까지 정리해 드리겠습니다.</p>
+
+      <!-- 케어넥 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
+          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
+          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 왜 센터 소개 글은 잘 읽히지 않나요?</h2>
+
+      <p>보호자는 처음부터 센터 이름을 검색하지 않습니다. <strong>자기 상황을 검색합니다.</strong></p>
+
+      <div style="background:#f8fafc;border-radius:12px;padding:24px 28px;margin:24px 0;border:1px solid #e5e7eb;">
+        <p style="font-weight:700;color:#374151;margin-bottom:12px;">보호자가 실제로 검색하는 말</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2.2;color:#4b5563;">
+          <li>🔍 "어머니 치매 초기 집에서 어떻게 돌보나요"</li>
+          <li>🔍 "장기요양등급 신청 어떻게 하나요"</li>
+          <li>🔍 "방문요양 요양보호사 바꿀 수 있나요"</li>
+        </ul>
+      </div>
+
+      <p>"저희 센터는 정성을 다합니다"라는 글은 이런 검색에 걸리지 않습니다. 반대로 <strong>이 질문에 친절하게 답한 글</strong>은 보호자를 블로그로 데려오고, 글 끝에서 자연스럽게 우리 센터를 알게 합니다.</p>
+
+      <p style="background:#fef2f2;border-left:4px solid #ef4444;padding:16px 20px;border-radius:8px;font-weight:600;color:#991b1b;margin:20px 0;">
+        센터 소개는 블로그의 '주제'가 아니라, 좋은 답변 글 끝에 붙는 '한 문단'입니다.
+      </p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 보호자는 어떤 질문을 검색하나요?</h2>
+
+      <p>보호자의 질문은 돌봄이 진행되는 순서를 따라갑니다. 이 4단계만 기억하시면 글감이 떨어지지 않습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.2;margin:20px 0;">
+        <li><strong>① 등급 신청 전</strong> — "부모님이 예전 같지 않은데, 뭐부터 해야 하지?"</li>
+        <li><strong>② 등급을 받은 뒤</strong> — "등급이 나왔는데, 어떤 서비스를 어떻게 고르지?"</li>
+        <li><strong>③ 서비스를 이용하는 중</strong> — "요양보호사와 잘 맞을까? 이럴 땐 어떻게 하지?"</li>
+        <li><strong>④ 다른 선택지를 고민할 때</strong> — "주간보호나 요양원으로 옮겨야 할까?"</li>
+      </ul>
+
+      <p>각 단계마다 보호자는 불안하고, 물어볼 곳이 마땅치 않습니다. <strong>그 질문에 먼저 답해 둔 센터가 믿음을 얻습니다.</strong></p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 바로 쓸 수 있는 블로그 주제는 무엇인가요?</h2>
+
+      <p>4단계별로 바로 쓸 수 있는 주제 24가지입니다. 제목 그대로 쓰셔도 되고, 우리 센터 지역 이름을 붙이면(예: "○○동") 더 좋습니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 등급 신청 전</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>부모님이 예전 같지 않을 때, 가장 먼저 확인할 것</li>
+            <li>장기요양등급 신청, 어디서 어떻게 하나요?</li>
+            <li>등급 판정 방문조사 때 보호자가 준비할 것</li>
+            <li>치매 초기 증상, 가족이 놓치기 쉬운 신호</li>
+            <li>혼자 사시는 부모님, 돌봄은 어디서부터 알아봐야 할까요?</li>
+            <li>방문요양이란 무엇이고, 누가 받을 수 있나요?</li>
+          </ul>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 등급을 받은 뒤</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>등급이 나왔다면, 다음에 할 일 순서</li>
+            <li>방문요양과 주간보호, 우리 부모님께 맞는 것은?</li>
+            <li>방문요양센터 고를 때 꼭 물어봐야 할 질문</li>
+            <li>첫 상담에서는 무엇을 이야기하나요?</li>
+            <li>요양보호사는 어떻게 정해지나요?</li>
+            <li>방문요양 첫 주, 가족이 알아두면 좋은 것</li>
+          </ul>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">③ 서비스 이용 중</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>요양보호사가 해주는 일과 할 수 없는 일</li>
+            <li>요양보호사와 잘 맞지 않을 때 어떻게 하나요?</li>
+            <li>어르신이 돌봄을 거부하실 때, 가족이 할 수 있는 말</li>
+            <li>치매 어르신과 대화할 때 피해야 할 말</li>
+            <li>여름·겨울철 어르신 건강 관리, 집에서 챙길 것</li>
+            <li>집 안 낙상 사고를 줄이는 방법</li>
+          </ul>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">④ 다른 선택지를 고민할 때</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>방문요양에서 주간보호로 바꿀 때 알아둘 것</li>
+            <li>요양원 입소를 고민할 때 가족이 먼저 생각할 것</li>
+            <li>어르신 상태가 달라졌을 때, 등급 변경은 어떻게 하나요?</li>
+            <li>가족 돌봄에 지쳤을 때 도움받을 수 있는 곳</li>
+            <li>병원 퇴원 후 집에서 돌봄을 이어가는 방법</li>
+            <li>먼 곳에 사는 자녀가 부모님 돌봄을 챙기는 방법</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>이 목록만으로도 <strong>주 1편씩 반년</strong>을 쓸 수 있습니다. 그리고 상담하면서 보호자께 실제로 받은 질문은 이 목록보다 더 좋은 글감입니다. 상담 노트에 질문을 적어 두는 습관을 들이시면 좋습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 한 편은 어떻게 쓰면 되나요?</h2>
+
+      <p>글솜씨보다 <strong>순서</strong>가 중요합니다. 아래 네 단계만 지키시면 됩니다.</p>
+
+      <div style="background:#f8fafc;border-radius:12px;padding:24px 28px;margin:24px 0;border:1px solid #e5e7eb;">
+        <ol style="padding-left:20px;margin:0;line-height:2.2;color:#374151;">
+          <li><strong>제목은 질문 그대로</strong> — "요양보호사와 잘 맞지 않을 때 어떻게 하나요?"</li>
+          <li><strong>첫 문단에 답부터</strong> — 보호자는 답을 찾으러 왔습니다. 결론을 아끼지 마세요.</li>
+          <li><strong>우리 센터의 경험 한 가지</strong> — "저희 센터에서는 이런 경우 이렇게 해결했습니다." 이 한 문단이 다른 블로그와의 차이를 만듭니다.</li>
+          <li><strong>마지막에 상담 안내</strong> — "비슷한 고민이 있으시면 편하게 전화 주세요" 정도면 충분합니다.</li>
+        </ol>
+      </div>
+
+      <p>그리고 꼭 지켜야 할 것이 하나 있습니다.</p>
+
+      <p style="background:#fffbeb;border-left:4px solid #f59e0b;padding:16px 20px;border-radius:8px;font-weight:600;color:#92400e;margin:20px 0;">
+        어르신의 이름, 얼굴, 병명처럼 누구인지 알 수 있는 내용은 쓰지 마세요. 경험을 쓸 때는 상황만 남기고, 사람은 알아볼 수 없게 바꿔야 합니다.
+      </p>
+
+      <p>장기요양등급이나 본인부담금처럼 <strong>제도에 관한 내용</strong>은 바뀌는 경우가 있으니, 국민건강보험공단 안내를 확인하고 쓰시는 것이 안전합니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 얼마나 자주 써야 하나요?</h2>
+
+      <p><strong>많이 쓰는 것보다 꾸준히 쓰는 것</strong>이 중요합니다. 한 달에 열 편을 몰아 쓰고 석 달 쉬는 것보다, 일주일에 한 편씩 반년을 쓰는 쪽이 훨씬 강합니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.2;margin:20px 0;">
+        <li><strong>요일을 정해 두세요</strong> — 예를 들어 "매주 화요일 오전"처럼 정해 두면 미루지 않게 됩니다.</li>
+        <li><strong>한 달 치 주제를 미리 뽑아 두세요</strong> — 위 표에서 네 개를 골라 두면, 쓸 때마다 고민할 필요가 없습니다.</li>
+        <li><strong>쓴 글은 한 번 더 쓰세요</strong> — 블로그 글을 짧게 줄여 네이버 플레이스 '소식'에 올리면, 플레이스도 함께 살아납니다.</li>
+      </ul>
+
+      <p>플레이스 소식과 리뷰 관리는 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">방문요양센터 네이버 플레이스, 무엇부터 해야 상담 전화가 올까요?</a>에서 자세히 정리했습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 블로그는 보호자의 질문에 미리 답해 두는 곳입니다</h2>
+
+      <p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.4;margin:20px 0;">
+        <li>✅ 보호자는 센터 이름이 아니라 <strong>자기 상황</strong>을 검색합니다.</li>
+        <li>✅ 글감은 <strong>등급 신청 전 → 등급 후 → 이용 중 → 다른 선택지</strong>, 4단계 질문에서 찾습니다.</li>
+        <li>✅ 한 편은 <strong>질문 제목 → 첫 문단에 답 → 우리 센터 경험 → 상담 안내</strong> 순서로 씁니다.</li>
+        <li>✅ 많이보다 <strong>꾸준히</strong>, 그리고 쓴 글은 플레이스 소식으로 한 번 더 활용합니다.</li>
+      </ul>
+
+      <p>보호자가 밤늦게 혼자 검색하다가 원장님 글에서 답을 찾는 순간, 그 센터는 이미 '믿을 만한 곳'이 됩니다.</p>
+
+      <p>지금 우리 센터의 블로그와 플레이스가 어느 정도인지 궁금하시다면, <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">우리 센터 블로그 주제, 같이 잡아드립니다</p>
+        <p style="color:#374151;margin-bottom:24px;">우리 지역 보호자가 실제로 검색하는 질문부터<br>무엇을 먼저 쓰면 좋을지 솔직하게 말씀드리겠습니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">보호자가 먼저 찾아오는 센터, 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 app.get('/column/home-care-naver-place-guide', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'home-care-naver-place-guide',
@@ -2345,6 +2553,8 @@ app.get('/column/home-care-naver-place-guide', (c) => {
       <p>그래서 순서는 <strong>플레이스를 먼저 정비하고, 그다음 블로그로 찾아오는 보호자를 늘리는 것</strong>이 맞습니다. 블로그로 사람을 모아도, 마지막에 들르는 플레이스가 비어 있으면 전화로 이어지지 않기 때문입니다.</p>
 
       <p>블로그로 보호자에게 먼저 발견되는 방법은 <a href="/column/home-care-online-marketing-guide" style="color:#2563eb;font-weight:600;">방문요양센터 홍보, 보호자가 먼저 연락하게 만드는 온라인 전략</a>에서 자세히 다뤘습니다.</p>
+
+      <p>당장 무슨 주제로 써야 할지 막막하시다면, <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">방문요양 블로그, 무슨 주제로 써야 보호자가 찾아올까요?</a>에 바로 쓸 수 있는 주제 24가지를 정리해 두었습니다.</p>
 
       <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
 
