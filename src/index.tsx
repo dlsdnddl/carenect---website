@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:21: 요양보호사 구인 공고 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-caregiver-job-posting'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.06</span>
+                            </div>
+                            <h3><a href="/column/home-care-caregiver-job-posting" style="color:inherit;text-decoration:none;">방문요양 요양보호사 구인, 공고를 어떻게 써야 지원자가 연락할까요?</a></h3>
+                            <p class="column-excerpt">
+                                공고를 올려도 연락이 없다면 시급보다 문장이 문제일 수 있습니다. 요양보호사가 먼저 보는 네 가지, 고친 공고 예시, 2027년 최저임금 반영과 피해야 할 표현을 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:20: 2027 장기요양 변화 (원장님 실무 Q&A) - 최종 고시 후 갱신 필요 -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/long-term-care-changes-2027'">
                             <div class="column-meta">
@@ -1816,6 +1828,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'home-care-caregiver-job-posting', date: '2026-12-06', category: '원장님 실무 Q&A', title: '방문요양 요양보호사 구인, 공고를 어떻게 써야 지원자가 연락할까요?' },
   { slug: 'long-term-care-changes-2027', date: '2026-12-06', category: '원장님 실무 Q&A', title: '2027년 장기요양, 방문요양센터는 무엇이 바뀌고 무엇을 준비해야 하나요?' },
   { slug: 'home-care-blog-topic-guide', date: '2026-12-04', category: '원장님 실무 Q&A', title: '방문요양 블로그, 무슨 주제로 써야 보호자가 찾아올까요?' },
   { slug: 'home-care-naver-place-guide', date: '2026-12-04', category: '원장님 실무 Q&A', title: '방문요양센터 네이버 플레이스, 무엇부터 해야 상담 전화가 올까요?' },
@@ -2226,6 +2239,212 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/home-care-caregiver-job-posting', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'home-care-caregiver-job-posting',
+    id: 21,
+    title: '방문요양 요양보호사 구인, 공고를 어떻게 써야 지원자가 연락할까요?',
+    description: '요양보호사 구인 공고에 연락이 없다면 시급보다 공고 문장을 먼저 보세요. 동네·시간·어르신 상태를 앞에 쓰는 법, 2027년 최저임금 10,700원 반영, 올릴 곳, 쓰면 안 되는 나이·성별 제한 표현까지 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.06',
+    keywords: ['요양보호사 구인', '요양보호사 구인 공고', '요양보호사 구하기', '방문요양 요양보호사 채용', '요양보호사 채용 공고 쓰는 법', '2027 최저임금', '방문요양센터 운영', '방문요양센터 구인', '케어넥 마케팅'],
+    content: `
+      <p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+        <strong>"공고를 올려도 전화 한 통이 없어요."</strong><br>
+        <strong>"수급자 문의는 들어오는데, 보낼 선생님이 없어요."</strong><br>
+        <strong>"다른 센터는 어떻게 구하는 건지 모르겠어요."</strong>
+      </p>
+
+      <p>원장님, 요즘 방문요양센터에서 가장 많이 듣는 고민입니다. 수급자를 모으는 것만큼 어려운 게 요양보호사 선생님을 구하는 일이죠. 솔직하게 말씀드리겠습니다. 공고가 조용한 이유는 대부분 <strong>시급보다 공고 문장</strong>에 있습니다.</p>
+
+      <div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+        <p style="margin:0;color:#14532d;line-height:1.9;">요양보호사는 공고에서 <strong>"어디서, 몇 시에 몇 시간, 어떤 어르신"</strong>을 가장 먼저 봅니다. 이 세 가지와 <strong>정확한 시급</strong>을 맨 위에 적은 공고가 연락을 받습니다. "급구", "시급 협의", "친절한 분"만 적힌 공고는 넘겨지기 쉽습니다.</p>
+      </div>
+
+      <!-- 케어넥 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
+          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
+          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 요양보호사는 공고에서 무엇을 먼저 보나요?</h2>
+
+      <p>보호자는 센터를 고를 때 "믿을 수 있는 곳인가"를 봅니다. 요양보호사 선생님은 다릅니다. <strong>"내 생활에 맞는 일인가"</strong>를 먼저 봅니다. 방문요양은 대부분 하루 3시간 안팎의 시간제 근무라, 다른 일정과 맞는지가 가장 중요하기 때문입니다.</p>
+
+      <p>그래서 선생님 입장에서 공고를 보면, 확인할 것이 네 가지로 정리됩니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 어디서 — 근무 지역</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">"○○시"가 아니라 <strong>"○○동, ○○아파트 인근"</strong>처럼 동 단위로 적어야 합니다. 집에서 걸어갈 수 있는지, 버스로 몇 정거장인지가 지원 여부를 가릅니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 언제 — 요일과 시간</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">"오전 근무"보다 <strong>"월~금 오전 9시~12시(3시간)"</strong>가 훨씬 좋습니다. 자녀 등하교, 다른 어르신 방문 일정과 겹치는지 바로 판단할 수 있어야 합니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">③ 어떤 어르신 — 등급과 상태</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">성별, 등급, 거동 정도, 치매 여부, 주로 할 일(식사·청소·외출 동행·목욕 등). 선생님들이 가장 걱정하는 건 <strong>"가서 감당할 수 있을까"</strong>입니다. 미리 알려 주는 공고일수록 신뢰가 갑니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">④ 얼마 — 시급과 그 외 지급 항목</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">시급은 <strong>숫자로</strong> 적어 주세요. 주휴수당, 교통비, 휴일 근무 수당처럼 실제로 지급하는 항목도 함께 적으면 비교할 때 유리합니다.</p>
+        </div>
+      </div>
+
+      <p>이 네 가지가 공고 <strong>첫 화면</strong>에 보여야 합니다. 센터 소개, 인사말, "가족 같은 분위기"는 그다음입니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 연락이 안 오는 공고, 무엇이 다른가요?</h2>
+
+      <p>실제로 자주 보이는 공고를 예로 들어 보겠습니다.</p>
+
+      <div style="border:1px solid #fecaca;background:#fef2f2;border-radius:12px;padding:18px 22px;margin:20px 0;">
+        <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 연락이 잘 안 오는 공고</p>
+        <p style="margin:0;color:#374151;line-height:1.9;">[급구] 요양보호사 선생님 모십니다.<br>○○시 방문요양 / 시급 협의 / 경력자 우대<br>성실하고 친절한 분 연락 주세요.</p>
+      </div>
+
+      <div style="border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px;padding:18px 22px;margin:20px 0;">
+        <p style="font-weight:700;color:#15803d;margin:0 0 8px;">✅ 고친 공고</p>
+        <p style="margin:0;color:#374151;line-height:1.9;">[○○동 ○○아파트] 방문요양 월~금 오전 9~12시 (3시간)<br>
+        · 어르신: 80대 여성, 3등급, 지팡이 짚고 실내 보행 가능<br>
+        · 주요 업무: 식사 준비, 청소, 병원 동행(월 2회)<br>
+        · 시급 ○○,○○○원 + 주휴수당 지급<br>
+        · 신규 자격증 취득자 환영, 첫 방문은 사회복지사가 함께 갑니다<br>
+        · 문의: 010-○○○○-○○○○ (문자 주시면 바로 연락드립니다)</p>
+      </div>
+
+      <p>달라진 점은 네 가지입니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.2;margin:20px 0;">
+        <li><strong>제목에 동네와 시간</strong>을 넣었습니다. 목록에서 제목만 보고도 클릭할지 정할 수 있습니다.</li>
+        <li><strong>"시급 협의"를 숫자로</strong> 바꿨습니다. "협의"는 "낮다"는 뜻으로 읽히기 쉽습니다.</li>
+        <li><strong>어르신 상태와 할 일</strong>을 적어, 막연한 불안을 줄였습니다.</li>
+        <li><strong>신규자를 위한 한 줄</strong>을 넣었습니다. 첫 방문 동행처럼 센터가 실제로 하는 지원이라면 꼭 적어 주세요.</li>
+      </ul>
+
+      <p>여기서 하나 덧붙이면, 수급자 정보는 <strong>특정 어르신을 알아볼 수 없을 정도로만</strong> 적어야 합니다. 이름, 정확한 주소(동·호수), 병명 같은 개인정보는 공고에 쓰지 않습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 2027년 바뀌는 처우, 공고에 어떻게 쓰나요?</h2>
+
+      <p>2027년에는 공고에 반영할 만한 변화가 몇 가지 있습니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">최저임금 시간당 1만 700원</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">고용노동부가 고시한 <strong>2027년 최저임금은 시간당 10,700원</strong>입니다(2026년 10,320원에서 380원 인상, 2027년 1월 1일부터). 1월에 올리는 공고의 시급이 이보다 낮으면 안 되고, 12월에 올린 공고도 1월부터 근무한다면 다시 확인해야 합니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">유급휴일 가산율 60%</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">2027년부터 방문요양 유급휴일 가산율이 60%로 오릅니다. 휴일 근무를 맡을 선생님을 구할 때, 센터가 실제로 지급하는 <strong>휴일 근무 수당</strong>을 숫자로 적어 주면 효과가 큽니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">원거리 교통비 30% 인상</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">섬·벽지처럼 이동 거리가 긴 지역을 맡는 센터라면, 선생님께 지급하는 <strong>교통비</strong>를 공고에 분명히 적어 주세요. 먼 거리 근무를 꺼리는 이유는 대부분 교통비입니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">장기근속장려금 인정 범위 확대</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">같은 대표자(법인) 안에서 직종을 바꿨다가 돌아와도 이전 근무 기간을 이어서 인정하는 방향으로 바뀝니다. 세부 기준은 최종 고시를 확인한 뒤 공고에 쓰시는 것이 안전합니다.</p>
+        </div>
+      </div>
+
+      <p>중요한 건 <strong>"제도가 바뀌었다"가 아니라 "우리 센터는 실제로 이렇게 드린다"</strong>를 적는 것입니다. 가산율이 올랐다고 공고에 쓰면서 실제 지급은 다르면 오히려 신뢰를 잃습니다. 제도 변화 전체는 <a href="/column/long-term-care-changes-2027" style="color:#2563eb;font-weight:600;">2027년 장기요양 변화 정리 글</a>에서 확인하실 수 있습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 공고는 어디에 올려야 하나요?</h2>
+
+      <p>한 곳에만 올리고 기다리면 연락이 적습니다. 선생님들이 일자리를 찾는 곳은 여러 군데로 나뉘어 있기 때문입니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">고용24 (고용노동부)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">무료로 올릴 수 있는 공공 구인 사이트입니다. 고용센터 상담을 통해 일자리를 찾는 분들도 보기 때문에 기본으로 올려 두세요.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">지역 요양보호사 교육원</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">막 자격을 딴 신규 선생님을 만날 수 있는 곳입니다. 교육원에 공고를 부탁하거나 실습 연계를 맺어 두면, 수료 시기마다 꾸준히 지원자를 만날 수 있습니다. 신규 선생님에게는 <strong>"처음이라도 괜찮다"는 한 줄</strong>이 시급만큼 중요합니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">당근 같은 동네 기반 앱</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">방문요양은 "가까운 곳"이 가장 중요해서 동네 기반 앱과 잘 맞습니다. 제목에 동네 이름과 시간을 꼭 넣으세요.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">요양 분야 구인 사이트·지역 카페</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">경력 선생님이 많이 보는 곳입니다. 카페는 게시판 규칙(구인 글 허용 여부)을 먼저 확인하세요.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">우리 센터 블로그·플레이스</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">지원자도 공고를 본 뒤 센터 이름을 검색해 봅니다. 그때 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스</a>와 블로그가 잘 정리돼 있으면 "믿고 일할 만한 곳"이라는 인상을 줍니다. 상시 채용 안내 글을 블로그에 하나 올려 두는 것도 좋습니다.</p>
+        </div>
+      </div>
+
+      <p>같은 공고를 여러 곳에 올릴 때는 <strong>올린 날짜와 곳을 메모</strong>해 두세요. 어디서 연락이 왔는지 알면 다음부터 어디에 집중할지 정할 수 있습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 공고에 쓰면 안 되는 것은 무엇인가요?</h2>
+
+      <p>급한 마음에 무심코 적는 표현이 법에 걸릴 수 있습니다. 꼭 확인해 주세요.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">나이 제한 — "60세 이하", "50대까지"</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">「고용상 연령차별금지 및 고령자고용촉진에 관한 법률」은 모집·채용에서 <strong>합리적인 이유 없이 나이로 차별하는 것</strong>을 금지합니다. 요양보호사 선생님 중에는 50·60대가 많습니다. 나이 대신 <strong>필요한 업무</strong>(예: "어르신 이동 보조가 필요합니다")를 적어 주세요.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">성별·용모 제한 — "여성만", "인상 좋은 분"</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">「남녀고용평등법」은 성별과 용모·키·체중 등을 이유로 채용을 제한하는 것을 금지합니다. 어르신이 같은 성별의 요양보호사를 원하시는 경우처럼 사정이 있다면, 성별을 못 박기보다 <strong>어르신 정보와 업무 내용</strong>을 적어 지원자가 판단하게 하는 편이 안전합니다. 애매하면 노무사나 고용노동부 상담(국번 없이 1350)으로 확인하세요.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">실제와 다른 조건</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">공고에 적은 시급·시간과 실제 계약이 다르면 분쟁이 되고, 지역에서 평판도 나빠집니다. 선생님들 사이 입소문은 생각보다 빠릅니다. <strong>지킬 수 있는 조건만</strong> 적어 주세요.</p>
+        </div>
+      </div>
+
+      <p>근로계약을 맺을 때는 임금, 근로시간, 휴일 등 근로조건을 서면으로 알려야 합니다. 공고에 적은 내용과 계약서 내용이 같아야 합니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 좋은 구인 공고는 센터의 첫 번째 홍보물입니다</h2>
+
+      <p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.4;margin:20px 0;">
+        <li>✅ 공고 맨 위에 <strong>동네, 요일·시간, 어르신 상태, 숫자로 적은 시급</strong>을 넣습니다.</li>
+        <li>✅ "급구", "시급 협의", "친절한 분" 대신 <strong>구체적인 정보</strong>로 바꿉니다.</li>
+        <li>✅ 2027년 <strong>최저임금 10,700원</strong> 이상인지, 휴일 수당·교통비를 실제대로 적었는지 확인합니다.</li>
+        <li>✅ 고용24, 교육원, 동네 앱 등 <strong>여러 곳에 올리고</strong> 어디서 연락이 오는지 메모합니다.</li>
+        <li>✅ <strong>나이·성별 제한</strong> 표현은 쓰지 않습니다.</li>
+      </ul>
+
+      <p>구인 공고는 지원자에게 센터를 처음 보여 주는 글입니다. 읽는 사람이 궁금해할 것부터 답해 주는 원리는 <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">보호자에게 읽히는 블로그 글</a>과 똑같습니다. 공고를 보고 센터를 검색했을 때, 잘 정리된 온라인 모습이 있다면 선생님들의 연락도 더 쉬워집니다.</p>
+
+      <p>우리 센터의 온라인 모습이 지금 어느 정도인지 궁금하시다면, <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">수급자도, 선생님도 찾아오는 센터를 함께 만들어 드립니다</p>
+        <p style="color:#374151;margin-bottom:24px;">센터 블로그·플레이스부터 채용 안내 글까지,<br>우리 센터에 맞는 방법을 솔직하게 말씀드리겠습니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">좋은 선생님과 함께 성장하는 센터, 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 app.get('/column/long-term-care-changes-2027', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'long-term-care-changes-2027',
