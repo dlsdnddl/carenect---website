@@ -211,6 +211,10 @@ function initializeContactForm() {
             const result = await response.json();
 
             if (result.success) {
+                // GA4 전환: 무료상담 신청 완료 (개인정보는 보내지 않음)
+                if (typeof gtag === 'function') {
+                    gtag('event', 'generate_lead', { form_name: 'contact' });
+                }
                 // Show success message
                 alert(result.message);
                 contactForm.reset();

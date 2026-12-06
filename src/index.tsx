@@ -533,7 +533,7 @@ app.get('/column', (c) => {
         </button>
 
         <!-- Scripts -->
-        <script src="/static/app.js?v=20251028-2"></script>
+        <script src="/static/app.js?v=20261206"></script>
         
         <!-- Pagination Script -->
         <script>
@@ -1796,6 +1796,11 @@ document.getElementById('btnLead').addEventListener('click', async () => {
       })
     });
   } catch(e) { /* silent */ }
+
+  // GA4 전환: 자가진단 리드 제출 (개인정보는 보내지 않음)
+  if (typeof gtag === 'function') {
+    gtag('event', 'generate_lead', { form_name: 'diagnosis', score: total, grade: grade.name });
+  }
 
   document.getElementById('leadFormWrap').style.display = 'none';
   document.getElementById('leadSuccess').style.display = 'block';
@@ -6390,15 +6395,6 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
         
         <!-- Styles -->
         <link href="/static/style.css?v=20251028-2" rel="stylesheet">
-        
-        <!-- Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
-        </script>
     </head>
     <body>
         <!-- Header -->
@@ -6574,7 +6570,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
         </button>
 
         <!-- JavaScript -->
-        <script src="/static/app.js?v=20251028-2"></script>
+        <script src="/static/app.js?v=20261206"></script>
         
         <script>
         // Article-specific JavaScript
@@ -7271,7 +7267,7 @@ app.get('/', (c) => {
         </div>
 
         <!-- Scripts -->
-        <script src="/static/app.js?v=20251028-2"></script>
+        <script src="/static/app.js?v=20261206"></script>
         
         <script>
         // Privacy Modal Functions
