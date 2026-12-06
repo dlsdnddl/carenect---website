@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:20: 2027 장기요양 변화 (원장님 실무 Q&A) - 최종 고시 후 갱신 필요 -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/long-term-care-changes-2027'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.06</span>
+                            </div>
+                            <h3><a href="/column/long-term-care-changes-2027" style="color:inherit;text-decoration:none;">2027년 장기요양, 방문요양센터는 무엇이 바뀌고 무엇을 준비해야 하나요?</a></h3>
+                            <p class="column-excerpt">
+                                1·2등급 재가 한도가 30만 원 넘게 오르고, 종일방문요양 수가와 유급휴일 가산도 바뀝니다. 보건복지부 발표를 바탕으로 방문요양센터가 1월 전에 챙길 체크리스트를 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:19: 블로그 주제 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-blog-topic-guide'">
                             <div class="column-meta">
@@ -1799,6 +1811,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'long-term-care-changes-2027', date: '2026-12-06', category: '원장님 실무 Q&A', title: '2027년 장기요양, 방문요양센터는 무엇이 바뀌고 무엇을 준비해야 하나요?' },
   { slug: 'home-care-blog-topic-guide', date: '2026-12-04', category: '원장님 실무 Q&A', title: '방문요양 블로그, 무슨 주제로 써야 보호자가 찾아올까요?' },
   { slug: 'home-care-naver-place-guide', date: '2026-12-04', category: '원장님 실무 Q&A', title: '방문요양센터 네이버 플레이스, 무엇부터 해야 상담 전화가 올까요?' },
   { slug: 'home-care-marketing-trend-2026', date: '2026-05-26', category: '마케팅 전략', title: '방문요양 마케팅, 이제는 이렇게 흐름이 바뀌었습니다. 놓치면 뒤처집니다.' },
@@ -2208,6 +2221,175 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/long-term-care-changes-2027', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'long-term-care-changes-2027',
+    id: 20,
+    title: '2027년 장기요양, 방문요양센터는 무엇이 바뀌고 무엇을 준비해야 하나요?',
+    description: '2027년 장기요양 재가급여 한도액이 1등급 289만 1,400원, 2등급 268만 2,300원으로 오르고 방문요양 횟수와 요양보호사 처우 기준도 바뀝니다. 보건복지부 발표를 바탕으로 방문요양센터가 1월 전에 준비할 것을 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.06',
+    keywords: ['2027 장기요양', '2027 장기요양 수가', '2027 재가급여 한도액', '2027 방문요양 변화', '2027 장기요양보험료', '장기요양 제도 변화', '방문요양센터 운영', '종일방문요양 수가', '통합재가서비스', '케어넥 마케팅'],
+    content: `
+      <p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+        <strong>"내년에 장기요양이 바뀐다는데, 뭐가 바뀌는지 정리가 안 돼요."</strong><br>
+        <strong>"보호자가 물어보시면 뭐라고 설명해야 하죠?"</strong><br>
+        <strong>"우리 센터에는 득인가요, 실인가요?"</strong>
+      </p>
+
+      <p>원장님, 연말이면 꼭 나오는 질문들입니다. 2027년 장기요양 변화를 방문요양센터 운영 관점에서만 추려 정리해 드리겠습니다.</p>
+
+      <div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:14px 18px;margin:20px 0;font-size:0.92rem;color:#4b5563;line-height:1.8;">
+        📅 이 글은 <strong>2026년 10월 30일 보건복지부 장기요양위원회 의결 내용</strong>을 기준으로 썼습니다. 최종 고시가 나오면 내용을 갱신하겠습니다. (작성: 2026년 12월 6일)
+      </div>
+
+      <div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+        <p style="margin:0;color:#14532d;line-height:1.9;">2027년의 핵심은 <strong>1·2등급 중증 어르신의 재가급여 월 한도액이 30만 원 넘게 오르는 것</strong>과 <strong>요양보호사 처우 개선</strong>입니다. 1월이 오기 전에 <strong>중증 수급자의 급여계획과 보호자 안내</strong>부터 점검하시는 것이 좋습니다.</p>
+      </div>
+
+      <!-- 케어넥 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
+          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
+          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 2027년 장기요양, 무엇이 정해졌나요?</h2>
+
+      <p>보건복지부 발표에서 방문요양센터와 직접 관련된 숫자만 모았습니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 12px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 6px;">재가급여 월 한도액 (방문요양·방문목욕·방문간호·주야간보호·단기보호)</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>1등급: 2,512,900원 → <strong>2,891,400원</strong> (+378,500원)</li>
+            <li>2등급: 2,331,200원 → <strong>2,682,300원</strong> (+351,100원)</li>
+            <li>3~5등급·인지지원등급: 등급별로 소폭 인상 (전체 인상 폭은 등급별 2만 3,880원 ~ 37만 8,500원)</li>
+          </ul>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 12px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 6px;">방문요양 월 최대 이용 횟수 (3시간 기준)</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>1등급: 44회 → <strong>48회</strong></li>
+            <li>2등급: 40회 → <strong>45회</strong></li>
+          </ul>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 12px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 6px;">수가·처우</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>종일방문요양 1회 수가: 177,680원 → <strong>206,030원</strong> (주휴수당 반영)</li>
+            <li>유급휴일에 방문요양 제공 시 가산율 <strong>60%</strong>로 상향</li>
+            <li>섬·벽지 원거리 교통비 <strong>30%</strong> 인상 (2014년 이후 처음)</li>
+          </ul>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 6px;">보험료</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>장기요양보험료율: 0.9448% → <strong>0.9994%</strong> (5.78% 인상)</li>
+            <li>세대당 월평균 보험료: 19,029원 → <strong>20,129원</strong> (+1,100원)</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="font-size:0.9rem;color:#6b7280;">출처: 보건복지부 보도자료 「중증 어르신 재가 돌봄 월 이용 한도액 최대 37만 원 인상」(2026.10.30). 3~5등급·인지지원등급의 등급별 금액은 최종 고시 확인 후 추가하겠습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 우리 센터 수급자에게는 무엇이 달라지나요?</h2>
+
+      <p>변화가 큰 쪽은 <strong>1·2등급 중증 어르신</strong>입니다. 정부가 이번 인상의 목적을 "중증 어르신이 살던 집에서 더 충분히 돌봄을 받도록"이라고 밝힌 만큼, 한도가 늘어난 만큼 <strong>방문 횟수나 시간을 늘릴 여지</strong>가 생깁니다.</p>
+
+      <p>반면 3~5등급 어르신은 인상 폭이 작아, 이용 방식이 크게 달라지지는 않을 가능성이 큽니다.</p>
+
+      <p>여기서 원장님이 꼭 챙기셔야 할 점이 있습니다.</p>
+
+      <p style="background:#fffbeb;border-left:4px solid #f59e0b;padding:16px 20px;border-radius:8px;font-weight:600;color:#92400e;margin:20px 0;">
+        이용을 늘리면 본인부담금도 함께 늘어납니다. 보호자께 '한도가 늘었다'는 소식과 함께 '이용을 늘리면 부담도 늘어난다'는 점을 같이 설명해야 오해가 없습니다.
+      </p>
+
+      <p>예를 들어 재가급여 본인부담률이 15%인 일반 수급자가 늘어난 한도를 모두 쓴다면, 본인부담금은 <strong>1등급 월 약 5만 7천 원, 2등급 월 약 5만 3천 원</strong> 늘어납니다. (감경·면제 대상자는 다릅니다.) 이 숫자를 미리 알려 드리면, 보호자는 "설명을 잘해 주는 센터"로 기억합니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 요양보호사와 센터 운영에는 무엇이 달라지나요?</h2>
+
+      <ul style="padding-left:20px;line-height:2.2;margin:20px 0;">
+        <li><strong>종일방문요양 수가 인상</strong> — 주휴수당이 반영되어, 종일방문요양을 제공하는 센터는 인건비 부담을 덜 수 있습니다.</li>
+        <li><strong>유급휴일 가산율 60%</strong> — 휴일에 방문요양을 맡는 요양보호사를 배치하기가 한결 수월해집니다. 휴일 근무표를 다시 짜 볼 때입니다.</li>
+        <li><strong>원거리 교통비 30% 인상</strong> — 섬·벽지처럼 이동 거리가 긴 지역을 맡는 센터에 해당합니다.</li>
+        <li><strong>사회복지사 가산·장기근속장려금 개선</strong> — 방문요양 사회복지사 가산 제도가 손질되고, 장기근속장려금은 같은 대표자(법인) 안에서 직종을 바꿨다가 돌아와도 이전 근무 기간을 이어서 인정하는 방향으로 바뀝니다. 세부 기준은 고시를 확인하셔야 합니다.</li>
+      </ul>
+
+      <p>요양보호사를 구하기 어려운 요즘, 처우가 나아지는 부분은 <strong>구인 공고와 면접에서 적극적으로 알릴 거리</strong>이기도 합니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 통합재가 확대, 우리 센터와 무슨 관계가 있나요?</h2>
+
+      <p>통합재가는 한 기관이 방문요양·방문간호·주야간보호 등을 함께 제공하는 방식입니다. 정부는 제공기관을 <strong>2026년 7월 418곳에서 2027년 700곳까지</strong> 늘리겠다고 밝혔습니다.</p>
+
+      <p>여기에 통합재가기관을 중심으로 <strong>정기순회·수시대응형 시범사업</strong>도 추진됩니다. 하루에 여러 번 짧게 방문해 식사·복약·배설을 돕고, 필요할 때 추가로 방문하는 방식으로, 월급제 요양보호사가 배치되고 월정액으로 운영될 예정입니다. (시작 시기와 지역은 아직 발표되지 않았습니다.)</p>
+
+      <p>방문요양만 하는 센터라면 두 가지를 생각해 보실 때입니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.2;margin:20px 0;">
+        <li>보호자에게 <strong>"우리 센터만의 강점"</strong>을 더 분명하게 보여 주고 있는지 — 같은 동네에 통합재가기관이 생기면, 보호자는 비교를 시작합니다.</li>
+        <li>장기적으로 <strong>통합재가나 시범사업 참여</strong>가 우리 센터에 맞는지 — 지역 공고가 나오면 조건을 살펴보시는 것이 좋습니다.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 1월이 오기 전에 무엇을 준비해야 하나요?</h2>
+
+      <div style="background:#f8fafc;border-radius:12px;padding:24px 28px;margin:24px 0;border:1px solid #e5e7eb;">
+        <p style="font-weight:700;color:#374151;margin-bottom:12px;">✔ 12월 체크리스트</p>
+        <ol style="padding-left:20px;margin:0;line-height:2.2;color:#374151;">
+          <li><strong>1·2등급 수급자 명단 정리</strong> — 늘어난 한도로 이용을 늘리실 분이 있는지 확인합니다.</li>
+          <li><strong>보호자 안내문 준비</strong> — 한도 인상과 본인부담금 변화를 한 장으로 정리해 문자나 우편으로 보냅니다.</li>
+          <li><strong>근무표 다시 보기</strong> — 휴일 근무, 종일방문요양 배치를 바뀐 가산 기준에 맞춰 점검합니다.</li>
+          <li><strong>최종 고시 확인</strong> — 등급별 금액과 세부 기준은 보건복지부 고시와 국민건강보험공단 안내로 다시 확인합니다.</li>
+          <li><strong>블로그·플레이스에 안내 글 올리기</strong> — "2027년 장기요양, 우리 부모님은 무엇이 달라지나요?" 같은 글은 지금 보호자가 가장 많이 찾는 정보입니다.</li>
+        </ol>
+      </div>
+
+      <p>5번은 특히 놓치지 마세요. 제도가 바뀌는 시기는 보호자가 스스로 검색을 많이 하는 때입니다. 이때 쉽게 정리된 글을 올려 둔 센터가 먼저 발견됩니다. 글을 어떻게 쓰고 어디에 올릴지는 <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">방문요양 블로그 주제 정하는 법</a>과 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스 관리법</a>에 정리해 두었습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 바뀐 제도를 먼저 설명하는 센터가 신뢰받습니다</h2>
+
+      <p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.4;margin:20px 0;">
+        <li>✅ 2027년 <strong>1등급 재가 한도는 289만 1,400원, 2등급은 268만 2,300원</strong>으로 크게 오릅니다.</li>
+        <li>✅ 이용이 늘면 <strong>본인부담금도 늘어난다는 점</strong>을 보호자께 함께 설명해야 합니다.</li>
+        <li>✅ 종일방문요양 수가, 유급휴일 가산 등 <strong>요양보호사 처우 관련 기준</strong>이 바뀝니다.</li>
+        <li>✅ 통합재가 확대로 <strong>지역 경쟁 구도</strong>가 달라질 수 있습니다.</li>
+      </ul>
+
+      <p>제도가 바뀌는 때는 보호자의 불안이 커지는 때이기도 합니다. 그 불안에 가장 먼저, 가장 쉽게 답해 주는 센터가 다음 수급자의 선택을 받습니다.</p>
+
+      <p>우리 센터의 온라인 안내가 지금 어느 정도인지 궁금하시다면, <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">2027년 보호자 안내 콘텐츠, 같이 준비해드립니다</p>
+        <p style="color:#374151;margin-bottom:24px;">바뀌는 제도를 보호자가 이해하기 쉬운 블로그 글과 안내문으로<br>정리하는 방법을 솔직하게 말씀드리겠습니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">바뀌는 제도 앞에서도 흔들리지 않는 센터, 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 app.get('/column/home-care-blog-topic-guide', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'home-care-blog-topic-guide',

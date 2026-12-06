@@ -63,3 +63,6 @@ npx wrangler pages deploy dist --project-name carenect   # 운영 배포
 - 공유 이미지(og:image)는 `public/static/og/<slug>.png`. 홈은 `public/static/og-image.jpg`.
 - 칼럼 id 는 예전 글끼리 겹침(4,5,6). 지금은 id 를 링크나 이미지에 쓰지 않으므로 그대로 둠.
 - 목록 카드의 조회수·좋아요 숫자(column-stats)는 고정값임. 새 카드에는 넣지 않음.
+
+## 갱신 예정 칼럼
+- `long-term-care-changes-2027` (2026-12-06 발행): 2026-10-30 장기요양위원회 의결 기준. 최종 고시(보통 12월 말~1월) 나오면 3~5등급·인지지원등급 한도액 추가, 시행일·사회복지사 가산·장기근속장려금 세부 기준 확인, 상단 "작성일/기준" 문구 갱신.
