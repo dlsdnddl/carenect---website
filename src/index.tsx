@@ -2277,11 +2277,11 @@ app.get('/column/home-care-naver-ads-guide', (c) => {
 
       <!-- 케어넥 강점 박스 -->
       <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
-        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
         <ul style="list-style:none;padding:0;margin:0;line-height:2;">
-          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
-          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
-          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+          <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+          <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+          <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
         </ul>
       </div>
 
@@ -2457,11 +2457,11 @@ app.get('/column/home-care-caregiver-job-posting', (c) => {
 
       <!-- 케어넥 강점 박스 -->
       <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
-        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
         <ul style="list-style:none;padding:0;margin:0;line-height:2;">
-          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
-          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
-          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+          <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+          <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+          <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
         </ul>
       </div>
 
@@ -2667,11 +2667,11 @@ app.get('/column/long-term-care-changes-2027', (c) => {
 
       <!-- 케어넥 강점 박스 -->
       <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
-        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
         <ul style="list-style:none;padding:0;margin:0;line-height:2;">
-          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
-          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
-          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+          <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+          <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+          <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
         </ul>
       </div>
 
@@ -2836,11 +2836,11 @@ app.get('/column/home-care-blog-topic-guide', (c) => {
 
       <!-- 케어넥 강점 박스 -->
       <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
-        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
         <ul style="list-style:none;padding:0;margin:0;line-height:2;">
-          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
-          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
-          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+          <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+          <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+          <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
         </ul>
       </div>
 
@@ -3031,11 +3031,11 @@ app.get('/column/home-care-naver-place-guide', (c) => {
 
       <!-- 케어넥 강점 박스 -->
       <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
-        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
         <ul style="list-style:none;padding:0;margin:0;line-height:2;">
-          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
-          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
-          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+          <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+          <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+          <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
         </ul>
       </div>
 
@@ -5999,11 +5999,11 @@ app.get('/column/home-care-marketing-trend-2026', (c) => {
 
       <!-- 케어넥 강점 박스 -->
       <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
-        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
         <ul style="list-style:none;padding:0;margin:0;line-height:2;">
-          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
-          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
-          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+          <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+          <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+          <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
         </ul>
       </div>
 
@@ -6234,11 +6234,11 @@ app.get('/column/why-some-centers-get-inquiries', (c) => {
 
       <!-- 케어넥 강점 박스 -->
       <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
-        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
         <ul style="list-style:none;padding:0;margin:0;line-height:2;">
-          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
-          <li>✔ 방문요양 업종 전문 마케팅</li>
-          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+          <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+          <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+          <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
         </ul>
       </div>
 
@@ -6589,7 +6589,7 @@ app.get('/column/home-care-online-marketing-guide', (c) => {
         <ul style="margin: 0; padding-left: 20px; color: #0c4a6e;">
           <li>요양보호사 교육원 직접 운영 → 업계 현장을 아는 마케터</li>
           <li>마케팅 14년 실전 경력 → 검증된 노하우</li>
-          <li>실증 성과: 오픈 6개월 만에 수급자 70명 돌파, 2호점 준비 중</li>
+          <li>실증 성과: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
         </ul>
       </div>
 
