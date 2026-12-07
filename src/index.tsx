@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:22: 네이버 광고 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-naver-ads-guide'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.07</span>
+                            </div>
+                            <h3><a href="/column/home-care-naver-ads-guide" style="color:inherit;text-decoration:none;">방문요양센터 네이버 광고, 해야 할까요? 얼마로 시작하고 무엇을 조심해야 하나요?</a></h3>
+                            <p class="column-excerpt">
+                                광고비만 나가고 문의가 없다면 순서와 문구를 먼저 보세요. 파워링크·플레이스 광고 시작법, 광고비가 새는 곳 점검표, 본인부담금 할인처럼 법에 걸리는 문구를 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:21: 요양보호사 구인 공고 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-caregiver-job-posting'">
                             <div class="column-meta">
@@ -1828,6 +1840,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'home-care-naver-ads-guide', date: '2026-12-07', category: '원장님 실무 Q&A', title: '방문요양센터 네이버 광고, 해야 할까요? 얼마로 시작하고 무엇을 조심해야 하나요?' },
   { slug: 'home-care-caregiver-job-posting', date: '2026-12-06', category: '원장님 실무 Q&A', title: '방문요양 요양보호사 구인, 공고를 어떻게 써야 지원자가 연락할까요?' },
   { slug: 'long-term-care-changes-2027', date: '2026-12-06', category: '원장님 실무 Q&A', title: '2027년 장기요양, 방문요양센터는 무엇이 바뀌고 무엇을 준비해야 하나요?' },
   { slug: 'home-care-blog-topic-guide', date: '2026-12-04', category: '원장님 실무 Q&A', title: '방문요양 블로그, 무슨 주제로 써야 보호자가 찾아올까요?' },
@@ -2239,6 +2252,186 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/home-care-naver-ads-guide', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'home-care-naver-ads-guide',
+    id: 22,
+    title: '방문요양센터 네이버 광고, 해야 할까요? 얼마로 시작하고 무엇을 조심해야 하나요?',
+    description: '방문요양센터 네이버 광고(파워링크·플레이스 광고)는 플레이스와 블로그를 갖춘 뒤 동네 키워드와 작은 하루 예산으로 시작하세요. 광고비가 새는 곳 점검법과 본인부담금 할인 등 노인장기요양보험법상 쓰면 안 되는 광고 문구까지 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.07',
+    keywords: ['방문요양 네이버 광고', '방문요양 파워링크', '방문요양센터 광고', '플레이스 광고', '요양센터 광고비', '방문요양 광고 문구', '본인부담금 할인 광고', '노인장기요양보험법 35조', '방문요양 마케팅', '케어넥 마케팅'],
+    content: `
+      <p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+        <strong>"광고 대행사에서 하루에도 몇 번씩 전화가 와요."</strong><br>
+        <strong>"네이버 광고를 해 봤는데 돈만 나가고 문의는 없었어요."</strong><br>
+        <strong>"우리 같은 작은 센터도 광고를 해야 하나요?"</strong>
+      </p>
+
+      <p>원장님, 네이버 광고는 방문요양센터 원장님들이 가장 많이 망설이는 마케팅입니다. 솔직하게 말씀드리겠습니다. 광고 자체가 나쁜 것은 아닙니다. 다만 <strong>순서와 문구</strong>를 잘못 잡으면 광고비만 나가고, 문구에 따라서는 법 위반이 될 수도 있습니다.</p>
+
+      <div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+        <p style="margin:0;color:#14532d;line-height:1.9;">네이버 광고는 <strong>플레이스와 블로그가 갖춰진 뒤에</strong> 켜야 효과가 납니다. 시작은 <strong>작은 하루 예산과 "우리 동네 + 방문요양" 키워드</strong>로 하고, <strong>"본인부담금 할인·면제" 같은 문구는 절대 쓰지 않습니다.</strong> 노인장기요양보험법 위반입니다.</p>
+      </div>
+
+      <!-- 케어넥 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">📌 케어넥 마케팅 핵심 강점</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+          <li>✔ 요양보호사 교육원 운영 경험 보유</li>
+          <li>✔ 방문요양 업종 전문 마케팅 14년 경력</li>
+          <li>✔ 반년 만에 수급자 70명+ 모집, 2호점 확장 실적</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 광고부터 해야 하나요, 플레이스·블로그부터 해야 하나요?</h2>
+
+      <p><strong>플레이스와 블로그가 먼저입니다.</strong> 이유는 간단합니다. 광고를 보고 들어온 보호자도 바로 전화하지 않습니다. 센터 이름을 다시 검색해서 <strong>플레이스 사진, 후기, 블로그 글</strong>을 확인한 뒤에 전화합니다.</p>
+
+      <p>그런데 플레이스에 사진 몇 장뿐이고 블로그는 1년 전 글에서 멈춰 있다면 어떨까요? 광고비를 내고 데려온 보호자가 그 화면을 보고 다른 센터로 넘어갑니다. 광고는 <strong>사람을 데려오는 일</strong>이고, 계약은 <strong>데려온 사람이 보는 화면</strong>이 만듭니다.</p>
+
+      <div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:24px 0;">
+        <p style="font-weight:700;color:#111827;margin:0 0 8px;">광고 켜기 전에 확인할 것</p>
+        <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+          <li>네이버 플레이스에 센터 사진, 운영 시간, 서비스 지역이 채워져 있나요?</li>
+          <li>최근 3개월 안에 쓴 블로그 글이 있나요?</li>
+          <li>휴대폰으로 센터를 검색했을 때 전화 걸기가 바로 보이나요?</li>
+        </ul>
+      </div>
+
+      <p>아직 준비가 덜 됐다면 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스 정리</a>와 <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">보호자가 찾는 블로그 주제</a>부터 보시길 권합니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 네이버 광고는 어떤 종류가 있나요?</h2>
+
+      <p>방문요양센터가 주로 고민하는 네이버 광고는 두 가지입니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">파워링크 (검색 결과 광고)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">보호자가 "○○동 방문요양"처럼 검색했을 때 검색 결과 위쪽에 <strong>"광고" 표시와 함께</strong> 나오는 광고입니다. 노출만으로는 돈이 나가지 않고, <strong>클릭할 때마다 비용</strong>이 나갑니다. 클릭 단가는 키워드와 경쟁에 따라 달라집니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">플레이스 광고 (지도·플레이스 영역 광고)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">지역 검색이나 지도에서 우리 센터의 플레이스를 위쪽에 보여 주는 광고입니다. 보호자가 광고를 누르면 <strong>바로 우리 센터 플레이스</strong>로 들어오기 때문에, 플레이스가 잘 정리돼 있을수록 효과가 납니다.</p>
+        </div>
+      </div>
+
+      <p>어느 쪽이든 핵심은 같습니다. <strong>광고가 데려온 보호자가 무엇을 보게 되는가</strong>입니다. 파워링크는 홈페이지나 블로그로, 플레이스 광고는 플레이스로 연결되니 연결되는 화면부터 점검하세요. 과금 방식과 최소 금액 같은 세부 기준은 바뀔 수 있으니 시작 전에 <strong>네이버 광고 공식 도움말</strong>에서 확인하시는 것이 정확합니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 얼마로, 어떤 키워드로 시작하나요?</h2>
+
+      <p>처음부터 큰돈을 쓸 필요가 없습니다. 아래 순서로 <strong>작게 시작해서 확인하고 늘리는 것</strong>이 안전합니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 넓은 키워드 대신 동네 키워드</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">"방문요양", "요양보호사"처럼 넓은 키워드는 전국에서 검색되고 경쟁도 치열합니다. 요양보호사 구직자가 누르는 경우도 많습니다. <strong>"○○동 방문요양", "○○구 재가센터", "○○시 방문요양 추천"</strong>처럼 우리 센터가 실제로 갈 수 있는 지역 이름을 붙인 키워드로 시작하세요.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 하루 예산 상한 걸기</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">하루 예산을 정해 두면 그 이상은 나가지 않습니다. 처음 한 달은 <strong>"잃어도 괜찮은 금액"</strong>으로 정하고, 문의가 실제로 들어오는지 본 뒤에 늘리세요.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">③ 전화 받을 수 있는 시간에만 노출</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">밤 11시에 광고를 보고 전화한 보호자는 받지 못한 전화로 끝납니다. 광고가 나오는 <strong>요일과 시간</strong>을 센터 운영 시간에 맞춰 두세요.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">④ 우리 지역에만 노출</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">서비스할 수 없는 먼 지역에서 들어온 클릭은 모두 낭비입니다. 광고가 나오는 <strong>지역</strong>을 실제 방문 가능한 범위로 좁혀 두세요. 다만 다른 지역에 사는 자녀가 부모님 동네를 검색하는 경우도 많으니, 키워드에 동네 이름을 넣는 것과 함께 쓰는 것이 좋습니다.</p>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 광고비만 나가고 문의가 없다면, 무엇을 봐야 하나요?</h2>
+
+      <p>"광고는 효과가 없다"고 결론 내리기 전에 아래 네 가지를 먼저 확인해 보세요. 대부분 이 중 하나에서 새고 있습니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">어떤 검색어로 클릭됐나요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">광고 관리 화면의 보고서에서 실제로 클릭된 검색어를 확인하세요. "요양보호사 구인", "요양보호사 자격증", "방문요양 창업"처럼 <strong>보호자가 아닌 사람의 검색어</strong>에 돈이 나가고 있다면, 그 단어를 <strong>제외 키워드</strong>로 등록합니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">광고 문구와 연결 화면이 맞나요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">광고에는 "등급 신청부터 도와드립니다"라고 써 놓고, 누르면 센터 인사말만 나오는 홈페이지로 간다면 보호자는 바로 나갑니다. <strong>광고에서 약속한 내용이 연결 화면 첫 부분</strong>에 있어야 합니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">휴대폰에서 전화 버튼이 보이나요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">보호자 대부분은 휴대폰으로 검색합니다. 연결 화면을 직접 휴대폰으로 열어서, <strong>스크롤하지 않아도 전화번호나 전화 버튼</strong>이 보이는지 확인하세요.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">문의가 어디서 왔는지 묻고 있나요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">상담 전화마다 <strong>"어디서 보고 연락 주셨어요?"</strong> 한 마디만 물어 메모해 두세요. 한 달만 모아도 광고, 플레이스, 블로그, 소개 중 무엇이 실제로 문의를 만드는지 보입니다.</p>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 광고에 쓰면 안 되는 문구는 무엇인가요?</h2>
+
+      <p>방문요양센터 광고에는 일반 가게와 다른 규칙이 있습니다. 경쟁이 심한 지역일수록 아래 문구의 유혹이 크지만, <strong>한 번의 광고 문구가 센터 운영 자체를 흔들 수 있습니다.</strong></p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ "본인부담금 할인", "본인부담금 면제", "본인부담금 0원"</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">노인장기요양보험법 제35조 제5항은 법에서 정한 면제·감경 외에 장기요양기관이 <strong>영리를 목적으로 본인부담금을 면제하거나 감경하는 것</strong>을 금지합니다. 기초생활수급자나 감경 대상자처럼 <strong>법에 따라 본인부담이 줄어드는 경우를 안내하는 것</strong>은 괜찮지만, 센터가 깎아 준다는 뜻으로 읽히는 문구는 안 됩니다.</p>
+        </div>
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ "상담만 받아도 선물", "등록 시 ○○ 증정", "소개해 주시면 사례"</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">같은 법 제35조 제6항은 <strong>금전, 물품, 향응 그 밖의 이익을 제공하거나 약속하면서</strong> 수급자를 소개·알선·유인하는 것을 금지합니다. 사은품, 현금성 혜택, 소개비가 여기에 해당할 수 있습니다.</p>
+        </div>
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 근거 없는 "지역 1위", "최고", "100% 만족"</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">객관적 근거가 없는 최상급 표현은 거짓·과장 광고가 될 수 있고, 보호자에게도 오히려 신뢰를 떨어뜨립니다. 숫자를 쓰려면 <strong>확인 가능한 사실</strong>(예: 운영 연수, 장기요양기관 평가 결과)만 쓰세요.</p>
+        </div>
+      </div>
+
+      <div style="background:#fff7ed;border-left:4px solid #f97316;padding:20px 24px;border-radius:12px;margin:24px 0;">
+        <p style="font-weight:700;color:#c2410c;margin:0 0 8px;">위반하면 어떻게 되나요?</p>
+        <p style="margin:0;color:#374151;line-height:1.9;">본인부담금 면제·감경(제35조 제5항)이나 수급자 유인·알선(제35조 제6항)을 위반하면 <strong>2년 이하의 징역 또는 2천만 원 이하의 벌금</strong>에 처할 수 있습니다(제67조). 또 시장·군수·구청장은 <strong>장기요양기관 지정을 취소하거나 6개월 범위에서 업무정지</strong>를 명할 수 있습니다(제37조).</p>
+      </div>
+
+      <p>대행사에 광고를 맡기더라도 <strong>광고 문구의 책임은 센터에 있습니다.</strong> 올라가는 문구는 원장님이 직접 한 번씩 확인하세요.</p>
+
+      <p>그렇다면 무엇을 내세워야 할까요? 보호자가 진짜 궁금한 것들입니다. <strong>"등급 신청부터 같이 도와드립니다", "첫 방문 전 요양보호사와 함께 인사드립니다", "○○동·○○동 방문 가능"</strong>처럼 센터가 실제로 하는 일을 구체적으로 적는 문구가 할인 문구보다 오래 갑니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 광고는 수도꼭지, 플레이스와 블로그는 물탱크입니다</h2>
+
+      <p>광고를 켜면 물이 나오고, 끄면 바로 멈춥니다. 반면 플레이스와 블로그는 한 번 채워 두면 광고를 끈 뒤에도 보호자를 맞이합니다. 물탱크가 비어 있는데 수도꼭지만 여는 것이 "광고비만 나가는" 상황입니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.4;margin:20px 0;">
+        <li>✅ 광고보다 <strong>플레이스·블로그 정리</strong>가 먼저입니다.</li>
+        <li>✅ <strong>동네 키워드, 하루 예산 상한, 운영 시간·지역 설정</strong>으로 작게 시작합니다.</li>
+        <li>✅ 클릭된 검색어를 보고 <strong>제외 키워드</strong>를 꾸준히 추가합니다.</li>
+        <li>✅ 상담 전화마다 <strong>"어디서 보셨어요?"</strong>를 묻고 기록합니다.</li>
+        <li>✅ <strong>본인부담금 할인·면제, 사은품·소개비</strong> 문구는 절대 쓰지 않습니다.</li>
+      </ul>
+
+      <p>우리 센터가 광고를 켤 준비가 됐는지 궁금하시다면, <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">광고를 켜기 전에, 무료로 점검해 드립니다</p>
+        <p style="color:#374151;margin-bottom:24px;">지금 광고를 해도 되는 상태인지, 먼저 손볼 곳은 어디인지<br>솔직하게 말씀드리겠습니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">광고비가 헛되지 않는 센터, 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 app.get('/column/home-care-caregiver-job-posting', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'home-care-caregiver-job-posting',
