@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:23: 화성 4개 구 (지역 마케팅) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/hwaseong-home-care-marketing'">
+                            <div class="column-meta">
+                                <span class="column-category">지역 마케팅</span>
+                                <span class="column-date">2026.12.08</span>
+                            </div>
+                            <h3><a href="/column/hwaseong-home-care-marketing" style="color:inherit;text-decoration:none;">화성 방문요양 홍보, 4개 구로 나뉜 지금 무엇을 바꿔야 할까요?</a></h3>
+                            <p class="column-excerpt">
+                                화성시가 4개 구로 나뉘면서 보호자의 검색어도 바뀌고 있습니다. 구별 70세 이상 인구를 직접 계산해 보고, 방문요양센터가 홍보 지역을 정하고 새 구 이름을 반영하는 방법을 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:22: 네이버 광고 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-naver-ads-guide'">
                             <div class="column-meta">
@@ -1840,6 +1852,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'hwaseong-home-care-marketing', date: '2026-12-08', category: '지역 마케팅', title: '화성 방문요양 홍보, 4개 구로 나뉜 지금 무엇을 바꿔야 할까요?' },
   { slug: 'home-care-naver-ads-guide', date: '2026-12-07', category: '원장님 실무 Q&A', title: '방문요양센터 네이버 광고, 해야 할까요? 얼마로 시작하고 무엇을 조심해야 하나요?' },
   { slug: 'home-care-caregiver-job-posting', date: '2026-12-06', category: '원장님 실무 Q&A', title: '방문요양 요양보호사 구인, 공고를 어떻게 써야 지원자가 연락할까요?' },
   { slug: 'long-term-care-changes-2027', date: '2026-12-06', category: '원장님 실무 Q&A', title: '2027년 장기요양, 방문요양센터는 무엇이 바뀌고 무엇을 준비해야 하나요?' },
@@ -2252,6 +2265,187 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/hwaseong-home-care-marketing', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'hwaseong-home-care-marketing',
+    id: 23,
+    title: '화성 방문요양 홍보, 4개 구로 나뉜 지금 무엇을 바꿔야 할까요?',
+    description: '화성시가 2026년 만세구·효행구·병점구·동탄구 4개 구로 나뉘었습니다. 화성시 공공데이터로 계산한 구별 70세 이상 인구와 함께, 방문요양센터가 플레이스·블로그·광고에 새 구 이름을 반영하고 홍보 지역을 정하는 방법을 정리했습니다.',
+    category: '지역 마케팅',
+    date: '2026.12.08',
+    keywords: ['화성 방문요양', '화성 방문요양 홍보', '동탄구 방문요양', '만세구 방문요양', '효행구 방문요양', '병점구 방문요양', '봉담 방문요양', '향남 방문요양', '화성시 4개 구', '케어넥 마케팅'],
+    content: `
+      <p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+        <strong>"화성이 구로 나뉘었다는데, 우리 센터 홍보도 바꿔야 하나요?"</strong><br>
+        <strong>"화성은 젊은 도시라 방문요양 수요가 적다던데요."</strong><br>
+        <strong>"동탄에 센터가 있으면 동탄만 해야 하나요?"</strong>
+      </p>
+
+      <p>원장님, 화성에서 방문요양센터를 운영하신다면 올해 꼭 짚고 넘어가야 할 변화가 있습니다. 2026년 2월 1일, 화성시에 <strong>만세구·효행구·병점구·동탄구</strong> 4개 구가 생겼습니다. 보호자가 센터를 찾는 검색어도 "화성 방문요양"에서 <strong>"○○구 방문요양"</strong>으로 바뀌어 갈 수 있습니다. 솔직하게 말씀드리겠습니다. 지금 홍보 문구에 아직 "화성시 전 지역"만 적혀 있다면, 손볼 때가 됐습니다.</p>
+
+      <div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+        <p style="margin:0;color:#14532d;line-height:1.9;">화성은 이제 <strong>"구" 단위로 검색되는 도시</strong>입니다. 플레이스와 블로그의 지역 표기를 <strong>새 구 이름과 동네 이름</strong>으로 바꾸고, 서비스는 여러 구에 걸쳐도 <strong>홍보는 구마다 따로</strong> 하는 것이 먼저입니다.</p>
+      </div>
+
+      <!-- 케어넥 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+          <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+          <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+          <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 화성시가 4개 구로 나뉘면서 무엇이 달라졌나요?</h2>
+
+      <p>인구 100만 명에 가까운 화성시는 2026년 2월 1일 4개 일반구를 출범시켰습니다. 구별로 맡는 동네는 이렇습니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">만세구 (서부)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">우정읍, 향남읍, 남양읍, 마도면, 송산면, 서신면, 팔탄면, 장안면, 양감면, 새솔동</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">효행구 (중북부)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">봉담읍, 비봉면, 매송면, 정남면, 기배동</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">병점구 (동부 도심)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">진안동, 병점1동, 병점2동, 반월동, 화산동</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">동탄구 (동탄신도시)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">동탄1동 ~ 동탄9동</p>
+        </div>
+      </div>
+
+      <p>마케팅에서 중요한 변화는 <strong>보호자의 말과 검색어</strong>입니다. 주소, 구청, 각종 안내문에 새 구 이름이 쓰이기 시작하면, 보호자도 자연스럽게 "동탄구 방문요양", "만세구 요양센터"처럼 검색하게 됩니다. 우리 센터 정보에 새 구 이름이 없으면 그 검색에서 보이기 어렵습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 화성은 "젊은 도시"인데, 방문요양 수요가 있나요?</h2>
+
+      <p>화성은 전국에서 가장 젊은 도시 중 하나로 꼽힙니다. 하지만 구별로 나눠 보면 이야기가 달라집니다. 화성시가 공개한 인구 자료(2026년 8월 31일 기준)로 구별 <strong>70세 이상 인구</strong>를 직접 계산해 봤습니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">만세구 — 70세 이상 약 2만 6,600명 (11.4%)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">4개 구 중 어르신이 가장 많고 비율도 가장 높습니다. 특히 <strong>서신면(27.0%), 송산면(24.4%), 양감면(23.8%), 장안면(23.3%)</strong>은 주민 네다섯 명 중 한 명이 70세 이상입니다. 숫자로는 향남읍(약 6,400명)과 남양읍(약 5,800명)이 가장 많습니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">효행구 — 70세 이상 약 1만 5,900명 (9.9%)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;"><strong>봉담읍 한 곳에만 약 8,800명</strong>으로, 화성 전체 읍면동 가운데 70세 이상 어르신이 가장 많은 곳입니다. 매송면(22.9%), 정남면(20.2%)은 비율이 높습니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">동탄구 — 70세 이상 약 1만 7,400명 (4.1%)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">비율은 4개 구 중 가장 낮지만, 인구가 43만 명이라 <strong>어르신 숫자는 만세구 다음으로 많습니다.</strong> 병점구보다도 많습니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">병점구 — 70세 이상 약 1만 3,300명 (7.6%)</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">진안동(약 3,400명), 화산동(약 3,100명), 병점1동(약 2,900명) 순으로 많습니다.</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.9rem;color:#6b7280;">※ 화성시 공공데이터(경기도 화성시_인구, 2026.8.31 기준)를 바탕으로 계산했습니다. 원자료가 10세 단위라 65세 대신 70세 이상으로 집계했습니다.</p>
+
+      <p>여기서 두 가지를 알 수 있습니다. 첫째, <strong>화성 전체로는 70세 이상이 약 7만 3,000명</strong>입니다. "젊은 도시라 수요가 없다"는 말은 맞지 않습니다. 둘째, <strong>"비율이 낮은 곳 = 수요가 적은 곳"이 아닙니다.</strong> 동탄구처럼 비율은 낮아도 어르신 수가 많은 곳이 있고, 신도시에서는 근처에 사는 자녀가 부모님 돌봄을 알아보며 검색하는 경우도 많습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 우리 센터는 어느 구를 겨냥해 홍보해야 하나요?</h2>
+
+      <p>방문요양은 어르신 댁 가까이 사는 요양보호사를 연결하면 되기 때문에, <strong>센터 사무실 위치 때문에 서비스 지역을 좁게 잡을 필요는 없습니다.</strong> 다만 홍보할 구를 정할 때는 두 가지를 먼저 따져 보세요.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 그 동네에서 요양보호사를 구할 수 있나요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">어르신을 모셔도 그 동네에 갈 선생님이 없으면 서비스를 시작할 수 없습니다. 특히 만세구 서부처럼 넓고 어르신 비율이 높은 면 지역은, 수요는 있어도 <strong>선생님 구하기가 더 큰 과제</strong>일 수 있습니다. 수급자 홍보와 <a href="/column/home-care-caregiver-job-posting" style="color:#2563eb;font-weight:600;">요양보호사 구인</a>을 같은 지역에서 함께 진행해야 하는 이유입니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 센터 직원의 방문 관리가 가능한가요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">요양보호사가 매일 가더라도, 센터는 정기적으로 수급자 가정을 찾아 서비스 상태를 확인하는 관리 업무를 해야 합니다. 담당 어르신이 여러 구에 넓게 흩어지면 이 관리가 버거워집니다. 우리 센터가 <strong>꾸준히 관리할 수 있는 범위</strong>가 어디까지인지 정해 두세요.</p>
+        </div>
+      </div>
+
+      <p>그리고 가장 중요한 원칙이 하나 있습니다. <strong>서비스는 여러 구에 걸쳐도 되지만, 홍보는 구마다 따로 해야 합니다.</strong> "화성시 전 지역 가능"이라는 한 줄은 어느 구 검색에서도 눈에 띄지 않습니다. 반대로 "봉담읍 방문요양", "향남읍 방문요양"처럼 구체적인 동네 이름으로 쓴 글은 그 동네 보호자에게 정확히 닿습니다.</p>
+
+      <p>만세구처럼 면적이 넓은 구는 "만세구" 하나로 묶기보다 <strong>향남·남양처럼 읍 단위</strong>로 나누는 편이 좋습니다. 같은 구 안에서도 생활권이 꽤 다르기 때문입니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 새 구 이름, 플레이스와 블로그에 어떻게 반영하나요?</h2>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">네이버 플레이스</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>주소가 새 구 이름으로 제대로 표시되는지 확인합니다.</li>
+            <li>소개 글에 <strong>방문 가능한 구와 동네 이름</strong>을 적습니다. (예: "동탄구 전 지역, 병점구 진안동·병점동 방문 가능")</li>
+            <li>찾아오는 길·소개 사진 설명에 남아 있는 옛 표현도 점검합니다.</li>
+          </ul>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">블로그</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>제목과 본문에 <strong>"○○구 ○○동"</strong>을 함께 씁니다. 새 구 이름과 익숙한 동네 이름을 같이 써야 두 가지 검색에 모두 걸립니다.</li>
+            <li>"화성시가 4개 구로 바뀌었어요, 우리 동네는 어느 구일까요?" 같은 <strong>안내 글</strong>은 보호자에게도 쓸모 있는 정보라 좋은 첫 글이 됩니다.</li>
+            <li>구별로 글을 하나씩 두면, 그 구 보호자가 검색했을 때 들어올 문이 생깁니다.</li>
+          </ul>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">네이버 광고를 하신다면</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>"동탄구 방문요양", "효행구 방문요양"처럼 <strong>새 구 이름 키워드</strong>를 추가합니다.</li>
+            <li>광고 문구와 연결되는 화면에도 같은 구 이름이 보이게 맞춥니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>플레이스 정리 방법은 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">방문요양센터 네이버 플레이스 가이드</a>, 광고 설정은 <a href="/column/home-care-naver-ads-guide" style="color:#2563eb;font-weight:600;">방문요양센터 네이버 광고 가이드</a>에서 자세히 보실 수 있습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 구 출범 직후인 지금이 왜 기회인가요?</h2>
+
+      <p>행정구역이 바뀐 직후에는 <strong>새 이름으로 정리된 정보가 아직 많지 않습니다.</strong> 많은 센터의 플레이스와 블로그가 여전히 "화성시"나 옛 표현에 머물러 있을 가능성이 큽니다. 이때 새 구 이름으로 정리된 글과 정보를 먼저 쌓아 두면, 보호자가 새 이름으로 검색하기 시작할 때 <strong>먼저 보일 가능성</strong>이 높아집니다.</p>
+
+      <p>물론 검색 순위는 여러 요인으로 정해지기 때문에 결과를 장담할 수는 없습니다. 하지만 바뀐 지역 이름을 반영하는 일은 비용이 거의 들지 않고, 보호자에게도 정확한 정보를 준다는 점에서 <strong>하지 않을 이유가 없는 일</strong>입니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 바뀐 지역 이름을 먼저 정리하는 센터가 먼저 보입니다</h2>
+
+      <p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.4;margin:20px 0;">
+        <li>✅ 화성은 2026년 2월부터 <strong>만세구·효행구·병점구·동탄구</strong> 4개 구로 나뉘었습니다.</li>
+        <li>✅ 화성의 70세 이상 어르신은 <strong>약 7만 3,000명</strong>. 비율이 낮은 동탄구도 어르신 수는 많습니다.</li>
+        <li>✅ 서비스 지역은 <strong>요양보호사 수급과 센터의 관리 범위</strong>를 기준으로 정합니다.</li>
+        <li>✅ 서비스는 넓게 해도, <strong>홍보는 구·동네 이름별로 따로</strong> 합니다.</li>
+        <li>✅ 플레이스·블로그·광고에 <strong>새 구 이름</strong>을 지금 반영합니다.</li>
+      </ul>
+
+      <p>바뀐 행정구역은 보호자에게도 낯섭니다. 그 낯선 변화를 먼저, 쉽게 정리해 주는 센터가 보호자의 신뢰를 얻습니다.</p>
+
+      <p>우리 센터의 온라인 정보가 지금 어느 정도 정리돼 있는지 궁금하시다면, <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">화성 4개 구, 우리 센터에 맞는 홍보 지역을 함께 정해 드립니다</p>
+        <p style="color:#374151;margin-bottom:24px;">어느 구, 어느 동네를 먼저 알려야 할지<br>솔직하게 말씀드리겠습니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">화성 어르신 곁의 센터, 케어넥 마케팅이 함께 알리겠습니다. 💙</p>
+    `
+  }))
+})
+
 app.get('/column/home-care-naver-ads-guide', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'home-care-naver-ads-guide',
