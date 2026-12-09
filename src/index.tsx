@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:24: 블로그 직접 vs 대행 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-blog-diy-vs-agency'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.09</span>
+                            </div>
+                            <h3><a href="/column/home-care-blog-diy-vs-agency" style="color:inherit;text-decoration:none;">방문요양 블로그, 직접 써야 할까요? 대행에 맡겨도 될까요?</a></h3>
+                            <p class="column-excerpt">
+                                직접 쓰면 현장감, 맡기면 꾸준함이 강점입니다. 우리 센터에 맞는 방식을 고르는 질문과 대행 계약 전 꼭 확인할 5가지, 맡겨도 절대 올리면 안 되는 글을 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:23: 화성 4개 구 (지역 마케팅) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/hwaseong-home-care-marketing'">
                             <div class="column-meta">
@@ -1852,6 +1864,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'home-care-blog-diy-vs-agency', date: '2026-12-09', category: '원장님 실무 Q&A', title: '방문요양 블로그, 직접 써야 할까요? 대행에 맡겨도 될까요?' },
   { slug: 'hwaseong-home-care-marketing', date: '2026-12-08', category: '지역 마케팅', title: '화성 방문요양 홍보, 4개 구로 나뉜 지금 무엇을 바꿔야 할까요?' },
   { slug: 'home-care-naver-ads-guide', date: '2026-12-07', category: '원장님 실무 Q&A', title: '방문요양센터 네이버 광고, 해야 할까요? 얼마로 시작하고 무엇을 조심해야 하나요?' },
   { slug: 'home-care-caregiver-job-posting', date: '2026-12-06', category: '원장님 실무 Q&A', title: '방문요양 요양보호사 구인, 공고를 어떻게 써야 지원자가 연락할까요?' },
@@ -2265,6 +2278,215 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/home-care-blog-diy-vs-agency', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'home-care-blog-diy-vs-agency',
+    id: 24,
+    title: '방문요양 블로그, 직접 써야 할까요? 대행에 맡겨도 될까요?',
+    description: '방문요양센터 블로그를 직접 쓸지 대행에 맡길지 고민되는 원장님을 위해 장단점, 우리 센터에 맞는 방식 고르는 법, 대행 계약 전 꼭 물어볼 5가지 질문, 맡겨도 올리면 안 되는 글을 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.09',
+    keywords: ['방문요양 블로그', '방문요양 블로그 대행', '방문요양센터 블로그', '블로그 직접 운영', '블로그 대행 주의사항', '요양센터 블로그 마케팅', '블로그 대행 계약', '케어넥 마케팅'],
+    content: `
+      <p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+        <strong>"블로그가 중요하다는 건 아는데, 직접 쓸 시간이 없어요."</strong><br>
+        <strong>"대행사에서 한 달에 몇십만 원이면 다 해 준다는데, 믿어도 될까요?"</strong><br>
+        <strong>"맡겼다가 글만 쌓이고 전화는 안 오면 어떡하죠?"</strong>
+      </p>
+
+      <p>원장님, 블로그를 시작하려고 마음먹으면 곧바로 이 고민에 부딪힙니다. <strong>직접 쓸 것인가, 맡길 것인가.</strong> 솔직하게 말씀드리겠습니다. 케어넥도 블로그 마케팅을 대신해 드리는 회사입니다. 그래서 이 글에서는 "무조건 맡기세요"라고 하지 않겠습니다. <strong>직접 쓰는 게 맞는 센터와 맡기는 게 맞는 센터를 나눠서</strong>, 어느 쪽을 고르든 손해 보지 않는 기준을 정리해 드리겠습니다.</p>
+
+      <div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+        <p style="margin:0;color:#14532d;line-height:1.9;"><strong>현장 이야기는 센터에서 나와야 하고</strong>, 꾸준한 발행과 검색에 맞춘 구성은 대행이 도울 수 있습니다. 누가 쓰든 <strong>센터의 실제 경험이 빠진 글은 전화로 이어지기 어렵습니다.</strong></p>
+      </div>
+
+      <!-- 케어넥 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+          <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+          <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+          <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 블로그를 직접 쓰면 무엇이 좋고, 무엇이 힘든가요?</h2>
+
+      <p>직접 쓰는 블로그의 가장 큰 힘은 <strong>진짜 현장</strong>입니다. 보호자는 "이 센터가 우리 어머니를 어떻게 돌볼까"를 알고 싶어 합니다. 그 답은 원장님과 직원분들이 가장 잘 알고 있습니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+          <p style="font-weight:700;color:#15803d;margin:0 0 8px;">👍 직접 쓰면 좋은 점</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li><strong>현장감</strong>: 상담 때 자주 받는 질문, 센터 분위기, 직원 이야기를 그대로 담을 수 있습니다.</li>
+            <li><strong>비용</strong>: 원장님 시간 외에 따로 드는 돈이 없습니다.</li>
+            <li><strong>우리 센터만의 글</strong>: 다른 센터 블로그와 겹치지 않는 내용이 자연스럽게 나옵니다.</li>
+          </ul>
+        </div>
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">😓 직접 쓸 때 힘든 점</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li><strong>시간</strong>: 수급자 관리, 요양보호사 일정, 공단 서류 사이에서 글 쓸 시간을 내기 어렵습니다.</li>
+            <li><strong>꾸준함</strong>: 처음 몇 편은 쓰지만, 바쁜 달이 오면 몇 달씩 멈추기 쉽습니다.</li>
+            <li><strong>검색에 맞춘 구성</strong>: 보호자가 실제로 검색하는 말로 제목을 짓고 글을 구성하는 일은 익숙해지기까지 시간이 걸립니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>무엇을 써야 할지부터 막막하시다면 <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">방문요양 블로그, 무슨 주제로 써야 보호자가 찾아올까요?</a>에 바로 쓸 수 있는 주제를 정리해 두었습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 대행을 맡기면 무엇이 좋고, 무엇을 조심해야 하나요?</h2>
+
+      <p>대행의 장점은 <strong>원장님이 바빠도 블로그가 멈추지 않는다</strong>는 것입니다. 다만 맡기는 방식에 따라 결과가 크게 달라집니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+          <p style="font-weight:700;color:#15803d;margin:0 0 8px;">👍 맡기면 좋은 점</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li><strong>발행 주기 유지</strong>: 정해진 일정대로 글이 올라갑니다.</li>
+            <li><strong>키워드·제목 설계</strong>: 보호자가 검색하는 말에 맞춰 제목과 구성을 잡아 줍니다.</li>
+            <li><strong>원장님 시간 확보</strong>: 글쓰기 대신 상담과 운영에 집중할 수 있습니다.</li>
+          </ul>
+        </div>
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">⚠️ 맡길 때 조심할 점</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li><strong>어느 센터에나 붙일 수 있는 글</strong>: 센터 이름만 바꾸면 다른 센터 글이 되는 내용은 보호자의 마음을 움직이기 어렵습니다.</li>
+            <li><strong>사진·경험이 없는 글</strong>: 인터넷에서 가져온 듯한 이미지와 일반론만 있는 글은 "이 센터만의 이유"를 보여 주지 못합니다.</li>
+            <li><strong>계정 명의와 관리</strong>: 블로그를 누구 이름으로 만들었는지, 비밀번호를 누가 갖고 있는지 모르는 채로 맡기면 나중에 곤란해질 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>대행을 맡겨도 <strong>소재는 센터에서 나와야 합니다.</strong> 이번 달 상담에서 자주 받은 질문, 새로 시작한 서비스, 직원 교육 모습 같은 재료를 센터가 건네줄 때 대행의 결과물도 살아납니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 우리 센터는 어느 쪽이 맞을까요?</h2>
+
+      <p>아래 질문에 "예"가 몇 개인지 세어 보세요.</p>
+
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px 24px;margin:24px 0;background:#ffffff;">
+        <ul style="list-style:none;padding:0;margin:0;line-height:2.2;color:#374151;">
+          <li>☐ 원장님이나 직원 중 <strong>일주일에 한 번, 30분</strong> 정도 글에 쓸 시간을 낼 수 있다.</li>
+          <li>☐ 글쓰기가 크게 부담스럽지 않다.</li>
+          <li>☐ 센터 활동 <strong>사진을 꾸준히 찍어 둘 사람</strong>이 있다.</li>
+          <li>☐ 블로그 효과가 몇 달 뒤에 나타나도 기다릴 수 있다.</li>
+          <li>☐ 마케팅에 따로 쓸 예산이 지금은 거의 없다.</li>
+        </ul>
+      </div>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f9fafb;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">"예"가 4~5개 → ① 직접 운영</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">충분히 직접 하실 수 있습니다. 주제 목록과 글 구성 틀만 먼저 정해 두면 훨씬 수월해집니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f9fafb;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">"예"가 2~3개 → ② 혼합 운영</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">센터는 사진과 현장 이야기를 모으고, 정리·발행은 맡기는 방식이 잘 맞습니다. 직접 쓰는 글과 맡기는 글을 번갈아 올려도 됩니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f9fafb;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">"예"가 0~1개 → ③ 대행</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">무리해서 직접 하다 멈추는 것보다 맡기는 편이 낫습니다. 다만 다음 4번의 질문은 꼭 확인하고 맡기세요.</p>
+        </div>
+      </div>
+
+      <p>어느 쪽이든 정답은 하나가 아닙니다. 중요한 것은 <strong>몇 달 뒤에도 블로그가 멈추지 않고 이어지는 방식</strong>을 고르는 것입니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 대행사와 계약하기 전에 꼭 물어봐야 할 질문은 무엇인가요?</h2>
+
+      <p>아래 다섯 가지는 어느 대행사와 이야기하든 물어보세요. <strong>케어넥에도 똑같이 물어보셔도 됩니다.</strong></p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 블로그 계정은 누구 명의인가요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">센터 블로그는 <strong>센터의 자산</strong>입니다. 센터 명의로 만들고, 로그인 정보는 원장님도 갖고 계신 것이 안전합니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 글 한 편은 어떤 과정으로 만들어지나요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">주제를 누가 정하는지, 발행 전에 원장님이 확인할 수 있는지 물어보세요. <strong>원장님이 읽어 보지 않은 글이 센터 이름으로 올라가는 일</strong>은 없어야 합니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">③ 센터에서는 무엇을 준비해 드리면 되나요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">"아무것도 안 주셔도 됩니다"라는 답은 편해 보이지만, 그만큼 <strong>센터 이야기가 빠진 글</strong>이 될 가능성이 큽니다. 사진, 자주 받는 질문, 센터 소식을 어떻게 주고받는지 확인하세요.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">④ 성과는 무엇으로 보고해 주나요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">발행한 글 수만이 아니라 <strong>어떤 검색어로 사람들이 들어왔는지, 그 글을 보고 문의가 왔는지</strong>까지 함께 볼 수 있어야 합니다. 상담 전화 때 "어디서 보고 연락 주셨어요?"라고 물어 기록해 두면 센터에서도 확인할 수 있습니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">⑤ 계약을 끝내면 글과 계정은 어떻게 되나요?</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">그동안 쌓인 글과 계정이 <strong>센터에 그대로 남는지</strong> 계약 전에 확인하세요. 몇 달, 몇 년 쌓은 글이 계약 종료와 함께 사라지면 처음부터 다시 시작해야 합니다.</p>
+        </div>
+      </div>
+
+      <div style="background:#fffbeb;border-left:4px solid #f59e0b;padding:20px 24px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#b45309;margin:0 0 8px;">"상위노출 보장"이라는 말을 들으셨다면</p>
+        <p style="margin:0;color:#78350f;line-height:1.9;">검색 순위는 검색 업체가 정하고, 기준도 수시로 바뀝니다. 그래서 어떤 대행사도 순위를 확실하게 약속할 수는 없습니다. 보장이라는 말을 들으셨다면 <strong>"어떤 검색어로, 몇 위를, 얼마 동안, 안 되면 어떻게 하는지"</strong>를 구체적으로 물어보세요.</p>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 맡기더라도 절대 올리면 안 되는 글은 무엇인가요?</h2>
+
+      <p>블로그 글을 누가 썼든, <strong>센터 이름으로 올라간 글의 책임은 센터에 있습니다.</strong> 아래 세 가지는 직접 쓸 때도, 맡길 때도 꼭 확인하세요.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 본인부담금 면제·할인을 약속하는 글</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">"본인부담금 없이 이용하세요", "첫 달 본인부담금 할인" 같은 문구는 노인장기요양보험법에서 금지하는 내용입니다. 자세한 조항은 <a href="/column/home-care-naver-ads-guide" style="color:#2563eb;font-weight:600;">방문요양센터 네이버 광고 가이드</a>에 정리해 두었습니다.</p>
+        </div>
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 대가를 받고 쓴 후기를 표시 없이 올리는 것</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">돈이나 혜택을 주고 받은 후기, 체험단 글은 그 사실을 밝혀야 합니다. 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」은 2024년 12월 1일부터 이런 표시를 <strong>글의 제목이나 첫 부분</strong>에 하도록 바꿨습니다. 글 맨 끝이나 댓글에만 적는 방식은 충분하지 않다고 봅니다.</p>
+        </div>
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 동의 없이 어르신 얼굴·이름·집이 드러나는 사진</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">현장 사진은 블로그의 가장 좋은 재료지만, 어르신과 보호자의 <strong>동의 없이</strong> 얼굴이나 이름, 집 주소를 짐작할 수 있는 모습을 올려서는 안 됩니다. 동의를 받았더라도 손이나 뒷모습, 소품 위주로 찍는 편이 안전합니다.</p>
+        </div>
+      </div>
+
+      <p>대행사에 맡겼다면 <strong>발행 전 확인</strong>을 계약 조건에 넣어 두세요. 원장님이 한 번 읽어 보는 것만으로 이런 문제 대부분을 막을 수 있습니다.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 누가 쓰든, 센터의 이야기가 담겨야 합니다</h2>
+
+      <p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.4;margin:20px 0;">
+        <li>✅ 직접 쓰면 <strong>현장감</strong>이, 맡기면 <strong>꾸준함</strong>이 강점입니다.</li>
+        <li>✅ 시간과 사진을 챙길 사람이 있는지에 따라 <strong>직접·혼합·대행</strong> 중에 고릅니다.</li>
+        <li>✅ 맡기더라도 <strong>사진과 현장 이야기는 센터가 건넵니다.</strong></li>
+        <li>✅ 블로그 계정은 <strong>센터 명의</strong>로, 계약이 끝나도 남도록 합니다.</li>
+        <li>✅ 본인부담금 할인, 표시 없는 대가성 후기, 동의 없는 사진은 <strong>올리지 않습니다.</strong></li>
+        <li>✅ 센터 이름으로 올라가는 글은 <strong>원장님이 한 번 읽어 봅니다.</strong></li>
+      </ul>
+
+      <p>블로그는 보호자가 센터를 만나기 전에 먼저 들르는 곳입니다. 그곳에 우리 센터의 진짜 모습이 있어야 전화가 옵니다.</p>
+
+      <p>우리 센터의 블로그와 온라인 정보가 지금 어느 정도인지 궁금하시다면, <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">직접 할지, 맡길지 아직 고민되신다면</p>
+        <p style="color:#374151;margin-bottom:24px;">우리 센터 상황에 맞는 방법을<br>솔직하게 말씀드리겠습니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 직접 운영하실 분께도 방향을 알려 드립니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">센터의 진짜 이야기가 보호자에게 닿도록, 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 app.get('/column/hwaseong-home-care-marketing', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'hwaseong-home-care-marketing',
