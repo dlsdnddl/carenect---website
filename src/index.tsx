@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:25: 오픈 초기 홍보 순서 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/new-home-care-center-marketing'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.10</span>
+                            </div>
+                            <h3><a href="/column/new-home-care-center-marketing" style="color:inherit;text-decoration:none;">방문요양센터 오픈 초기, 홍보는 무엇부터 해야 할까요?</a></h3>
+                            <p class="column-excerpt">
+                                새로 연 센터는 한꺼번에 다 하다 지치기 쉽습니다. 플레이스 → 블로그·후기 → 광고 순서로, 오픈 전부터 3개월 차까지 시기별로 할 일과 흔한 실수를 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:24: 블로그 직접 vs 대행 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-blog-diy-vs-agency'">
                             <div class="column-meta">
@@ -1864,6 +1876,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'new-home-care-center-marketing', date: '2026-12-10', category: '원장님 실무 Q&A', title: '방문요양센터 오픈 초기, 홍보는 무엇부터 해야 할까요?' },
   { slug: 'home-care-blog-diy-vs-agency', date: '2026-12-09', category: '원장님 실무 Q&A', title: '방문요양 블로그, 직접 써야 할까요? 대행에 맡겨도 될까요?' },
   { slug: 'hwaseong-home-care-marketing', date: '2026-12-08', category: '지역 마케팅', title: '화성 방문요양 홍보, 4개 구로 나뉜 지금 무엇을 바꿔야 할까요?' },
   { slug: 'home-care-naver-ads-guide', date: '2026-12-07', category: '원장님 실무 Q&A', title: '방문요양센터 네이버 광고, 해야 할까요? 얼마로 시작하고 무엇을 조심해야 하나요?' },
@@ -2278,6 +2291,173 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/new-home-care-center-marketing', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'new-home-care-center-marketing',
+    id: 25,
+    title: '방문요양센터 오픈 초기, 홍보는 무엇부터 해야 할까요?',
+    description: '새로 문을 연 방문요양센터를 위해 오픈 전 준비, 첫 달, 2~3개월 차, 광고 시작 시기까지 홍보 순서를 정리했습니다. 네이버 플레이스·블로그·후기·광고를 어떤 순서로 쌓아야 하는지와 오픈 초기에 흔히 하는 실수도 함께 담았습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.10',
+    keywords: ['방문요양센터 오픈', '방문요양센터 창업 홍보', '방문요양 개업 홍보', '신규 방문요양센터 마케팅', '방문요양센터 홍보 순서', '방문요양 수급자 모집', '케어넥 마케팅'],
+    content: `
+      <p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+        <strong>"센터 지정은 받았는데, 수급자가 아직 한 명도 없어요."</strong><br>
+        <strong>"플레이스, 블로그, 광고… 다 해야 한다는데 뭐부터 하죠?"</strong><br>
+        <strong>"처음엔 지인 소개만으로 버틸 수 있을까요?"</strong>
+      </p>
+
+      <p>원장님, 방문요양센터를 새로 여셨다면 지금이 가장 막막한 시기일 겁니다. 서류와 인력 준비에 몇 달을 쏟았는데, 막상 문을 열면 전화가 오지 않습니다. 그래서 이것저것 한꺼번에 시작했다가 몇 달 뒤 모두 멈추는 경우가 많습니다. 솔직하게 말씀드리겠습니다. 오픈 초기 홍보는 <strong>많이 하는 것보다 순서대로 하는 것</strong>이 중요합니다.</p>
+
+      <div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+        <p style="margin:0;color:#14532d;line-height:1.9;">처음부터 한꺼번에 다 하면 지칩니다. <strong>보이는 곳(플레이스) → 믿을 근거(블로그·후기) → 알리는 곳(광고)</strong> 순서로 하나씩 쌓아 가세요.</p>
+      </div>
+
+      <!-- 케어넥 강점 박스 -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+        <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+        <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+          <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+          <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+          <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+        </ul>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 오픈 전에는 무엇을 준비해 둬야 하나요?</h2>
+
+      <p>홍보는 문을 연 뒤에 시작하지만, <strong>홍보에 쓸 재료</strong>는 미리 준비해 둘수록 좋습니다. 오픈하고 나면 정신이 없어 챙기기 어렵기 때문입니다.</p>
+
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px 24px;margin:24px 0;background:#ffffff;">
+        <ul style="list-style:none;padding:0;margin:0;line-height:2.2;color:#374151;">
+          <li>☐ <strong>센터 이름</strong>: 부르기 쉽고, 검색했을 때 다른 곳과 헷갈리지 않는지 확인합니다.</li>
+          <li>☐ <strong>상담 전화번호와 상담 가능 시간</strong>: 모든 홍보에 똑같이 적을 번호 하나를 정합니다.</li>
+          <li>☐ <strong>사진</strong>: 센터 외관, 상담실, 원장님과 직원 사진을 밝은 날 미리 찍어 둡니다.</li>
+          <li>☐ <strong>서비스 지역</strong>: 요양보호사를 구할 수 있고 센터가 관리할 수 있는 동네를 정합니다.</li>
+          <li>☐ <strong>센터 소개 한 문단</strong>: "왜 이 센터를 열었는지" 원장님의 말로 적어 둡니다.</li>
+        </ul>
+      </div>
+
+      <div style="background:#fffbeb;border-left:4px solid #f59e0b;padding:20px 24px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#b45309;margin:0 0 8px;">지정 전에는 "준비"까지만</p>
+        <p style="margin:0;color:#78350f;line-height:1.9;">장기요양급여는 장기요양기관으로 <strong>지정을 받은 뒤에</strong> 제공할 수 있습니다. 그래서 보호자에게 이용을 권하는 홍보는 <strong>지정을 받은 뒤에</strong> 시작하는 것이 안전합니다. 지정 전에는 이름, 사진, 소개 글 같은 재료만 준비해 두세요. 자세한 기준이 궁금하시면 관할 시·군·구청에 확인하시는 것이 가장 정확합니다.</p>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 오픈 첫 달에는 무엇부터 해야 하나요?</h2>
+
+      <p>첫 달의 목표는 단 하나입니다. <strong>보호자가 센터 이름을 검색했을 때, 믿을 만한 정보가 나오게 하는 것</strong>입니다. 소개를 받은 보호자도 전화하기 전에 한 번은 검색해 봅니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 네이버 플레이스 등록·정리</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">가장 먼저 할 일입니다. 센터 이름, 전화번호, 서비스 지역, 사진, 소개 글을 빠짐없이 채웁니다. 무엇을 어떻게 채우는지는 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">방문요양센터 네이버 플레이스 가이드</a>에 정리해 두었습니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 아는 사람에게 먼저 알리기</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">지인, 이전 직장 동료, 지역 모임처럼 원장님을 이미 아는 분들께 오픈 소식을 알립니다. 이때 <strong>플레이스 링크를 함께</strong> 보내면, 받은 분이 다른 사람에게 전달하기도 쉽습니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">③ 요양보호사 구인 시작</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">수급자 문의가 왔는데 보낼 요양보호사가 없으면 기회를 놓칩니다. 수급자 홍보와 <strong>동시에</strong> 구인을 시작하세요. 공고 쓰는 법은 <a href="/column/home-care-caregiver-job-posting" style="color:#2563eb;font-weight:600;">방문요양 요양보호사 구인 공고 가이드</a>를 참고하세요.</p>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 2~3개월 차에는 무엇을 더해야 하나요?</h2>
+
+      <p>플레이스가 자리를 잡았다면, 이제 <strong>"이 센터를 믿어도 되겠다"는 근거</strong>를 쌓을 차례입니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 블로그 시작하기</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">보호자가 자주 묻는 질문에 답하는 글부터 씁니다. 주제는 <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">방문요양 블로그 주제 가이드</a>에, 직접 쓸지 맡길지는 <a href="/column/home-care-blog-diy-vs-agency" style="color:#2563eb;font-weight:600;">블로그 직접 vs 대행</a>에 정리해 두었습니다. 처음에는 <strong>많이보다 꾸준히</strong>가 중요합니다.</p>
+        </div>
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 첫 이용 가정의 후기 받기</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">서비스가 안정된 가정에 "도움이 되셨다면 짧게 후기를 남겨 주실 수 있을까요?"라고 정중히 부탁드립니다. 오픈 초기의 후기 몇 개는 다음 보호자에게 큰 안심이 됩니다.</p>
+        </div>
+      </div>
+
+      <div style="background:#fef2f2;border-left:4px solid #ef4444;padding:20px 24px;border-radius:12px;margin:28px 0;">
+        <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">후기를 늘릴 때 하면 안 되는 것</p>
+        <p style="margin:0;color:#7f1d1d;line-height:1.9;">후기를 써 주는 대가로 선물이나 본인부담금 혜택을 약속하지 마세요. 금품으로 수급자를 끌어들이는 일은 노인장기요양보험법에서 금지하고 있습니다. 직원이나 지인이 이용자인 척 후기를 쓰는 것도 보호자를 속이는 일입니다.</p>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 광고는 언제 시작하는 게 좋을까요?</h2>
+
+      <p>광고는 <strong>플레이스와 블로그로 "믿을 근거"가 쌓인 뒤</strong>에 시작하는 것을 권합니다. 광고를 보고 들어온 보호자가 텅 빈 플레이스와 글 하나 없는 블로그를 보면, 광고비는 나가고 전화는 오지 않기 때문입니다.</p>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f9fafb;">
+          <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">광고를 시작하기 전 확인</p>
+          <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;">
+            <li>플레이스에 사진, 소개, 서비스 지역이 모두 채워져 있나요?</li>
+            <li>보호자가 궁금해할 만한 블로그 글이 몇 편이라도 있나요?</li>
+            <li>문의가 오면 바로 보낼 수 있는 요양보호사가 있나요?</li>
+            <li>한 달 광고비 상한을 정해 두셨나요?</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>광고를 시작할 때는 작은 금액으로, 센터가 실제로 서비스할 수 있는 동네에만 노출하는 것부터 시작하세요. 특히 <strong>"본인부담금 할인·면제" 같은 문구는 법 위반</strong>이니 절대 쓰지 않습니다. 자세한 내용은 <a href="/column/home-care-naver-ads-guide" style="color:#2563eb;font-weight:600;">방문요양센터 네이버 광고 가이드</a>를 참고하세요.</p>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 오픈 초기에 흔히 하는 실수는 무엇인가요?</h2>
+
+      <div style="margin:24px 0;">
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 전단지에만 기대기</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">전단지를 본 보호자도 결국 센터 이름을 검색합니다. 검색해서 아무것도 나오지 않으면 전단지는 거기서 끝납니다. 전단지를 쓰더라도 <strong>검색하면 나오는 상태</strong>를 먼저 만들어 두세요.</p>
+        </div>
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 모든 채널을 한꺼번에 시작하기</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">플레이스, 블로그, 인스타그램, 유튜브, 광고를 한 달 안에 모두 시작하면 대부분 몇 달 안에 멈춥니다. 멈춘 채널은 오히려 "운영이 안 되는 센터"처럼 보일 수 있습니다.</p>
+        </div>
+        <div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+          <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 홍보와 구인을 따로 생각하기</p>
+          <p style="margin:0;color:#374151;line-height:1.9;">홍보가 잘돼 문의가 와도, 보낼 요양보호사가 없으면 소용이 없습니다. 오픈 초기에는 <strong>수급자 홍보와 요양보호사 구인이 한 세트</strong>입니다.</p>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 오픈 초기 홍보는 순서가 전부입니다</h2>
+
+      <p>시기별로 할 일을 정리하면 이렇습니다.</p>
+
+      <ul style="padding-left:20px;line-height:2.4;margin:20px 0;">
+        <li>✅ <strong>오픈 전</strong>: 이름, 전화번호, 사진, 서비스 지역, 소개 글을 준비합니다. 이용 권유 홍보는 지정 뒤에 합니다.</li>
+        <li>✅ <strong>첫 달</strong>: 네이버 플레이스를 채우고, 아는 분들께 알리고, 요양보호사 구인을 시작합니다.</li>
+        <li>✅ <strong>2~3개월 차</strong>: 블로그를 꾸준히 쓰고, 첫 이용 가정의 후기를 정중히 부탁드립니다.</li>
+        <li>✅ <strong>그 다음</strong>: 믿을 근거가 쌓이면 작은 금액으로 광고를 시작합니다.</li>
+        <li>✅ 본인부담금 혜택이나 선물로 후기·이용을 끌어들이지 않습니다.</li>
+      </ul>
+
+      <p>오픈 초기의 몇 달은 길게 느껴지지만, 이때 차근차근 쌓아 둔 플레이스와 글은 오랫동안 센터를 대신해 일합니다.</p>
+
+      <p>우리 센터의 온라인 준비가 지금 어디까지 돼 있는지 궁금하시다면, <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+
+      <!-- 최종 CTA -->
+      <div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">새로 연 센터, 무엇부터 할지 함께 정해 드립니다</p>
+        <p style="color:#374151;margin-bottom:24px;">우리 센터 상황에 맞는 순서를<br>솔직하게 말씀드리겠습니다.</p>
+        <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+        <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+      </div>
+
+      <p style="text-align:center;color:#6b7280;margin-top:16px;">새로 문을 연 센터의 첫걸음, 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 app.get('/column/home-care-blog-diy-vs-agency', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'home-care-blog-diy-vs-agency',
