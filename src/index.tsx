@@ -1408,7 +1408,7 @@ app.get('/diagnosis', (c) => {
     </div>
 
     <!-- Lead form -->
-    <div class="lead-section">
+    <div class="lead-section" id="leadSection">
       <h3>📞 점수만으론 부족합니다,<br>직접 봐드리겠습니다</h3>
       <p>자동 리포트가 아닙니다.<br>
       연락처를 남겨주시면 <strong style="color:#fff;">전화 10분</strong>으로<br>
@@ -1438,6 +1438,7 @@ app.get('/diagnosis', (c) => {
           <button class="btn-lead" id="btnLead">
             <i class="fas fa-phone-alt" style="margin-right:6px;"></i>무료로 직접 분석 받기
           </button>
+          <p id="leadError" style="display:none;margin:10px 0 0;color:#fecaca;font-size:0.88rem;line-height:1.6;"></p>
         </div>
         <p class="lead-note">
           <i class="fas fa-shield-alt" style="margin-right:4px;"></i>
@@ -1455,10 +1456,12 @@ app.get('/diagnosis', (c) => {
 
     <!-- Final CTA -->
     <div class="cta-section">
-      <h3>⏱️ 지금 바로 전화 상담도 가능합니다</h3>
-      <p>기다리지 않고 바로 연결되길 원하신다면<br>
-      아래 버튼으로 상담 신청해주세요.</p>
-      <a href="/#contact" class="btn-consult">바로 상담 신청하기 →</a>
+      <div id="ctaLeadPrompt">
+        <h3>📋 직접 분석을 받아 보시겠어요?</h3>
+        <p>위 신청란에 성함과 연락처만 남겨 주시면<br>
+        대표님 지역을 직접 검색해 보고 연락드립니다.</p>
+        <a href="#leadSection" class="btn-consult" onclick="event.preventDefault();document.getElementById('leadSection').scrollIntoView({behavior:'smooth',block:'start'});">신청란으로 이동하기 →</a>
+      </div>
       <button class="btn-retry" id="btnRetry">
         <i class="fas fa-redo" style="margin-right:6px;"></i>다시 진단하기
       </button>
@@ -1819,6 +1822,8 @@ document.getElementById('btnRetry').addEventListener('click', () => {
   // 리포트 폼 초기화
   document.getElementById('leadFormWrap').style.display = 'block';
   document.getElementById('leadSuccess').style.display = 'none';
+  document.getElementById('leadError').style.display = 'none';
+  document.getElementById('ctaLeadPrompt').style.display = 'block';
   ['leadName','leadPhone','leadCenter'].forEach(id => {
     document.getElementById(id).value = '';
   });
@@ -1836,14 +1841,18 @@ document.getElementById('btnLead').addEventListener('click', async () => {
   }
 
   const btn = document.getElementById('btnLead');
+  const btnHtml = btn.innerHTML;
+  const errEl = document.getElementById('leadError');
+  errEl.style.display = 'none';
   btn.textContent = '전송 중...';
   btn.disabled = true;
 
   const total = answers.reduce((s, v) => s + (v ?? 0), 0);
   const grade = GRADES.find(g => total >= g.min && total <= g.max) || GRADES[3];
 
+  let saved = false;
   try {
-    await fetch('/api/diagnosis-lead', {
+    const res = await fetch('/api/diagnosis-lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -1855,15 +1864,29 @@ document.getElementById('btnLead').addEventListener('click', async () => {
         answers: answers.map((s, i) => ({ q: QUESTIONS[i].label, score: s }))
       })
     });
-  } catch(e) { /* silent */ }
+    const data = await res.json().catch(() => null);
+    saved = res.ok && !!(data && data.success);
+  } catch(e) { saved = false; }
+
+  // 저장이 확인되지 않으면 완료 화면·전환 기록 없이 다시 시도하게 함 (입력값은 그대로 둠)
+  if (!saved) {
+    btn.innerHTML = btnHtml;
+    btn.disabled = false;
+    errEl.textContent = '전송에 실패했습니다. 잠시 후 다시 눌러 주세요. 입력하신 내용은 그대로 남아 있습니다.';
+    errEl.style.display = 'block';
+    return;
+  }
 
   // GA4 전환: 자가진단 리드 제출 (개인정보는 보내지 않음)
   if (typeof gtag === 'function') {
     gtag('event', 'generate_lead', { form_name: 'diagnosis', score: total, grade: grade.name });
   }
 
+  btn.innerHTML = btnHtml;
+  btn.disabled = false;
   document.getElementById('leadFormWrap').style.display = 'none';
   document.getElementById('leadSuccess').style.display = 'block';
+  document.getElementById('ctaLeadPrompt').style.display = 'none';
 });
 </script>
 </body>
