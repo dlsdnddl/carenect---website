@@ -2100,10 +2100,14 @@ app.post('/api/diagnosis-lead', async (c) => {
 })
 
 // 관리자 페이지 - 상담신청 데이터 조회
+// 관리자 화면에 값을 넣을 때 HTML로 해석되지 않게 바꿈 (폼에 입력된 값이 그대로 실행되는 것 방지)
+const escHtml = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] as string))
+
 app.get('/admin/contacts', async (c) => {
   try {
     const { env } = c;
     let contacts = [];
+    let diagnosisLeads: any[] = [];
     
     if (env.DB) {
       // D1 데이터베이스에서 상담신청 데이터 조회
@@ -2115,6 +2119,20 @@ app.get('/admin/contacts', async (c) => {
       `).all();
       
       contacts = result.results || [];
+
+      // 자가진단 신청 (구글 시트 전송이 실패해도 여기서 확인 가능)
+      try {
+        const dl = await env.DB.prepare(`
+          SELECT id, name, phone, center, score, grade, created_at
+          FROM diagnosis_leads
+          ORDER BY created_at DESC
+          LIMIT 100
+        `).all();
+        diagnosisLeads = dl.results || [];
+      } catch (e) {
+        // 아직 자가진단 신청이 한 번도 없으면 테이블이 없을 수 있음
+        diagnosisLeads = [];
+      }
     }
 
     return c.html(`
@@ -2178,6 +2196,10 @@ app.get('/admin/contacts', async (c) => {
                       <div class="stat-number">${contacts.filter(c => c.company).length}</div>
                       <div class="stat-label">기업 상담신청</div>
                   </div>
+                  <div class="stat-card">
+                      <div class="stat-number">${diagnosisLeads.length}</div>
+                      <div class="stat-label">자가진단 신청 수</div>
+                  </div>
               </div>
 
               <div style="display: flex; gap: 10px; margin-bottom: 20px;">
@@ -2206,12 +2228,12 @@ app.get('/admin/contacts', async (c) => {
                       <tbody>
                           ${contacts.map((contact, index) => `
                           <tr>
-                              <td>${contact.id}</td>
-                              <td><strong>${contact.name}</strong></td>
-                              <td><a href="tel:${contact.phone}" style="color: #3182f6;">${contact.phone}</a></td>
-                              <td><a href="mailto:${contact.email || ''}" style="color: #3182f6;">${contact.email || '-'}</a></td>
-                              <td>${contact.company || '-'}</td>
-                              <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${contact.message || ''}">${contact.message || '-'}</td>
+                              <td>${escHtml(contact.id)}</td>
+                              <td><strong>${escHtml(contact.name)}</strong></td>
+                              <td><a href="tel:${escHtml(contact.phone)}" style="color: #3182f6;">${escHtml(contact.phone)}</a></td>
+                              <td><a href="mailto:${escHtml(contact.email)}" style="color: #3182f6;">${escHtml(contact.email || '-')}</a></td>
+                              <td>${escHtml(contact.company || '-')}</td>
+                              <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escHtml(contact.message)}">${escHtml(contact.message || '-')}</td>
                               <td>${new Date(contact.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })}</td>
                           </tr>
                           `).join('')}
@@ -2222,6 +2244,47 @@ app.get('/admin/contacts', async (c) => {
                       <i class="fas fa-inbox"></i>
                       <h3>상담신청이 없습니다</h3>
                       <p>아직 접수된 상담신청이 없습니다. 마케팅을 통해 고객을 유치해보세요!</p>
+                  </div>
+                  `}
+              </div>
+
+              <div class="header" style="margin-top: 32px;">
+                  <h1><i class="fas fa-clipboard-check"></i> 자가진단 신청</h1>
+                  <p>자가진단 페이지(/diagnosis)에서 접수된 신청입니다. 구글 시트 '자가진단' 탭에 빠진 건이 있으면 여기서 확인하세요.</p>
+              </div>
+
+              <div class="table-container">
+                  ${diagnosisLeads.length > 0 ? `
+                  <table class="table">
+                      <thead>
+                          <tr>
+                              <th>번호</th>
+                              <th>이름</th>
+                              <th>전화번호</th>
+                              <th>센터명 / 지역</th>
+                              <th>점수</th>
+                              <th>등급</th>
+                              <th>신청일시</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          ${diagnosisLeads.map((lead) => `
+                          <tr>
+                              <td>${escHtml(lead.id)}</td>
+                              <td><strong>${escHtml(lead.name)}</strong></td>
+                              <td><a href="tel:${escHtml(lead.phone)}" style="color: #3182f6;">${escHtml(lead.phone)}</a></td>
+                              <td>${escHtml(lead.center || '-')}</td>
+                              <td>${lead.score == null ? '-' : escHtml(lead.score)}</td>
+                              <td>${escHtml(lead.grade || '-')}</td>
+                              <td>${new Date(String(lead.created_at).replace(' ', 'T') + 'Z').toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })}</td>
+                          </tr>
+                          `).join('')}
+                      </tbody>
+                  </table>
+                  ` : `
+                  <div class="empty-state">
+                      <i class="fas fa-inbox"></i>
+                      <h3>자가진단 신청이 없습니다</h3>
                   </div>
                   `}
               </div>
