@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:26: 홍보방법 8가지 비교 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-promotion-methods'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.23</span>
+                            </div>
+                            <h3><a href="/column/home-care-promotion-methods" style="color:inherit;text-decoration:none;">방문요양 홍보방법 8가지 비교, 우리 센터에 맞는 것은?</a></h3>
+                            <p class="column-excerpt">
+                                홍보방법은 많지만 전부 할 필요는 없습니다. 플레이스부터 당근, 전단지, 인스타그램, 입소문까지 비용과 드는 시간으로 비교하고 우리 센터에 맞는 조합을 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:25: 오픈 초기 홍보 순서 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/new-home-care-center-marketing'">
                             <div class="column-meta">
@@ -1899,6 +1911,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'home-care-promotion-methods', date: '2026-12-23', category: '원장님 실무 Q&A', title: '방문요양 홍보방법 8가지 비교, 우리 센터에 맞는 것은?' },
   { slug: 'new-home-care-center-marketing', date: '2026-12-10', category: '원장님 실무 Q&A', title: '방문요양센터 오픈 초기, 홍보는 무엇부터 해야 할까요?' },
   { slug: 'home-care-blog-diy-vs-agency', date: '2026-12-09', category: '원장님 실무 Q&A', title: '방문요양 블로그, 직접 써야 할까요? 대행에 맡겨도 될까요?' },
   { slug: 'hwaseong-home-care-marketing', date: '2026-12-08', category: '지역 마케팅', title: '화성 방문요양 홍보, 4개 구로 나뉜 지금 무엇을 바꿔야 할까요?' },
@@ -2377,6 +2390,190 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/home-care-promotion-methods', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'home-care-promotion-methods',
+    id: 26,
+    title: '방문요양 홍보방법 8가지 비교, 우리 센터에 맞는 것은?',
+    description: '방문요양 홍보방법 8가지를 비용, 드는 시간, 맞는 센터로 비교했습니다. 네이버 플레이스·블로그·검색광고·당근·전단지·기관 방문·인스타그램·입소문 중 우리 센터에 맞는 조합과 법으로 금지된 홍보방법까지 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.23',
+    keywords: ['방문요양 홍보방법', '방문요양 홍보', '방문요양 마케팅', '방문요양센터 홍보', '방문요양 수급자 모집', '방문요양 전단지', '방문요양 당근', '방문요양 인스타그램', '케어넥 마케팅'],
+    content: `
+<p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+  <strong>"홍보방법은 많다는데, 우리 센터에는 뭐가 맞을까요?"</strong><br>
+  <strong>"전단지도 돌려 봤는데 연락이 거의 없어요."</strong><br>
+  <strong>"요즘은 인스타그램도 해야 한다던데, 꼭 해야 하나요?"</strong>
+</p>
+<p>원장님, 방문요양 홍보방법을 찾아보면 할 일이 끝없이 나옵니다. 솔직하게 말씀드리겠습니다. <strong>전부 하실 필요는 없습니다.</strong> 방법마다 비용과 드는 시간, 잘 맞는 센터가 다르기 때문입니다. 이 글에서는 대표적인 홍보방법 8가지를 같은 기준으로 비교하고, 우리 센터에 맞는 조합을 고르는 법까지 정리해 드리겠습니다.</p>
+<div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+  <p style="margin:0;color:#14532d;line-height:1.9;">방문요양 홍보는 <strong>네이버 플레이스를 기본</strong>으로 갖추고, 센터의 예산과 시간에 맞는 방법을 <strong>한두 가지만 더하는 것</strong>이 좋습니다. 어떤 방법으로 센터를 알게 되든, 보호자는 전화하기 전에 센터 이름을 검색해 볼 수 있기 때문입니다.</p>
+</div>
+
+<!-- 케어넥 강점 박스 -->
+<div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+  <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+    <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+    <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+    <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+  </ul>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 방문요양 홍보방법에는 무엇이 있나요?</h2>
+<p>방문요양 홍보방법은 크게 세 가지로 나뉩니다. <strong>검색해서 찾아오게 하는 방법, 동네에 알리는 방법, 믿음을 쌓는 방법</strong>입니다.</p>
+<h3 style="font-size:1.15rem;font-weight:700;color:#1e3a8a;margin:32px 0 14px;">🔍 검색해서 찾아오게 하는 방법</h3>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 네이버 플레이스</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px;line-height:1.9;color:#374151;">
+    <li><strong>비용</strong>: 무료로 등록</li>
+    <li><strong>드는 시간</strong>: 처음 정리할 때 집중, 이후 가끔 관리</li>
+    <li><strong>맞는 센터</strong>: 모든 센터</li>
+  </ul>
+  <p style="margin:0;color:#374151;line-height:1.9;">지도와 검색 결과에 센터의 전화번호, 위치, 사진을 보여 주는 곳입니다. 다른 홍보를 보고 온 보호자도 확인할 수 있으니 가장 먼저 갖춥니다. <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스 가이드 보기</a></p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 블로그</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px;line-height:1.9;color:#374151;">
+    <li><strong>비용</strong>: 직접 쓰면 무료, 맡기면 대행비</li>
+    <li><strong>드는 시간</strong>: 꾸준히 필요</li>
+    <li><strong>맞는 센터</strong>: 보호자에게 설명할 이야기가 많은 센터</li>
+  </ul>
+  <p style="margin:0;color:#374151;line-height:1.9;">등급 신청이나 비용처럼 보호자가 궁금해하는 질문에 미리 답하는 방법입니다. 바로 결과가 나오기보다 글이 쌓이면서 힘이 생깁니다. <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">블로그 주제 가이드 보기</a></p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">③ 네이버 검색광고</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px;line-height:1.9;color:#374151;">
+    <li><strong>비용</strong>: 예산에 따라 다름</li>
+    <li><strong>드는 시간</strong>: 시작할 때 설정, 이후 꾸준히 점검</li>
+    <li><strong>맞는 센터</strong>: 플레이스를 정리했고 문의가 급한 센터</li>
+  </ul>
+  <p style="margin:0;color:#374151;line-height:1.9;">지금 센터를 찾고 있는 보호자에게 보일 수 있습니다. 대신 광고를 멈추면 노출도 함께 멈춥니다. <a href="/column/home-care-naver-ads-guide" style="color:#2563eb;font-weight:600;">네이버 광고 가이드 보기</a></p>
+</div>
+<h3 style="font-size:1.15rem;font-weight:700;color:#1e3a8a;margin:32px 0 14px;">🏘️ 동네에 알리는 방법</h3>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">④ 당근</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px;line-height:1.9;color:#374151;">
+    <li><strong>비용</strong>: 비즈프로필은 무료, 광고는 예산에 따라 다름</li>
+    <li><strong>드는 시간</strong>: 소식을 올릴 시간 조금씩</li>
+    <li><strong>맞는 센터</strong>: 서비스 지역이 뚜렷한 센터</li>
+  </ul>
+  <p style="margin:0;color:#374151;line-height:1.9;">동네 이웃에게 센터 소식을 전하기 좋습니다. 검색해서 찾아온 사람보다 당장 필요하지 않은 이웃이 많을 수 있으니, 이름을 알리는 용도로 생각하시면 좋습니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">⑤ 전단지·현수막</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px;line-height:1.9;color:#374151;">
+    <li><strong>비용</strong>: 제작비와 배포비</li>
+    <li><strong>드는 시간</strong>: 한 번에 몰아서</li>
+    <li><strong>맞는 센터</strong>: 특정 아파트나 동네를 집중해서 알리려는 센터</li>
+  </ul>
+  <p style="margin:0;color:#374151;line-height:1.9;">온라인을 잘 쓰지 않는 어르신께도 닿을 수 있습니다. 현수막은 관할 지자체에 신고한 뒤 지정된 게시 시설에 걸어야 하니, 걸기 전에 구청이나 시청에 절차를 확인하세요. <a href="/column/flyer-vs-online-marketing" style="color:#2563eb;font-weight:600;">전단지와 온라인 홍보 비교 보기</a></p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">⑥ 지역 기관 방문</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px;line-height:1.9;color:#374151;">
+    <li><strong>비용</strong>: 인쇄물 비용 정도</li>
+    <li><strong>드는 시간</strong>: 원장님이 직접 뛰는 시간이 많이 필요</li>
+    <li><strong>맞는 센터</strong>: 사람 만나는 일이 편한 원장님</li>
+  </ul>
+  <p style="margin:0;color:#374151;line-height:1.9;">복지관, 경로당, 병원처럼 어르신과 보호자가 오가는 곳에 센터를 소개하는 방법입니다. 방문 전에 연락해 안내물을 두어도 되는지 먼저 여쭤보세요. 한 번보다 꾸준히 인사드리는 것이 중요합니다.</p>
+</div>
+<h3 style="font-size:1.15rem;font-weight:700;color:#1e3a8a;margin:32px 0 14px;">🤝 믿음을 쌓는 방법</h3>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">⑦ 인스타그램·유튜브</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px;line-height:1.9;color:#374151;">
+    <li><strong>비용</strong>: 직접 하면 무료, 맡기면 제작비</li>
+    <li><strong>드는 시간</strong>: 사진·영상 만들 시간이 꾸준히 필요</li>
+    <li><strong>맞는 센터</strong>: 촬영과 편집을 맡을 사람이 있는 센터</li>
+  </ul>
+  <p style="margin:0;color:#374151;line-height:1.9;">센터 분위기와 직원들의 모습을 보여 주기 좋습니다. 자세한 판단 기준은 바로 아래 2번에서 설명해 드립니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">⑧ 이용자 가족의 추천(입소문)</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px;line-height:1.9;color:#374151;">
+    <li><strong>비용</strong>: 무료</li>
+    <li><strong>드는 시간</strong>: 평소 서비스에 들이는 정성</li>
+    <li><strong>맞는 센터</strong>: 이미 이용자가 있는 센터</li>
+  </ul>
+  <p style="margin:0;color:#374151;line-height:1.9;">가족이 먼저 겪어 보고 권하는 만큼 믿음이 큽니다. 다만 언제 올지 계획하기 어려워, 이것 하나에만 기대면 새 문의가 들쑥날쑥할 수 있습니다.</p>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 인스타그램이나 유튜브도 꼭 해야 하나요?</h2>
+<p><strong>꼭 해야 하는 것은 아닙니다.</strong> 부모님을 돌볼 사람이 급하게 필요한 보호자는 인스타그램을 둘러보기보다 "○○동 방문요양"을 검색할 가능성이 높습니다. 그래서 SNS는 새 문의를 바로 만드는 곳보다는, <strong>센터를 알게 된 보호자에게 분위기와 믿음을 보여 주는 곳</strong>으로 보시는 게 좋습니다.</p>
+<div style="margin:24px 0;"><div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">👍 이런 센터라면 해 볼 만합니다</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>플레이스와 블로그가 이미 정리돼 있다.</li><li>사진이나 짧은 영상을 꾸준히 만들 사람이 있다.</li><li>직원 교육, 센터 행사처럼 보여 줄 장면이 자주 있다.</li></ul>
+</div>
+<div style="border:1px solid #fde68a;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fffbeb;">
+  <p style="font-weight:700;color:#b45309;margin:0 0 8px;">✋ 이런 센터라면 나중에 하셔도 됩니다</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>플레이스에 사진이나 소개 글이 아직 비어 있다.</li><li>원장님 혼자 모든 홍보를 맡고 있다.</li><li>이번 달 안에 새 문의가 꼭 필요하다.</li></ul>
+</div>
+</div>
+<p>시작하신다면 어르신의 얼굴이나 이름, 집을 알아볼 수 있는 사진은 <strong>반드시 동의를 받고</strong> 올려야 합니다. 운영 방법은 <a href="/column/sns-branding-strategy" style="color:#2563eb;font-weight:600;">인스타그램과 스레드 활용법</a>에서 더 보실 수 있습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 우리 센터에는 어떤 홍보방법 조합이 맞을까요?</h2>
+<p>가장 가까운 상황 하나를 골라 보세요. 어느 경우든 <strong>플레이스는 기본</strong>입니다.</p>
+<div style="margin:24px 0;"><div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💰 홍보 예산이 거의 없다면</p>
+  <p style="margin:0;color:#374151;line-height:1.9;"><strong>플레이스 + 블로그 직접 쓰기 + 지역 기관 방문</strong><br>돈 대신 시간을 쓰는 조합입니다. 당근 비즈프로필도 무료로 함께 만들어 둘 수 있습니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">⏰ 홍보할 시간이 없다면</p>
+  <p style="margin:0;color:#374151;line-height:1.9;"><strong>플레이스 + 블로그 대행</strong><br>글쓰기를 맡기고, 원장님은 사진과 현장 이야기만 건네는 조합입니다. 맡기기 전에 <a href="/column/home-care-blog-diy-vs-agency" style="color:#2563eb;font-weight:600;">대행 계약 전 꼭 물어볼 질문</a>을 확인하세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📞 당장 문의가 급하다면</p>
+  <p style="margin:0;color:#374151;line-height:1.9;"><strong>플레이스 + 네이버 검색광고</strong><br>지금 찾고 있는 보호자에게 먼저 보이는 조합입니다. 한 달에 쓸 금액을 먼저 정해 두고, 실제로 서비스할 수 있는 동네에만 광고하세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🌱 이제 막 문을 연 센터라면</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">조합보다 <strong>순서</strong>가 먼저입니다. <a href="/column/new-home-care-center-marketing" style="color:#2563eb;font-weight:600;">오픈 초기 홍보 순서</a>에서 시기별로 할 일을 확인하세요.</p>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 홍보 효과가 있는지는 어떻게 확인하나요?</h2>
+<p>가장 쉬운 방법은 문의 전화를 받을 때 <strong>"저희 센터를 어디서 보셨어요?"</strong>라고 여쭤보는 것입니다. 그 답을 한곳에 적어 두면, 다음 달에 무엇을 계속하고 무엇을 멈출지 보입니다.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📋 문의가 올 때마다 적어 둘 4가지</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>날짜</strong></li><li><strong>알게 된 곳</strong>: 네이버 검색, 블로그, 당근, 전단지, 가족 추천 등</li><li><strong>사는 동네</strong></li><li><strong>결과</strong>: 상담만, 방문 약속, 계약</li></ul>
+</div>
+<p>문의 수만 보지 말고 <strong>계약까지 이어진 곳</strong>을 함께 보세요. 전화는 많이 오는데 계약이 없는 방법보다, 전화가 적어도 계약으로 이어지는 방법이 우리 센터에 맞는 방법입니다. 다만 블로그처럼 쌓이는 데 시간이 걸리는 방법은 한 달 만에 판단하지 않는 것이 좋습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 하면 안 되는 방문요양 홍보방법은 무엇인가요?</h2>
+<p>급한 마음에 아래 방법을 쓰면 센터 지정이 취소될 수도 있습니다. <strong>노인장기요양보험법 제35조</strong>가 금지하는 내용입니다.</p>
+<div style="margin:24px 0;"><div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 본인부담금을 깎아 주거나 받지 않겠다는 홍보</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">법에서 정한 감경 대상이 아닌데도 센터가 영리를 목적으로 본인부담금을 면제하거나 깎아 주는 것은 금지됩니다.</p>
+</div>
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 상품권이나 선물로 수급자를 모으는 홍보</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">금전이나 물품, 그 밖의 이익을 주거나 약속하면서 수급자를 소개·알선·유인하는 행위는 금지됩니다.</p>
+</div>
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 소개비를 주고 수급자를 넘겨받는 것</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">가족이 만족해서 스스로 권하는 입소문은 괜찮지만, <strong>대가를 주고받는 소개</strong>는 다릅니다. "한 분 소개하면 얼마" 같은 제안은 하지도, 받지도 마세요.</p>
+</div>
+</div>
+<p>이를 어기면 2년 이하의 징역 또는 2천만 원 이하의 벌금에 처할 수 있고, 지정 취소나 업무정지로 이어질 수도 있습니다. 광고 문구 예시는 <a href="/column/home-care-naver-ads-guide" style="color:#2563eb;font-weight:600;">네이버 광고 가이드</a>에 정리해 두었습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 많이 하는 센터보다 맞는 방법을 꾸준히 하는 센터가 남습니다</h2>
+<p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+<ul style="padding-left:20px;line-height:2.4;margin:20px 0;"><li>✅ 방문요양 홍보방법은 <strong>검색, 동네, 믿음</strong> 세 갈래로 나뉩니다.</li><li>✅ <strong>네이버 플레이스</strong>는 어떤 센터든 기본으로 갖춥니다.</li><li>✅ 예산, 시간, 급한 정도에 따라 <strong>한두 가지만 더합니다.</strong></li><li>✅ 인스타그램·유튜브는 <strong>꾸준히 만들 사람이 있을 때</strong> 시작합니다.</li><li>✅ 문의마다 <strong>"어디서 보셨어요?"</strong>를 물어 기록합니다.</li><li>✅ 본인부담금 할인, 선물, 소개비로 <strong>수급자를 모으지 않습니다.</strong></li></ul>
+<p>방문요양 마케팅의 시작은 새로운 방법을 찾는 것이 아니라, 지금 우리 센터에 빠진 것을 아는 것입니다. 무엇부터 채워야 할지 궁금하시다면 <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+<!-- 최종 CTA -->
+<div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+  <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">우리 센터에 맞는 홍보방법, 함께 골라 드립니다</p>
+  <p style="color:#374151;margin-bottom:24px;">예산과 상황을 듣고, 하지 않아도 될 것까지<br>솔직하게 말씀드리겠습니다.</p>
+  <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+  <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+</div>
+
+<p style="text-align:center;color:#6b7280;margin-top:16px;">우리 동네 어르신과 센터를 잇는 일, 케어넥 마케팅이 함께하겠습니다. 💙</p>
+    `
+  }))
+})
+
 app.get('/column/new-home-care-center-marketing', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'new-home-care-center-marketing',
