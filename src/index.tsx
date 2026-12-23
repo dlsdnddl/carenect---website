@@ -466,9 +466,9 @@ app.get('/column', (c) => {
                                 <span class="column-category">유튜브 마케팅</span>
                                 <span class="column-date">2025.10.12</span>
                             </div>
-                            <h3><a href="/column/youtube-shorts-strategy" style="color:inherit;text-decoration:none;">요양원 유튜브 쇼츠로 월 상담 문의 300% 증가시킨 콘텐츠 전략</a></h3>
+                            <h3><a href="/column/youtube-shorts-strategy" style="color:inherit;text-decoration:none;">요양원 홍보 영상, 유튜브 쇼츠로 어떻게 만들까요? 바로 찍는 대본 5가지</a></h3>
                             <p class="column-excerpt">
-                                요양원이 유튜브 쇼츠를 활용해 월 상담 문의를 300% 증가시킨 실제 사례와 구체적인 콘텐츠 전략, 채널 운영 노하우를 단계별로 공개합니다.
+                                비싼 장비 없이 스마트폰으로 시작하는 요양원 홍보 영상 만들기. 바로 찍을 수 있는 30초 대본 5가지와 촬영 점검표, 어르신 촬영 동의, 효과 확인법까지 정리했습니다.
                             </p>
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 2,156</span>
@@ -1932,7 +1932,7 @@ const COLUMNS: ColumnInfo[] = [
   { slug: 'day-care-online-strategy', date: '2025-11-04', category: '온라인 홍보', title: '주간보호센터 홍보, 2주 만에 문의 3배 늘린 진짜 온라인 전략' },
   { slug: 'home-care-promotion-strategy', date: '2025-10-28', category: '온라인 홍보', title: '방문요양홍보, 경쟁 센터보다 상담 2배 늘리는 비결 공개' },
   { slug: 'seo-marketing-strategy', date: '2025-10-15', category: 'SEO 마케팅', title: '방문요양 키워드로 네이버 상위노출 달성하는 5단계 전략' },
-  { slug: 'youtube-shorts-strategy', date: '2025-10-12', category: '유튜브 마케팅', title: '요양원 유튜브 쇼츠로 월 상담 문의 300% 증가시킨 콘텐츠 전략' },
+  { slug: 'youtube-shorts-strategy', date: '2025-10-12', updated: '2026-12-24', category: '유튜브 마케팅', title: '요양원 홍보 영상, 유튜브 쇼츠로 어떻게 만들까요? 바로 찍는 대본 5가지' },
   { slug: 'sns-branding-strategy', date: '2025-10-08', updated: '2026-12-24', category: 'SNS 마케팅', title: '방문요양 인스타그램 홍보, 무엇을 올려야 할까요? 게시물 아이디어 16가지' },
   { slug: '2026-industry-trends', date: '2025-10-05', category: '업계 트렌드', title: '2026년 실버산업 마케팅 트렌드' },
   { slug: 'three-sectors-comparison', date: '2025-09-28', category: '마케팅 전략', title: '요양보호사교육원 vs 방문요양 vs 요양원' },
@@ -2510,7 +2510,7 @@ app.get('/column/home-care-promotion-methods', (c) => {
   <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>플레이스에 사진이나 소개 글이 아직 비어 있다.</li><li>원장님 혼자 모든 홍보를 맡고 있다.</li><li>이번 달 안에 새 문의가 꼭 필요하다.</li></ul>
 </div>
 </div>
-<p>시작하신다면 어르신의 얼굴이나 이름, 집을 알아볼 수 있는 사진은 <strong>반드시 동의를 받고</strong> 올려야 합니다. 운영 방법은 <a href="/column/sns-branding-strategy" style="color:#2563eb;font-weight:600;">방문요양 인스타그램 게시물 아이디어 16가지</a>에서 더 보실 수 있습니다.</p>
+<p>시작하신다면 어르신의 얼굴이나 이름, 집을 알아볼 수 있는 사진은 <strong>반드시 동의를 받고</strong> 올려야 합니다. 운영 방법은 <a href="/column/sns-branding-strategy" style="color:#2563eb;font-weight:600;">방문요양 인스타그램 게시물 아이디어 16가지</a>와 <a href="/column/youtube-shorts-strategy" style="color:#2563eb;font-weight:600;">바로 찍는 쇼츠 대본 5가지</a>에서 더 보실 수 있습니다.</p>
 <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
 <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 우리 센터에는 어떤 홍보방법 조합이 맞을까요?</h2>
 <p>가장 가까운 상황 하나를 골라 보세요. 어느 경우든 <strong>플레이스는 기본</strong>입니다.</p>
@@ -5531,48 +5531,139 @@ app.get('/column/youtube-shorts-strategy', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'youtube-shorts-strategy',
     id: 2,
-    title: '요양원 유튜브 쇼츠로 월 상담 문의 300% 증가시킨 콘텐츠 전략',
-    description: '유튜브 쇼츠를 활용한 요양원 마케팅의 실제 성공 사례. 월 상담 문의 300% 증가를 달성한 콘텐츠 전략과 제작 노하우를 상세히 공개합니다.',
+    title: '요양원 홍보 영상, 유튜브 쇼츠로 어떻게 만들까요? 바로 찍는 대본 5가지',
+    description: '요양원·방문요양센터 홍보 영상을 스마트폰으로 직접 만드는 방법입니다. 바로 찍을 수 있는 30초 유튜브 쇼츠 대본 5가지, 촬영 점검표, 어르신 촬영 동의, 제목 쓰는 법과 효과 확인법을 정리했습니다.',
     category: '유튜브 마케팅',
     date: '2025.10.12',
-    keywords: ['요양원 마케팅', '유튜브 쇼츠', '콘텐츠 전략', '바이럴 마케팅', '실버케어 홍보'],
+    modified: '2026.12.24',
+    keywords: ['요양원 홍보 영상', '요양원 홍보', '요양원 유튜브', '유튜브 쇼츠 만들기', '유튜브 쇼츠 대본', '방문요양 홍보', '주간보호센터 홍보', '케어넥 마케팅'],
     content: `
-      <h3>유튜브 쇼츠의 힘</h3>
-      <p>최근 요양원 마케팅에서 유튜브 쇼츠의 효과가 급격히 증가하고 있습니다. 특히 60초 이내의 짧은 영상을 통해 신뢰감을 전달하고 브랜드 인지도를 높이는 데 매우 효과적입니다.</p>
+<p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+  <strong>"요양원 홍보 영상, 업체에 맡기자니 비용이 부담돼요."</strong><br>
+  <strong>"직접 찍어 보고 싶은데 무슨 말을 해야 할지 모르겠어요."</strong><br>
+  <strong>"어르신이 계신 곳인데, 촬영해도 되는 건가요?"</strong>
+</p>
+<p>원장님, 홍보 영상이라고 하면 드론이 날고 음악이 흐르는 영상을 떠올리기 쉽습니다. 솔직하게 말씀드리겠습니다. 부모님을 맡길 곳을 찾는 보호자가 보고 싶은 것은 멋진 장면이 아니라 <strong>"실제로 어떤 곳이고, 누가 돌봐 주는지"</strong>입니다. 그 모습은 스마트폰으로도 충분히 담을 수 있습니다. 이 글에서는 요양원과 방문요양센터가 바로 찍을 수 있는 <strong>30초 대본 5가지</strong>를 드리겠습니다.</p>
+<div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+  <p style="margin:0;color:#14532d;line-height:1.9;">요양원 홍보 영상은 <strong>보호자 질문 하나에 30초로 답하는 세로 영상</strong>부터 시작하세요. 스마트폰으로 찍고, 자막을 크게 넣고, 어르신 대신 <strong>공간과 직원</strong>을 보여 주면 됩니다.</p>
+</div>
 
-      <h3>성공한 콘텐츠 유형 분석</h3>
-      
-      <h4>1. 시설 투어 영상</h4>
-      <ul>
-          <li>깨끗하고 밝은 시설 내부</li>
-          <li>어르신들의 편안한 일상</li>
-          <li>전문 케어 서비스 모습</li>
-      </ul>
+<!-- 케어넥 강점 박스 -->
+<div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+  <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+    <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+    <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+    <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+  </ul>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 요양원 홍보 영상, 유튜브 쇼츠로 만들어도 될까요?</h2>
+<p><strong>처음 시작하는 곳이라면 쇼츠가 부담이 적습니다.</strong> 쇼츠는 세로나 정사각형으로 찍는 짧은 영상으로, 최대 3분까지 올릴 수 있습니다. 하지만 3분을 다 채울 필요는 없습니다. 질문 하나에 답 하나, 30초 안팎이면 충분합니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">쇼츠가 잘하는 일</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>시설 분위기와 직원의 말투를 빠르게 보여 주기</li><li>자주 받는 질문에 짧게 답하기</li><li>한 번 찍어 인스타그램 릴스에도 함께 쓰기</li></ul>
+</div>
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">쇼츠가 못하는 일</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>우리 동네 보호자에게만 골라서 보여 주기</li><li>비용이나 입소 절차를 자세히 설명하기</li><li>설명란과 댓글에 넣은 주소로 바로 보내기 (쇼츠에서는 눌러지지 않습니다)</li></ul>
+</div>
+</div>
+<p>그래서 조회수가 높다고 상담이 바로 늘지는 않습니다. 쇼츠는 <strong>이미 우리 기관을 알게 된 보호자를 안심시키는 영상</strong>으로 쓰는 것이 현실적입니다. 보호자가 검색해서 찾아올 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스</a>부터 정리한 뒤에 시작하세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 바로 찍을 수 있는 30초 대본 5가지</h2>
+<p>빈칸만 우리 기관에 맞게 바꿔 쓰시면 됩니다. 단, <strong>실제로 하고 있는 내용만</strong> 말해야 합니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🎬 대본 1. 처음 오시면 이렇게 둘러보세요</p>
+  <p style="margin:0 0 10px;font-size:0.9rem;color:#6b7280;">요양원·주간보호센터에 맞습니다</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li><strong>첫 장면 (3초) · 현관</strong><br>"요양원 보러 가시면 어디부터 봐야 할까요?"</li><li><strong>가운데 (20초) · 복도 → 화장실 → 식당</strong><br>"저라면 화장실 손잡이, 침대 옆 호출벨, 오늘 식단표부터 보겠습니다. 저희는 이렇게 되어 있습니다."</li><li><strong>마지막 (5초) · 원장님</strong><br>"○○시 ○○요양원입니다. 오시기 전에 전화 주세요."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🎬 대본 2. 제가 이 일을 하는 이유</p>
+  <p style="margin:0 0 10px;font-size:0.9rem;color:#6b7280;">모든 기관에 맞습니다</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li><strong>첫 장면 (3초) · 직원 얼굴</strong><br>"요양보호사로 일한 지 ○년 됐습니다."</li><li><strong>가운데 (20초) · 일하는 손과 뒷모습</strong><br>"어르신께 가장 먼저 여쭤보는 건 ○○입니다. 그래야 하루를 편하게 시작하시거든요."</li><li><strong>마지막 (5초) · 직원 얼굴</strong><br>"○○센터 ○○○입니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🎬 대본 3. 첫 방문 날, 이렇게 합니다</p>
+  <p style="margin:0 0 10px;font-size:0.9rem;color:#6b7280;">방문요양센터에 맞습니다</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li><strong>첫 장면 (3초) · 방문 가방</strong><br>"낯선 사람이 집에 온다고 걱정되시죠?"</li><li><strong>가운데 (20초) · 서류와 상담 장면</strong><br>"첫날에는 인사부터 드리고, 어르신이 싫어하시는 것을 먼저 여쭙습니다. 그다음 ○○을 확인합니다."</li><li><strong>마지막 (5초) · 센터 간판</strong><br>"○○구 방문요양, ○○센터입니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🎬 대본 4. 자주 묻는 질문 하나</p>
+  <p style="margin:0 0 10px;font-size:0.9rem;color:#6b7280;">모든 기관에 맞습니다</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li><strong>첫 장면 (3초) · 질문을 자막으로 크게</strong><br>"등급이 없어도 상담받을 수 있나요?"</li><li><strong>가운데 (20초) · 원장님</strong><br>"네, 상담은 가능합니다. 장기요양등급은 국민건강보험공단에 신청하시면 되고, 신청 방법을 알려 드립니다."</li><li><strong>마지막 (5초) · 전화번호 자막</strong><br>"궁금한 점은 편하게 물어보세요."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🎬 대본 5. 오늘의 준비</p>
+  <p style="margin:0 0 10px;font-size:0.9rem;color:#6b7280;">요양원·주간보호센터에 맞습니다</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li><strong>첫 장면 (3초) · 조리실이나 프로그램실</strong><br>"어르신들 오시기 전, 지금은 아침 ○시입니다."</li><li><strong>가운데 (20초) · 준비하는 손</strong><br>"오늘 점심은 ○○이고, 씹기 불편한 분들 식사는 이렇게 따로 준비합니다."</li><li><strong>마지막 (5초) · 준비가 끝난 공간</strong><br>"오늘도 준비 끝났습니다."</li></ul>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 스마트폰으로 어떻게 찍어야 하나요?</h2>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📱 촬영 전 점검표</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2.1;color:#374151;">
+    <li>☐ 스마트폰을 <strong>세로</strong>로 세우고 렌즈를 닦습니다.</li>
+    <li>☐ 낮에 <strong>창문을 마주 보고</strong> 찍습니다. 창을 등지면 얼굴이 어두워집니다.</li>
+    <li>☐ 말하는 사람과 <strong>가까이</strong> 서서 찍습니다. 멀어지면 목소리가 울립니다.</li>
+    <li>☐ 텔레비전, 안내 방송, 음악을 잠시 끕니다.</li>
+    <li>☐ 한 장면을 <strong>5초 이상</strong> 움직이지 않고 찍습니다. 자르기가 쉬워집니다.</li>
+  </ul>
+</div>
+<p>말은 대본을 외우기보다 <strong>한 문장씩 끊어서</strong> 찍고 이어 붙이는 편이 자연스럽습니다. 자막은 꼭 넣으세요. 소리를 끄고 보는 분도 있고, 보호자가 부모님께 보여 드리기도 좋습니다. 글자는 크게, 한 화면에 두 줄까지만 넣습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 어르신이 나와도 괜찮을까요?</h2>
+<p><strong>가능하면 나오지 않게 찍는 것이 가장 안전합니다.</strong> 영상은 사진보다 목소리, 걸음걸이, 방 이름표까지 더 많은 정보가 담깁니다. 한 번 퍼진 영상은 모두 지우기도 어렵습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #fde68a;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fffbeb;">
+  <p style="font-weight:700;color:#b45309;margin:0 0 8px;">꼭 지켜야 할 것</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>어르신이 나온다면 어르신과 보호자에게 <strong>어디에 올리고 언제 내리는지</strong> 설명하고 서면으로 동의받기</li><li>어르신이 촬영을 싫어하시면 보호자가 동의했더라도 찍지 않기</li><li>배경에 지나가는 다른 어르신, 이름표, 투약표, 서류가 찍히지 않았는지 확인하기</li><li>직원에게도 동의받고, 퇴사하면 어떻게 할지 미리 정하기</li></ul>
+</div>
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">올리지 말아야 할 것</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>어르신의 실수나 증상을 웃음거리로 만든 영상</li><li>어르신을 아이처럼 대하는 말투나 장난</li><li>"본인부담금 할인", "입소하면 선물" 같은 혜택 홍보</li><li>"치매가 좋아집니다"처럼 효과를 장담하는 말</li></ul>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 영상을 올릴 때 제목과 설명은 어떻게 쓰나요?</h2>
+<p>보호자가 어디에 있는 곳인지 알 수 있도록 <strong>지역 이름</strong>을 꼭 넣으세요.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">😐 아쉬운 제목</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">행복한 우리 요양원의 하루 ♥</p>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">😊 좋은 제목</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">요양원 보러 가면 꼭 볼 3곳 | ○○시 ○○요양원</p>
+</div>
+</div>
+<p>쇼츠의 설명란과 댓글에 넣은 주소는 눌러도 열리지 않습니다. 그래서 <strong>기관 이름과 전화번호는 영상 끝 자막</strong>에 넣고, 홈페이지나 플레이스 주소는 <strong>채널 프로필</strong>에 걸어 두세요. 완성한 영상은 유튜브에만 두지 말고 블로그 글, <a href="/column/sns-branding-strategy" style="color:#2563eb;font-weight:600;">센터 인스타그램</a>, 상담 문자에도 함께 쓰면 좋습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">6. 얼마나 자주 올려야 하고, 효과는 어떻게 확인하나요?</h2>
+<p>매일 올릴 필요는 없습니다. <strong>위의 대본 5가지를 먼저 한 편씩 만드는 것</strong>을 첫 목표로 잡으세요. 하루에 두세 편을 몰아 찍고 일주일에 한 편씩 올리면 한 달 남짓 쓸 수 있습니다.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">조회수보다 먼저 볼 것</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>상담할 때 "영상 봤어요"라고 말한 보호자가 있었나요?</li><li>상담 전에 영상을 보내 드렸을 때 방문 약속으로 이어졌나요?</li><li>사람들이 어느 장면에서 영상을 넘겼나요? (유튜브 스튜디오에서 볼 수 있습니다)</li></ul>
+</div>
+<p>다섯 편을 올렸는데도 도움이 되지 않는다면, 영상보다 다른 홍보가 맞는 곳일 수 있습니다. <a href="/column/home-care-promotion-methods" style="color:#2563eb;font-weight:600;">방문요양 홍보방법 8가지 비교</a>에서 예산과 시간에 맞는 방법을 골라 보세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 잘 만든 영상보다 믿을 수 있는 영상이 먼저입니다</h2>
+<p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+<ul style="padding-left:20px;line-height:2.4;margin:20px 0;"><li>✅ 요양원 홍보 영상은 <strong>질문 하나, 30초 세로 영상</strong>으로 시작합니다.</li><li>✅ 둘러보기, 직원, 첫 방문, 질문 답변, 하루 준비 <strong>5가지 대본</strong>부터 찍습니다.</li><li>✅ <strong>낮에, 가까이서, 자막을 크게</strong> 넣습니다.</li><li>✅ 어르신 대신 <strong>공간과 직원</strong>을 보여 주고, 나오신다면 서면 동의를 받습니다.</li><li>✅ 제목에는 지역을, 영상 끝에는 <strong>전화번호 자막</strong>을 넣습니다.</li><li>✅ 조회수보다 <strong>"영상 봤어요"라는 말</strong>을 셉니다.</li></ul>
+<p>영상을 시작하기 전에 우리 기관의 온라인 정보가 잘 갖춰져 있는지 궁금하시다면 <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+<!-- 최종 CTA -->
+<div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+  <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">홍보 영상, 우리 기관에 필요한지부터 봐 드립니다</p>
+  <p style="color:#374151;margin-bottom:24px;">직접 찍어도 될지, 다른 홍보가 먼저일지<br>솔직하게 말씀드리겠습니다.</p>
+  <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+  <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+</div>
 
-      <h4>2. 직원 인터뷰</h4>
-      <p>실제 간병사, 간호사의 진솔한 인터뷰를 통해 전문성과 친근함을 동시에 어필합니다.</p>
-
-      <h4>3. 건강 정보 제공</h4>
-      <p>어르신들에게 도움이 되는 건강 정보나 운동법을 짧고 임팩트 있게 전달합니다.</p>
-
-      <h3>콘텐츠 제작 핵심 포인트</h3>
-      
-      <h4>첫 3초가 승부</h4>
-      <p>유튜브 쇼츠에서 첫 3초 내에 시청자의 관심을 끌지 못하면 바로 넘어갑니다. 임팩트 있는 오프닝이 필수입니다.</p>
-
-      <h4>자막 활용</h4>
-      <p>소리 없이도 내용을 이해할 수 있도록 명확한 자막을 삽입합니다. 특히 핵심 메시지는 강조 처리합니다.</p>
-
-      <h4>감정적 연결</h4>
-      <p>단순한 정보 전달보다는 감정적 공감을 이끌어내는 스토리텔링이 중요합니다.</p>
-
-      <h3>실제 성공 사례</h3>
-      <blockquote>
-          "B요양원의 경우, 매일 1-2개의 쇼츠 영상을 꾸준히 업로드한 결과 3개월 만에 구독자 5,000명을 달성했고, 월 상담 문의가 기존 대비 300% 증가했습니다. 특히 '따뜻한 돌봄' 시리즈가 큰 호응을 얻으며 바이럴을 일으켰습니다."
-      </blockquote>
-
-      <h3>지속 가능한 운영 전략</h3>
-      <p>유튜브 쇼츠는 꾸준함이 핵심입니다. 주 3-5회 정기적인 업로드를 통해 알고리즘의 신뢰를 얻고, 구독자와의 소통을 지속해야 합니다.</p>
+<p style="font-size:0.85rem;color:#6b7280;line-height:1.8;">참고: 유튜브 공식 블로그(쇼츠 최대 길이 3분, 2024.10.15 적용), 유튜브 고객센터 "시청자와 링크 공유"(쇼츠 설명·댓글 링크)</p>
     `
   }))
 })
