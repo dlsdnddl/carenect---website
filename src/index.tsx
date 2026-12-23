@@ -436,9 +436,9 @@ app.get('/column', (c) => {
                                 <span class="column-category">온라인 홍보</span>
                                 <span class="column-date">2025.10.28</span>
                             </div>
-                            <h3><a href="/column/home-care-promotion-strategy" style="color:inherit;text-decoration:none;">방문요양홍보, 경쟁 센터보다 상담 2배 늘리는 비결 공개</a></h3>
+                            <h3><a href="/column/home-care-promotion-strategy" style="color:inherit;text-decoration:none;">방문요양 수급자 모집방법, 해도 되는 것과 하면 안 되는 것</a></h3>
                             <p class="column-excerpt">
-                                "홍보를 해야 한다는 건 아는데, 어디서부터 시작해야 할지 모르겠어요." 이런 고민을 하는 방문요양센터 대표님들을 위해 실전에서 바로 적용 가능한 온라인 홍보 전략을 공개합니다.
+                                수급자는 어떤 길로 센터를 찾아올까요? 한 달 동안 일주일에 하나씩 해 볼 모집방법과, 소개비·본인부담금 할인처럼 절대 하면 안 되는 방법을 나누어 정리했습니다.
                             </p>
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 856</span>
@@ -1930,7 +1930,7 @@ const COLUMNS: ColumnInfo[] = [
   { slug: 'home-care-conversion-strategy', date: '2025-11-12', category: '전환율 최적화', title: '방문요양 전환율이 안 오르는 진짜 이유 5가지 (필독)' },
   { slug: 'day-care-branding-strategy', date: '2025-11-08', category: '브랜딩 전략', title: '주간보호센터 홍보 이렇게 하세요, 3개월 만에 인지도 2배 오른 비결' },
   { slug: 'day-care-online-strategy', date: '2025-11-04', category: '온라인 홍보', title: '주간보호센터 홍보, 2주 만에 문의 3배 늘린 진짜 온라인 전략' },
-  { slug: 'home-care-promotion-strategy', date: '2025-10-28', category: '온라인 홍보', title: '방문요양홍보, 경쟁 센터보다 상담 2배 늘리는 비결 공개' },
+  { slug: 'home-care-promotion-strategy', date: '2025-10-28', updated: '2026-12-24', category: '온라인 홍보', title: '방문요양 수급자 모집방법, 해도 되는 것과 하면 안 되는 것' },
   { slug: 'seo-marketing-strategy', date: '2025-10-15', category: 'SEO 마케팅', title: '방문요양 키워드로 네이버 상위노출 달성하는 5단계 전략' },
   { slug: 'youtube-shorts-strategy', date: '2025-10-12', updated: '2026-12-24', category: '유튜브 마케팅', title: '요양원 홍보 영상, 유튜브 쇼츠로 어떻게 만들까요? 바로 찍는 대본 5가지' },
   { slug: 'sns-branding-strategy', date: '2025-10-08', updated: '2026-12-24', category: 'SNS 마케팅', title: '방문요양 인스타그램 홍보, 무엇을 올려야 할까요? 게시물 아이디어 16가지' },
@@ -4162,180 +4162,134 @@ app.get('/column/home-care-promotion-strategy', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'home-care-promotion-strategy',
     id: 4,
-    title: '방문요양홍보, 경쟁 센터보다 상담 2배 늘리는 비결 공개',
-    description: '방문요양센터의 온라인 홍보 전략을 어디서부터 시작해야 할지 막막하신가요? 요양산업 전문 마케팅 전문가가 실전에서 검증된 홍보 전략과 상담 2배 증가 노하우를 공개합니다.',
+    title: '방문요양 수급자 모집방법, 해도 되는 것과 하면 안 되는 것',
+    description: '방문요양 수급자 모집방법을 해도 되는 것과 하면 안 되는 것으로 나누어 정리했습니다. 수급자가 센터를 찾아오는 4가지 길, 등급 유무별 안내법, 한 달 실천 순서, 소개비와 본인부담금 할인이 위험한 이유까지 담았습니다.',
     category: '온라인 홍보',
     date: '2025.10.28',
-    keywords: ['방문요양 홍보', '방문요양 마케팅', '요양센터 홍보', '온라인 마케팅', '블로그 마케팅', '검색 최적화', '상담 증가 전략', '실버산업 마케팅'],
+    modified: '2026.12.24',
+    keywords: ['방문요양 수급자 모집방법', '방문요양 수급자 모집', '방문요양 홍보', '방문요양 마케팅', '방문요양센터 홍보', '수급자 소개비', '본인부담금 할인', '케어넥 마케팅'],
     content: `
-      <div class="column-intro">
-        <p>"홍보를 해야 한다는 건 아는데, 어디서부터 시작해야 할지 모르겠어요."</p>
-        <p>"요즘은 다들 블로그 한다는데, 우리 센터도 해야 할까요?"</p>
-        <p>"광고비는 쓰고 있는데, 문의는 왜 안 늘까요?"</p>
-        <p>많은 방문요양센터 원장님과 대표님들이 이렇게 고민을 털어놓습니다. 특히 <strong>'방문요양홍보'</strong>를 어떻게 해야 실제 문의로 이어질 수 있을지 막막해하는 분들이 많습니다.</p>
-        <p>하지만 걱정하지 마세요. 오늘 이 글을 통해 경쟁 센터보다 한발 앞서가는 방문요양홍보 전략과 <strong>"온라인에서 진짜 눈에 띄는 법"</strong>을 명확하게 배우게 되실 겁니다.</p>
-      </div>
+<p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+  <strong>"센터는 열었는데 수급자를 어디서 만나야 할지 모르겠어요."</strong><br>
+  <strong>"한 분 소개해 줄 테니 얼마를 달라는데, 다들 이렇게 하나요?"</strong><br>
+  <strong>"어렵게 모셔도 몇 달 안 돼서 다른 센터로 옮기세요."</strong>
+</p>
+<p>원장님, 수급자 모집이 급할수록 솔깃한 제안도 많아집니다. 솔직하게 말씀드리겠습니다. 방문요양 수급자를 한 번에 모아 주는 비법은 없습니다. 하지만 <strong>수급자가 센터를 찾아오는 길</strong>을 알면 무엇부터 해야 할지 보입니다. 이 글에서는 해도 되는 모집방법과 하면 안 되는 모집방법을 나누어, 이번 달에 할 일까지 정리해 드리겠습니다.</p>
+<div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+  <p style="margin:0;color:#14532d;line-height:1.9;">방문요양 수급자 모집방법의 기본은 <strong>검색에서 보이기, 동네에 알리기, 지금 이용자를 지키기</strong> 세 가지입니다. 돈이나 선물을 주고 소개받거나 본인부담금을 깎아 주는 방법은 <strong>법으로 금지</strong>되어 있습니다.</p>
+</div>
 
-      <p>저는 요양산업 전문 온라인 마케팅 전문가로서 실제 요양보호사 교육원 운영 경험과 방문요양센터 마케팅 대행 노하우를 기반으로, 현장에서 바로 적용 가능한 실전 전략을 알려드리겠습니다.</p>
+<!-- 케어넥 강점 박스 -->
+<div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+  <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+    <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+    <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+    <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+  </ul>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 수급자는 어떤 길로 센터를 찾아오나요?</h2>
+<p>센터를 고르는 사람은 어르신 본인보다 <strong>자녀나 배우자</strong>인 경우가 많습니다. 찾아오는 길은 크게 네 가지입니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔍 검색해서 찾아옵니다</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"○○동 방문요양"을 검색해 지도와 블로그를 보고 전화합니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🤝 아는 사람에게 듣고 옵니다</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">이미 이용하는 가족, 이웃, 요양보호사에게 듣고 연락합니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏘️ 동네에서 보고 옵니다</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">간판, 전단지, 경로당이나 주민센터 근처에서 센터 이름을 보고 기억해 둡니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔄 다른 센터에서 옮겨 옵니다</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">지금 이용하는 곳이 맞지 않아 새 센터를 알아봅니다.</p>
+</div>
+</div>
+<p>네 가지 길은 따로 떨어져 있지 않습니다. 소개받은 보호자도 전화하기 전에 센터 이름을 검색해 볼 수 있습니다. 그때 아무 정보도 나오지 않으면 망설이게 됩니다. 그래서 <strong>검색에서 보이는 준비가 가장 먼저</strong>입니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 등급이 있는 분과 없는 분, 어떻게 다르게 안내하나요?</h2>
+<p>문의가 오면 <strong>장기요양등급이 있는지</strong>부터 여쭤보세요. 필요한 안내가 전혀 다릅니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">등급이 있는 분</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>지금 다른 센터를 이용하고 있는지 확인합니다.</li><li>원하는 요일과 시간, 어르신이 불편해하시는 점을 여쭙니다.</li><li>보낼 수 있는 요양보호사가 있는지 확인하고, <strong>없으면 없다고</strong> 말씀드립니다.</li></ul>
+</div>
+<div style="border:1px solid #fde68a;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fffbeb;">
+  <p style="font-weight:700;color:#b45309;margin:0 0 8px;">아직 등급이 없는 분</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>등급 신청은 국민건강보험공단에 한다고 알려 드립니다. (전화 1577-1000)</li><li>본인이 신청하기 어려우면 가족이 대신 신청할 수 있다고 안내합니다.</li><li>공단 직원의 방문 조사와 등급 판정 순서를 쉽게 설명합니다.</li><li><strong>"등급을 꼭 받게 해 드린다"는 약속은 하지 않습니다.</strong> 판정은 공단의 등급판정위원회가 합니다.</li></ul>
+</div>
+</div>
+<p>등급이 없는 분은 바로 계약으로 이어지지 않아 소홀하기 쉽습니다. 하지만 처음부터 친절하게 알려 준 센터는 등급이 나온 뒤에도 기억에 남습니다. 동의를 받고 연락처를 적어 두었다가, <strong>신청 결과가 나올 무렵 한 번</strong> 안부를 여쭤보세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 이번 달에 바로 할 수 있는 모집방법은 무엇인가요?</h2>
+<p>여러 가지를 한꺼번에 하기보다 일주일에 하나씩 해 보세요.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">1주차. 검색했을 때 보이게 하기</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">네이버에 센터 이름과 "동네 이름 + 방문요양"을 검색해 봅니다. <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스</a>의 전화번호, 운영 시간, 사진, 소개글을 채웁니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">2주차. 보호자 질문에 답하는 글 쓰기</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">상담할 때 자주 받는 질문 두 가지를 골라 블로그에 답을 씁니다. 무엇을 쓸지 막막하다면 <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">블로그 주제 고르는 법</a>을 참고하세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">3주차. 동네에 인사하기</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">방문할 수 있는 동네의 경로당, 주민센터, 복지관에 센터를 소개합니다. 안내문을 두어도 되는지 <strong>먼저 허락</strong>을 받고, 선물 대신 등급 신청 방법을 정리한 종이 한 장을 준비하세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">4주차. 지금 이용자 가족에게 안부 묻기</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"불편한 점은 없으세요?"라고 먼저 전화합니다. 불편을 빨리 해결해 드리는 것이 이용자를 지키고, 자연스러운 추천으로도 이어집니다.</p>
+</div>
+</div>
+<p>문의가 오면 <strong>"저희 센터를 어떻게 아셨어요?"</strong>라고 꼭 여쭤보고 적어 두세요. 한 달 뒤 어떤 길에 힘을 더 쏟아야 할지 알 수 있습니다. 다른 방법까지 비교해 보고 싶다면 <a href="/column/home-care-promotion-methods" style="color:#2563eb;font-weight:600;">방문요양 홍보방법 8가지 비교</a>를 함께 보세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 돈을 주고 수급자를 소개받으면 왜 안 되나요?</h2>
+<p><strong>법으로 금지된 일이기 때문입니다.</strong> 노인장기요양보험법 제35조는 영리를 목적으로 돈, 물품, 그 밖의 이익을 주거나 약속하면서 수급자를 소개·알선·유인하는 것을 금지합니다. 센터뿐 아니라 <strong>"누구든지"</strong> 해서는 안 됩니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 이런 제안은 거절하세요</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>"한 분 소개할 때마다 얼마씩 주세요."</li><li>"수급자 여러 명을 데리고 갈 테니 돈을 주세요."</li><li>"본인부담금을 안 받는 곳이 있던데, 여기도 되죠?"</li><li>"계약하면 상품권이나 선물을 주세요."</li></ul>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">✅ 이렇게 답하시면 됩니다</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"본인부담금은 법으로 정해져 있어 센터가 마음대로 깎아 드릴 수 없습니다. 대신 감경 대상이신지 확인하는 방법을 알려 드릴게요."</p>
+</div>
+</div>
+<p>어기면 <strong>2년 이하의 징역 또는 2천만 원 이하의 벌금</strong>에 처할 수 있고(제67조), 장기요양기관 지정이 취소되거나 6개월 범위에서 업무가 정지될 수도 있습니다(제37조). 수급자 한 분을 모시려다 지금 계신 분들까지 잃을 수 있습니다.</p>
+<p>이용자 가족이 만족해서 <strong>대가 없이</strong> 이웃에게 권하는 것은 다릅니다. 다만 "소개해 주시면 사례하겠다"고 약속하는 순간 문제가 될 수 있습니다. 구체적인 상황이 애매하다면 시·군·구청 담당 부서나 국민건강보험공단에 먼저 확인하세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 새로 모시는 것만큼 중요한 일은 무엇인가요?</h2>
+<p><strong>지금 이용자가 떠나지 않게 하는 것</strong>입니다. 한 분을 새로 모셔도 한 분이 떠나면 제자리입니다.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📋 이용자를 지키는 점검표</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2.1;color:#374151;">
+    <li>☐ 첫 방문 다음 날, 보호자에게 전화해 어땠는지 여쭤봅니다.</li>
+    <li>☐ 요양보호사가 바뀔 때는 <strong>미리</strong> 알리고 이유를 설명합니다.</li>
+    <li>☐ 요양보호사가 쉬는 날 대신 갈 분을 정해 둡니다.</li>
+    <li>☐ 불편을 들으면 언제까지 답을 드릴지 약속합니다.</li>
+    <li>☐ 그만두는 분께는 이유를 여쭤보고 적어 둡니다.</li>
+  </ul>
+</div>
+<p>보낼 요양보호사가 부족하면 문의가 와도 모실 수 없습니다. 사람 구하기가 어렵다면 <a href="/column/home-care-caregiver-job-posting" style="color:#2563eb;font-weight:600;">요양보호사 구인 공고 쓰는 법</a>부터 살펴보세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 빠른 모집보다 오래가는 모집이 먼저입니다</h2>
+<p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+<ul style="padding-left:20px;line-height:2.4;margin:20px 0;"><li>✅ 수급자는 <strong>검색, 추천, 동네, 센터 변경</strong> 네 가지 길로 찾아옵니다.</li><li>✅ 문의가 오면 <strong>등급이 있는지</strong>부터 여쭤보고 다르게 안내합니다.</li><li>✅ 플레이스, 블로그, 동네 인사, 안부 전화를 <strong>일주일에 하나씩</strong> 합니다.</li><li>✅ 돈이나 선물을 주고받는 소개, 본인부담금 할인은 <strong>절대 하지 않습니다.</strong></li><li>✅ 새로 모시는 만큼 <strong>지금 이용자를 지키는 일</strong>에 힘씁니다.</li></ul>
+<p>보호자가 검색했을 때 우리 센터가 어떻게 보이는지 궁금하시다면 <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+<!-- 최종 CTA -->
+<div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+  <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">우리 센터는 어떤 길부터 넓혀야 할까요?</p>
+  <p style="color:#374151;margin-bottom:24px;">지역과 센터 상황을 듣고<br>먼저 할 일을 솔직하게 말씀드리겠습니다.</p>
+  <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+  <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+</div>
 
-      <blockquote style="background: #f8f9fa; border-left: 4px solid #3182f6; padding: 20px; margin: 30px 0;">
-        <h4 style="margin-top: 0; color: #2d3748;">케어넥 마케팅이 특별한 이유</h4>
-        <ul style="margin: 0; padding-left: 20px;">
-          <li>요양보호사 교육원 운영 경험으로 현장 흐름과 고객 심리 완벽 이해</li>
-          <li>방문요양센터 마케팅 대행 경험으로 실질적 문의 창출</li>
-          <li>교육원·센터 통합 마케팅 경험으로 브랜드 시너지 극대화</li>
-        </ul>
-      </blockquote>
-
-      <h3>1. 이제 온라인은 선택이 아닌 필수입니다</h3>
-      
-      <p>가장 중요한 것은 <strong>'온라인 홍보는 선택이 아니라 생존'</strong>이라는 사실입니다. 왜냐하면 지금의 시장에서는 '좋은 서비스'만으로는 더 이상 선택받기 어렵기 때문입니다.</p>
-
-      <h4>4060 자녀 세대의 검색 행동 패턴</h4>
-      <p>이제 4060 자녀 세대는 부모님 돌봄 서비스를 찾을 때 무조건 스마트폰으로 검색합니다. 네이버에서 '○○ 방문요양센터', '○○ 요양보호사'처럼 검색하고, 후기와 블로그 글, 사진을 꼼꼼히 비교한 뒤에 전화를 겁니다.</p>
-
-      <div style="background: #e6f3ff; padding: 20px; border-radius: 8px; margin: 20px 0;">
-        <h4 style="margin-top: 0; color: #0066cc;"><i class="fas fa-search"></i> 실제 검색 사례</h4>
-        <p style="margin-bottom: 10px; font-weight: 600;">"수원 방문요양" 검색 시:</p>
-        <ul style="margin: 0;">
-          <li>1단계: 네이버 블로그 검색으로 센터 정보 확인</li>
-          <li>2단계: 후기와 사진으로 신뢰도 평가</li>
-          <li>3단계: 여러 센터 비교 후 상담 전화</li>
-        </ul>
-      </div>
-
-      <p>길을 지나가다가 우연히 보게 된 방문요양센터 또한, 바로 들어가서 상담을 하기보단 온라인으로 그 방문요양센터를 검색해 보고, 후기나 블로그 글, 사진 등을 살펴보고, <strong>'우리 부모님을 맡겨도 될지'</strong>에 대해 판단을 먼저 합니다.</p>
-
-      <p>심지어 최근에는 60대 어르신들조차 네이버 블로그나 유튜브로 센터를 찾는 시대입니다. 즉, 오프라인 입소문만으로는 한계가 명확해진 것이죠.</p>
-
-      <blockquote>
-        <strong>핵심:</strong> 따라서 방문요양홍보를 제대로 하고 싶다면, <strong>"온라인에서 눈에 띄는 구조"</strong>를 반드시 만들어야 합니다.
-      </blockquote>
-
-      <p>이 부분에서 케어넥 마케팅은 '요양산업 이해도'를 바탕으로 검색 키워드 설계부터 블로그 운영, 광고 세팅까지 센터에 맞는 맞춤형 홍보를 진행합니다.</p>
-
-      <h3>2. 블로그는 방문요양센터의 '신뢰의 얼굴'입니다</h3>
-
-      <p>가장 중요한 것은 <strong>'블로그가 곧 센터의 첫인상'</strong>이라는 점입니다. 왜냐하면 자녀 세대는 상담 전화보다 먼저 블로그, 온라인에 있는 각종 정보 등을 통해 센터를 평가하기 때문입니다.</p>
-
-      <h4>많은 센터가 실패하는 이유</h4>
-      <p>하지만 현실은 어떨까요? 많은 센터들이 블로그를 만들어놓고도:</p>
-      <ul>
-        <li>몇 개의 글만 올리고 멈추거나</li>
-        <li>단순히 광고 문구만 올려놓는 경우가 많습니다</li>
-        <li>고객이 원하는 정보보다 센터가 알리고 싶은 정보만 게시합니다</li>
-      </ul>
-
-      <div style="background: #fff3cd; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ffc107;">
-        <h4 style="margin-top: 0; color: #856404;"><i class="fas fa-exclamation-triangle"></i> 왜 이것이 문제일까요?</h4>
-        <p style="margin: 0;">네이버와 구글의 알고리즘은 <strong>'활발하고 유용한 블로그'</strong>를 우선 노출하기 때문입니다. 즉, 꾸준히 키워드 중심의 콘텐츠를 올리지 않으면 센터가 검색 결과에 거의 노출되지 않습니다.</p>
-      </div>
-
-      <h4>케어넥 마케팅의 데이터 기반 블로그 운영 전략</h4>
-      <p>케어넥 마케팅은 이 점에 착안하여 <strong>'방문요양센터 블로그' 운영을 데이터 기반으로 관리</strong>합니다.</p>
-      
-      <ul>
-        <li><strong>키워드 분석:</strong> 어떤 키워드를 타겟팅할지 데이터로 분석</li>
-        <li><strong>콘텐츠 일정:</strong> 언제 어떤 제목으로 올려야 하는지 최적화</li>
-        <li><strong>검색 의도 반영:</strong> 고객이 실제로 찾는 정보 중심 콘텐츠</li>
-        <li><strong>시각적 요소:</strong> 사진과 영상으로 신뢰감 전달</li>
-      </ul>
-
-      <blockquote>
-        이렇게 꾸준히 관리된 블로그는 단순한 홍보 채널이 아니라, <strong>센터의 신뢰를 쌓고 문의 전환을 높이는 가장 강력한 영업 도구</strong>로 변합니다.
-      </blockquote>
-
-      <h3>3. 경쟁업체보다 한 발짝 앞서가기 위한 전략</h3>
-
-      <p>이제 방문요양홍보는 단순한 '노출 경쟁'이 아닙니다. <strong>"누가 더 정확히 고객의 마음을 이해하고, 한발 먼저 준비하느냐"</strong>가 관건입니다.</p>
-
-      <h4>일반 키워드 vs. 실제 검색어 중심 키워드 전략</h4>
-      
-      <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-        <thead>
-          <tr style="background: #f1f5f9;">
-            <th style="border: 1px solid #e2e8f0; padding: 12px; text-align: left;">대부분의 센터가 사용하는 키워드</th>
-            <th style="border: 1px solid #e2e8f0; padding: 12px; text-align: left;">케어넥이 사용하는 실제 검색어</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="border: 1px solid #e2e8f0; padding: 12px;">'방문요양'</td>
-            <td style="border: 1px solid #e2e8f0; padding: 12px; font-weight: 600; color: #3182f6;">'방문요양 믿을만한 곳'</td>
-          </tr>
-          <tr>
-            <td style="border: 1px solid #e2e8f0; padding: 12px;">'요양보호사'</td>
-            <td style="border: 1px solid #e2e8f0; padding: 12px; font-weight: 600; color: #3182f6;">'○○동 어르신 돌봄'</td>
-          </tr>
-          <tr>
-            <td style="border: 1px solid #e2e8f0; padding: 12px;">'방문요양센터'</td>
-            <td style="border: 1px solid #e2e8f0; padding: 12px; font-weight: 600; color: #3182f6;">'부모님 방문요양 추천'</td>
-          </tr>
-          <tr>
-            <td style="border: 1px solid #e2e8f0; padding: 12px;">'재가요양'</td>
-            <td style="border: 1px solid #e2e8f0; padding: 12px; font-weight: 600; color: #3182f6;">'○○구 재가요양 후기'</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p>예를 들어, 대부분의 센터가 '방문요양', '요양보호사', '방문요양센터' 같은 일반 키워드만 쓰는 동안, 케어넥 마케팅은 실제 검색 데이터를 분석해 고객의 진짜 검색 의도를 반영한 키워드 전략을 세웁니다.</p>
-
-      <h4>시각적 신뢰 구축 전략</h4>
-      <p>또한, 사진·영상·리뷰를 활용해 센터의 따뜻함과 신뢰를 시각적으로 전달하도록 설계합니다.</p>
-
-      <ul>
-        <li><strong>센터 내부 사진:</strong> 깨끗하고 밝은 분위기 강조</li>
-        <li><strong>요양보호사 소개:</strong> 친근하고 전문적인 이미지</li>
-        <li><strong>서비스 과정:</strong> 실제 케어 장면 (개인정보 보호)</li>
-        <li><strong>고객 후기:</strong> 진정성 있는 만족 사례</li>
-      </ul>
-
-      <blockquote>
-        이러한 전략은 단순히 노출을 높이는 것을 넘어 <strong>"센터를 찾는 사람의 마음에 남는 홍보"</strong>를 만들어냅니다. 결국, 온라인에서 '진짜 신뢰'를 쌓은 센터만이 꾸준한 상담 문의와 장기 계약으로 이어질 수 있습니다.
-      </blockquote>
-
-      <h3>4. 검증된 성과: 실제 사례로 본 상담 2배 증가 전략</h3>
-
-      <p>이론만으로는 부족합니다. 실제로 케어넥 마케팅의 전략을 적용한 센터들의 성과를 보면:</p>
-
-      <div style="background: #f0fdf4; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #22c55e;">
-        <h4 style="margin-top: 0; color: #15803d;"><i class="fas fa-chart-line"></i> 3개월 평균 성과</h4>
-        <ul style="margin: 0;">
-          <li><strong>블로그 조회수:</strong> 월 평균 150% 증가</li>
-          <li><strong>상담 문의:</strong> 기존 대비 평균 2배 증가</li>
-          <li><strong>검색 노출:</strong> 지역명 + 방문요양 키워드 1페이지 진입</li>
-          <li><strong>전환율:</strong> 방문자 대비 상담 전환 35% 향상</li>
-        </ul>
-      </div>
-
-      <p>이러한 성과는 단순히 광고비를 많이 쓴 결과가 아닙니다. <strong>요양산업 구조와 고객 심리를 정확히 이해하고, 데이터 기반으로 최적화된 전략을 꾸준히 실행한 결과</strong>입니다.</p>
-
-      <h3>결론: 지금이 바로 변화를 시작할 때입니다</h3>
-
-      <p>오늘은 방문요양홍보에서 경쟁업체보다 한발 앞서가는 방법으로 상담을 2배 더 만드는 법에 대해 알아보았습니다.</p>
-
-      <p>핵심 포인트를 다시 정리하면:</p>
-      <ol>
-        <li><strong>온라인 홍보는 선택이 아닌 생존 전략</strong>입니다</li>
-        <li><strong>블로그는 센터의 첫인상</strong>이자 가장 강력한 영업 도구입니다</li>
-        <li><strong>일반 키워드가 아닌 실제 검색어 중심</strong>의 전략이 필요합니다</li>
-        <li><strong>시각적 요소와 데이터 기반 운영</strong>이 신뢰와 전환을 만듭니다</li>
-      </ol>
-
-      <p>케어넥 마케팅은 단순한 마케팅, 광고 대행이 아니라, <strong>'요양산업 구조와 고객 심리'를 모두 이해하는 전문 파트너</strong>로서 센터의 실질적 성장에 초점을 맞춥니다.</p>
-
-      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 12px; text-align: center; margin: 40px 0;">
-        <h3 style="margin-top: 0; font-size: 1.8em; color: #ffffff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); font-weight: 700;">지금 바로 시작하세요!</h3>
-        <p style="font-size: 1.1em; margin: 20px 0; color: #ffffff; text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">온라인 홍보, 더 이상 미룰 수 없습니다.<br>케어넥 마케팅과 함께 경쟁 센터보다 앞서가세요.</p>
-        <a href="https://nursmarket-a2dzpd9o.manus.space/" target="_blank" style="display: inline-block; background: white; color: #5a67d8; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 1.1em; margin-top: 10px; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
-          <i class="fas fa-gift"></i> 마케팅 무료진단 받아보기
-        </a>
-        <p style="font-size: 0.9em; margin-top: 15px; color: #ffffff; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">* 상담은 무료이며, 센터 현황을 분석하여 맞춤 전략을 제시해드립니다</p>
-      </div>
-
-      <blockquote style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; margin: 30px 0;">
-        <strong style="color: #92400e;">💡 마지막 팁:</strong> 홍보는 '한 번 하면 끝'이 아닙니다. 지속적인 관리와 최적화가 필요합니다. 케어넥 마케팅은 월별 리포트와 함께 꾸준한 성과 개선을 약속드립니다.
-      </blockquote>
+<p style="font-size:0.85rem;color:#6b7280;line-height:1.8;">참고: 노인장기요양보험법 제22조(신청 대리), 제35조(장기요양기관의 의무), 제37조(지정 취소 등), 제67조(벌칙). 2026년 12월 확인 기준이며, 일반 정보이지 법률 자문이 아닙니다.</p>
     `
   }))
 })
