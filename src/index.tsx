@@ -4195,7 +4195,7 @@ app.get('/column/home-care-promotion-strategy', (c) => {
 <div style="margin:24px 0;">
 <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
   <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔍 검색해서 찾아옵니다</p>
-  <p style="margin:0;color:#374151;line-height:1.9;">"○○동 방문요양"을 검색해 지도와 블로그를 보고 전화합니다.</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"○○동 방문요양"처럼 센터를 바로 찾기도 하고, <strong>부모님의 증상이나 걱정</strong>부터 검색하다가 방문요양을 알게 되기도 합니다.</p>
 </div>
 <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
   <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🤝 아는 사람에게 듣고 옵니다</p>
@@ -4210,6 +4210,12 @@ app.get('/column/home-care-promotion-strategy', (c) => {
   <p style="margin:0;color:#374151;line-height:1.9;">지금 이용하는 곳이 맞지 않아 새 센터를 알아봅니다.</p>
 </div>
 </div>
+<p>특히 검색은 보호자가 처한 상황에 따라 찾는 말이 달라집니다. 처음부터 "방문요양"이라는 말을 아는 분만 있는 것은 아닙니다.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔍 상황별로 이렇게 검색할 수 있습니다</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>부모님이 예전과 달라 보일 때</strong><br>"부모님 자꾸 깜빡하심", "치매 초기증상"</li><li><strong>몸이 불편해지셨을 때</strong><br>"어머니 거동 불편", "고관절 수술 후 돌봄", "뇌졸중 퇴원 후 집에서"</li><li><strong>혼자 계신 것이 걱정될 때</strong><br>"혼자 사시는 부모님 식사", "부모님 낮에 돌봐줄 사람"</li><li><strong>제도와 비용이 궁금할 때</strong><br>"장기요양등급 신청방법", "방문요양 비용"</li><li><strong>센터를 고를 때</strong><br>"○○동 방문요양", "○○구 방문요양센터"</li></ul>
+</div>
+<p>위쪽 검색일수록 아직 센터를 고르는 단계가 아닙니다. 그래서 센터 자랑보다 <strong>"이럴 때 가족이 무엇을 하면 되는지"</strong>를 먼저 알려 주는 글이 도움이 됩니다. 예를 들어 "퇴원한 부모님, 집에서 돌볼 때 준비할 것"을 쓰고, 글 끝에서 등급 신청과 방문요양을 안내하면 자연스럽습니다. 다만 증상을 보고 병을 짐작하거나 "좋아집니다"라고 쓰지 말고, <strong>진단은 병원이나 치매안심센터에서</strong> 받도록 안내하세요.</p>
 <p>네 가지 길은 따로 떨어져 있지 않습니다. 소개받은 보호자도 전화하기 전에 센터 이름을 검색해 볼 수 있습니다. 그때 아무 정보도 나오지 않으면 망설이게 됩니다. 그래서 <strong>검색에서 보이는 준비가 가장 먼저</strong>입니다.</p>
 <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
 <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 등급이 있는 분과 없는 분, 어떻게 다르게 안내하나요?</h2>
@@ -4235,7 +4241,7 @@ app.get('/column/home-care-promotion-strategy', (c) => {
 </div>
 <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
   <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">2주차. 보호자 질문에 답하는 글 쓰기</p>
-  <p style="margin:0;color:#374151;line-height:1.9;">상담할 때 자주 받는 질문 두 가지를 골라 블로그에 답을 씁니다. 무엇을 쓸지 막막하다면 <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">블로그 주제 고르는 법</a>을 참고하세요.</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">상담할 때 자주 받는 질문 하나와 <strong>부모님 증상·상황에 대한 글</strong> 하나를 골라 블로그에 씁니다. 무엇을 쓸지 막막하다면 <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">블로그 주제 고르는 법</a>을 참고하세요.</p>
 </div>
 <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
   <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">3주차. 동네에 인사하기</p>
