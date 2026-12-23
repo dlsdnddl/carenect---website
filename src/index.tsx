@@ -481,9 +481,9 @@ app.get('/column', (c) => {
                                 <span class="column-category">SNS 마케팅</span>
                                 <span class="column-date">2025.10.08</span>
                             </div>
-                            <h3><a href="/column/sns-branding-strategy" style="color:inherit;text-decoration:none;">인스타그램과 스레드로 실버케어 브랜딩 완성하기</a></h3>
+                            <h3><a href="/column/sns-branding-strategy" style="color:inherit;text-decoration:none;">방문요양 인스타그램 홍보, 무엇을 올려야 할까요? 게시물 아이디어 16가지</a></h3>
                             <p class="column-excerpt">
-                                MZ세대 보호자들이 주요 의사결정자가 되는 시대, 인스타그램과 스레드를 활용해 실버케어 브랜딩을 완성하는 구체적인 전략과 노하우를 단계별로 공개합니다.
+                                센터 인스타그램에 무엇을 올릴지 막막하셨나요? 프로필 점검표와 바로 쓰는 게시물 아이디어 16가지, 글쓰기 예시, 어르신 사진 동의, 스레드 활용법까지 정리했습니다.
                             </p>
                             <div class="column-stats">
                                 <span><i class="fas fa-eye"></i> 1,876</span>
@@ -1909,7 +1909,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // 칼럼 목록 (사이트맵·관련 칼럼·공유 이미지가 모두 이 목록을 씀)
 // 새 칼럼을 추가하면 여기에 한 줄 추가. 공유 이미지는 scripts/make_og_images.py 로 생성.
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
-type ColumnInfo = { slug: string; date: string; category: string; title: string }
+type ColumnInfo = { slug: string; date: string; updated?: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
   { slug: 'home-care-promotion-methods', date: '2026-12-23', category: '원장님 실무 Q&A', title: '방문요양 홍보방법 8가지 비교, 우리 센터에 맞는 것은?' },
   { slug: 'new-home-care-center-marketing', date: '2026-12-10', category: '원장님 실무 Q&A', title: '방문요양센터 오픈 초기, 홍보는 무엇부터 해야 할까요?' },
@@ -1933,7 +1933,7 @@ const COLUMNS: ColumnInfo[] = [
   { slug: 'home-care-promotion-strategy', date: '2025-10-28', category: '온라인 홍보', title: '방문요양홍보, 경쟁 센터보다 상담 2배 늘리는 비결 공개' },
   { slug: 'seo-marketing-strategy', date: '2025-10-15', category: 'SEO 마케팅', title: '방문요양 키워드로 네이버 상위노출 달성하는 5단계 전략' },
   { slug: 'youtube-shorts-strategy', date: '2025-10-12', category: '유튜브 마케팅', title: '요양원 유튜브 쇼츠로 월 상담 문의 300% 증가시킨 콘텐츠 전략' },
-  { slug: 'sns-branding-strategy', date: '2025-10-08', category: 'SNS 마케팅', title: '인스타그램과 스레드로 실버케어 브랜딩 완성하기' },
+  { slug: 'sns-branding-strategy', date: '2025-10-08', updated: '2026-12-24', category: 'SNS 마케팅', title: '방문요양 인스타그램 홍보, 무엇을 올려야 할까요? 게시물 아이디어 16가지' },
   { slug: '2026-industry-trends', date: '2025-10-05', category: '업계 트렌드', title: '2026년 실버산업 마케팅 트렌드' },
   { slug: 'three-sectors-comparison', date: '2025-09-28', category: '마케팅 전략', title: '요양보호사교육원 vs 방문요양 vs 요양원' },
   { slug: 'small-city-success-case', date: '2025-07-20', category: '케이스 스터디', title: '지방 소도시 요양원이 6개월 만에 대기자 명단을 만든 비결' },
@@ -1941,7 +1941,7 @@ const COLUMNS: ColumnInfo[] = [
 
 app.get('/sitemap.xml', (c) => {
   const today = new Date().toISOString().split('T')[0]
-  const latestColumn = COLUMNS.map((col) => col.date).sort().reverse()[0]
+  const latestColumn = COLUMNS.map((col) => col.updated || col.date).sort().reverse()[0]
   const url = (loc: string, lastmod: string, changefreq: string, priority: string) => `
     <url>
         <loc>https://carenect.kr${loc}</loc>
@@ -1954,7 +1954,7 @@ app.get('/sitemap.xml', (c) => {
     url('/', today, 'weekly', '1.0') +
     url('/column', latestColumn, 'weekly', '0.8') +
     url('/diagnosis', '2026-07-20', 'monthly', '0.9') +
-    COLUMNS.map((col) => url(`/column/${col.slug}`, col.date, 'monthly', '0.9')).join('') + `
+    COLUMNS.map((col) => url(`/column/${col.slug}`, col.updated || col.date, 'monthly', '0.9')).join('') + `
 </urlset>`
 
   return c.text(sitemap, 200, {
@@ -2510,7 +2510,7 @@ app.get('/column/home-care-promotion-methods', (c) => {
   <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>플레이스에 사진이나 소개 글이 아직 비어 있다.</li><li>원장님 혼자 모든 홍보를 맡고 있다.</li><li>이번 달 안에 새 문의가 꼭 필요하다.</li></ul>
 </div>
 </div>
-<p>시작하신다면 어르신의 얼굴이나 이름, 집을 알아볼 수 있는 사진은 <strong>반드시 동의를 받고</strong> 올려야 합니다. 운영 방법은 <a href="/column/sns-branding-strategy" style="color:#2563eb;font-weight:600;">인스타그램과 스레드 활용법</a>에서 더 보실 수 있습니다.</p>
+<p>시작하신다면 어르신의 얼굴이나 이름, 집을 알아볼 수 있는 사진은 <strong>반드시 동의를 받고</strong> 올려야 합니다. 운영 방법은 <a href="/column/sns-branding-strategy" style="color:#2563eb;font-weight:600;">방문요양 인스타그램 게시물 아이디어 16가지</a>에서 더 보실 수 있습니다.</p>
 <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
 <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 우리 센터에는 어떤 홍보방법 조합이 맞을까요?</h2>
 <p>가장 가까운 상황 하나를 골라 보세요. 어느 경우든 <strong>플레이스는 기본</strong>입니다.</p>
@@ -5581,65 +5581,154 @@ app.get('/column/sns-branding-strategy', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'sns-branding-strategy',
     id: 3,
-    title: '인스타그램과 스레드로 실버케어 브랜딩 완성하기',
-    description: 'MZ세대 보호자를 타겟으로 한 인스타그램과 스레드 브랜딩 전략. 실버케어 업계에 최적화된 SNS 마케팅 노하우와 실제 적용 방법을 제시합니다.',
+    title: '방문요양 인스타그램 홍보, 무엇을 올려야 할까요? 게시물 아이디어 16가지',
+    description: '방문요양센터 인스타그램에 무엇을 올려야 할지 막막한 원장님을 위해 프로필 점검표, 바로 쓰는 게시물 아이디어 16가지, 글쓰기 예시, 어르신 사진 동의, 스레드 활용과 한 달 운영표를 정리했습니다.',
     category: 'SNS 마케팅',
     date: '2025.10.08',
-    keywords: ['실버케어 브랜딩', '인스타그램 마케팅', '스레드 전략', 'MZ세대 마케팅', '요양원 홍보'],
+    modified: '2026.12.24',
+    keywords: ['방문요양 인스타그램', '방문요양 SNS', '방문요양 홍보', '요양센터 인스타그램', '방문요양 스레드', '인스타그램 게시물 아이디어', '방문요양 마케팅', '케어넥 마케팅'],
     content: `
-      <h3>MZ세대 보호자, 새로운 의사결정층</h3>
-      <p>현재 부모님 요양을 결정하는 주요 층이 MZ세대로 변화하고 있습니다. 이들은 온라인에서 정보를 수집하고, SNS를 통해 브랜드를 평가합니다. 따라서 인스타그램과 스레드를 통한 브랜딩이 필수가 되었습니다.</p>
+<p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+  <strong>"인스타그램 계정은 만들었는데, 뭘 올려야 할지 모르겠어요."</strong><br>
+  <strong>"어르신 사진을 올려도 괜찮은 건가요?"</strong><br>
+  <strong>"요즘은 스레드도 한다던데, 그것까지 해야 하나요?"</strong>
+</p>
+<p>원장님, 센터 인스타그램을 열어 보면 명절 인사와 구인 공고 몇 개에서 멈춘 경우가 많습니다. 솔직하게 말씀드리겠습니다. <strong>방문요양센터의 인스타그램은 팔로워를 모으는 곳이 아닙니다.</strong> 우리 센터를 알게 된 보호자가 "여기 믿어도 될까?" 하고 들여다보는 곳입니다. 그래서 멋진 사진보다 <strong>어떤 사람들이 어떻게 일하는지</strong>가 보여야 합니다.</p>
+<div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+  <p style="margin:0;color:#14532d;line-height:1.9;">방문요양 인스타그램에는 <strong>일하는 사람, 돌봄 정보, 일하는 과정, 동네 소식</strong> 네 가지를 돌아가며 올리세요. <strong>일주일에 한 번</strong>이면 충분합니다. 스레드는 인스타그램이 자리 잡은 뒤에 더해도 늦지 않습니다.</p>
+</div>
 
-      <h3>인스타그램 브랜딩 전략</h3>
-      
-      <h4>비주얼 아이덴티티 구축</h4>
-      <ul>
-          <li>일관된 색감과 톤앤매너</li>
-          <li>깔끔하고 전문적인 피드 구성</li>
-          <li>브랜드 로고와 컬러 활용</li>
-      </ul>
+<!-- 케어넥 강점 박스 -->
+<div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+  <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+    <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+    <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+    <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+  </ul>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 보호자가 정말 인스타그램을 보나요?</h2>
+<p><strong>40대 보호자라면 볼 가능성이 높습니다.</strong> 앱 분석 업체 와이즈앱·리테일이 추정한 2025년 6월 자료를 보면 세대에 따라 많이 쓰는 SNS가 다릅니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">40대: 인스타그램이 1위</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">사용자 약 637만 명. 1년 전까지 1위였던 네이버 밴드를 앞질렀습니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">50대: 네이버 밴드가 1위</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">밴드 약 427만 명, 인스타그램 약 285만 명. 인스타그램은 2위입니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">60세 이상: 네이버 밴드가 1위</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">밴드 약 199만 명, 인스타그램 약 98만 명입니다.</p>
+</div>
+</div>
+<p>다만 많이 쓴다고 해서 <strong>인스타그램에서 방문요양센터를 찾는다는 뜻은 아닙니다.</strong> 급하게 센터가 필요한 보호자는 네이버에서 먼저 검색할 가능성이 높습니다. 그래서 순서는 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스</a>가 먼저, 인스타그램은 그다음입니다. 어떤 홍보부터 할지 고민되신다면 <a href="/column/home-care-promotion-methods" style="color:#2563eb;font-weight:600;">방문요양 홍보방법 8가지 비교</a>를 먼저 보셔도 좋습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 게시물을 올리기 전에 프로필에는 무엇을 채워야 하나요?</h2>
+<p>보호자가 가장 먼저 보는 곳은 게시물이 아니라 프로필입니다. 처음 온 사람이 <strong>어느 동네의, 무엇을 하는 곳이고, 어디로 연락하는지</strong> 바로 알 수 있어야 합니다.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📋 프로필 점검표</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2.1;color:#374151;">
+    <li>☐ <strong>이름</strong>: 센터 이름에 "지역명 + 방문요양"을 함께 적습니다.</li>
+    <li>☐ <strong>사진</strong>: 작게 보여도 알아볼 수 있는 간판이나 로고를 씁니다.</li>
+    <li>☐ <strong>소개</strong>: 서비스하는 동네와 상담 가능 시간을 적습니다.</li>
+    <li>☐ <strong>연락처</strong>: 전화번호를 넣습니다. 프로페셔널 계정으로 바꾸면 연락 버튼을 달 수 있습니다.</li>
+    <li>☐ <strong>링크</strong>: 네이버 플레이스나 홈페이지 주소를 연결합니다.</li>
+  </ul>
+</div>
+<div style="border:1px solid #bfdbfe;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#eff6ff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">✏️ 소개 글 예시</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">○○구 방문요양 | 행복○○센터<br>○○동·○○동 어르신 댁으로 찾아갑니다<br>등급 신청부터 도와드려요<br>☎ 000-0000-0000 (평일 9~18시)</p>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 방문요양 인스타그램에는 무엇을 올려야 하나요?</h2>
+<p>아래 네 가지 주제를 번갈아 올리면 됩니다. 그대로 쓰실 수 있도록 <strong>게시물 아이디어 16가지</strong>로 정리했습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">👩‍⚕️ 일하는 사람 (믿음을 줍니다)</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>원장님이 센터를 연 이유</li><li>사회복지사가 맡고 있는 일 소개</li><li>요양보호사 선생님이 일할 때 꼭 지키는 한 가지</li><li>직원 교육을 받는 날의 모습</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📚 돌봄 정보 (저장하게 만듭니다)</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>장기요양등급은 어떻게 신청하나요?</li><li>방문요양 선생님이 해 드리는 일과 할 수 없는 일</li><li>겨울철 집 안 낙상을 막는 정리법</li><li>부모님 댁에 갔을 때 살펴볼 5가지</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔎 일하는 과정 (불안을 덜어 줍니다)</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>첫 상담 전화를 하면 이렇게 진행됩니다</li><li>어르신과 요양보호사를 연결할 때 확인하는 것</li><li>첫 방문 날에 하는 일</li><li>선생님이 바뀔 때 이렇게 준비합니다</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏡 동네 소식 (가깝게 느끼게 합니다)</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>우리 센터가 찾아가는 동네 소개</li><li>센터 찾아오는 길</li><li>동네 어르신을 위한 복지관 프로그램 안내</li><li>명절과 계절 인사</li></ul>
+</div>
+</div>
+<p>실제로 하지 않는 일을 올리면 상담할 때 바로 드러납니다. <strong>우리 센터가 지금 하고 있는 일</strong>만 고르세요. 주제가 더 필요하시면 <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">방문요양 블로그 주제 가이드</a>의 질문을 짧게 줄여 써도 좋습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 게시물 글은 어떻게 써야 하나요?</h2>
+<p>첫 줄이 가장 중요합니다. 인사말 대신 <strong>보호자가 속으로 하던 질문</strong>으로 시작해 보세요.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">😐 아쉬운 예</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">안녕하세요, 행복○○센터입니다. 오늘도 저희 센터는 어르신을 가족처럼 정성껏 모시고 있습니다. 많은 관심 부탁드립니다.</p>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">😊 좋은 예</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"낯선 사람이 집에 오는데, 어머니가 싫어하시면 어떡하죠?"<br><br>첫 상담에서 자주 나올 수 있는 걱정입니다. 저희는 첫 방문 때 사회복지사가 함께 가서 인사를 나누고, 어르신이 불편해하시는 점을 먼저 여쭙습니다.<br><br>○○구에서 방문요양을 알아보고 계신다면 프로필의 번호로 편하게 물어보세요.</p>
+</div>
+</div>
+<p>좋은 예는 <strong>질문 → 우리 센터의 방법 → 연락할 곳</strong> 순서로 되어 있습니다. 방법 부분은 예시일 뿐이니, 반드시 우리 센터가 실제로 하는 방식으로 바꿔 쓰세요. 해시태그는 많이 다는 것보다 #○○구방문요양처럼 지역과 서비스가 드러나는 것 위주로 고르세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 어르신 사진을 올려도 괜찮을까요?</h2>
+<p><strong>동의 없이 올리면 안 됩니다.</strong> 방문요양은 어르신의 집에서 이루어지는 일이라, 얼굴이 나오지 않아도 집 안 모습으로 누구인지 알려질 수 있습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #fde68a;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fffbeb;">
+  <p style="font-weight:700;color:#b45309;margin:0 0 8px;">올리기 전 확인할 것</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>어르신과 보호자에게 <strong>어디에, 어떤 사진을, 언제까지</strong> 올리는지 설명하고 서면으로 동의받기</li><li>언제든 내려 달라고 하실 수 있다고 알려 드리기</li><li>현관 번호, 우편물, 약 봉투, 달력 메모가 찍히지 않았는지 보기</li><li>"치매 3등급 어르신"처럼 건강 상태를 짐작하게 하는 글 빼기</li></ul>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">어르신이 나오지 않아도 좋은 사진</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>직원이 서류를 준비하거나 회의하는 모습</li><li>교육 자료, 방문 가방, 센터 상담 공간</li><li>센터 근처 골목과 계절 풍경</li><li>글자를 크게 넣은 안내 카드</li></ul>
+</div>
+</div>
+<p>이용 후기를 올릴 때도 마찬가지입니다. 허락받은 내용만 쓰고, 선물이나 혜택을 주고받은 후기라면 그 사실을 <strong>글의 첫 부분</strong>에 밝혀야 합니다. 본인부담금을 깎아 준다는 글은 후기든 이벤트든 올리지 마세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">6. 스레드도 함께 해야 하나요?</h2>
+<p><strong>처음부터 할 필요는 없습니다.</strong> 스레드는 사진보다 짧은 글과 댓글 대화가 중심인 SNS입니다. 인스타그램 계정으로 바로 시작할 수 있어 준비는 간단하지만, 돌볼 곳이 하나 더 늘어나는 셈입니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">인스타그램이 맞는 내용</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">직원 소개, 안내 카드, 센터 모습처럼 <strong>남겨 두고 보여 줄 것</strong></p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">스레드가 맞는 내용</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">현장에서 느낀 짧은 생각, 자주 받는 질문에 대한 답, 다른 사람의 돌봄 고민에 다는 댓글처럼 <strong>이야기를 주고받을 것</strong></p>
+</div>
+</div>
+<p>원장님이 짧은 글을 편하게 쓰시는 편이라면 해 볼 만합니다. 같은 홍보 글을 두 곳에 그대로 붙여 넣을 계획이라면, 인스타그램 하나를 꾸준히 하는 편이 낫습니다. 어느 쪽이든 이용자의 사연을 허락 없이 이야깃거리로 쓰지 않는 것이 기본입니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">7. 혼자서도 꾸준히 올리려면 어떻게 하나요?</h2>
+<p>매번 무엇을 올릴지 고민하면 금방 지칩니다. <strong>한 달에 4개, 주제를 미리 정해 두세요.</strong></p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🗓️ 한 달 운영 예시</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>1주</strong>: 돌봄 정보 카드</li><li><strong>2주</strong>: 일하는 사람 소개</li><li><strong>3주</strong>: 일하는 과정</li><li><strong>4주</strong>: 동네 소식이나 계절 인사</li></ul>
+</div>
+<p>한 달에 한 번 날을 잡아 사진과 글 4개를 미리 준비해 두면 훨씬 수월합니다. 효과는 "좋아요" 수보다 <strong>프로필을 본 사람 수, 연락 버튼을 누른 수, 문의 때 "인스타그램 봤어요"라고 말한 분</strong>으로 확인하세요. 세 달쯤 해 보고 도움이 되지 않는다면, 그 시간을 플레이스나 블로그에 쓰는 것도 좋은 결정입니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 인스타그램은 센터의 분위기를 미리 보여 주는 곳입니다</h2>
+<p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+<ul style="padding-left:20px;line-height:2.4;margin:20px 0;"><li>✅ 인스타그램은 <strong>네이버 플레이스를 정리한 뒤</strong>에 시작합니다.</li><li>✅ 프로필에는 <strong>지역, 하는 일, 연락처</strong>가 바로 보여야 합니다.</li><li>✅ <strong>사람, 정보, 과정, 동네</strong> 네 가지를 일주일에 한 번 돌아가며 올립니다.</li><li>✅ 첫 줄은 인사말 대신 <strong>보호자의 질문</strong>으로 시작합니다.</li><li>✅ 어르신 사진은 <strong>서면 동의</strong>를 받고, 집 안 정보가 보이지 않게 합니다.</li><li>✅ 스레드는 <strong>짧은 글이 편한 원장님</strong>만 더해도 됩니다.</li></ul>
+<p>우리 센터가 온라인에서 지금 어떻게 보이는지 궁금하시다면 <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+<!-- 최종 CTA -->
+<div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+  <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">인스타그램, 우리 센터에 필요한지부터 봐 드립니다</p>
+  <p style="color:#374151;margin-bottom:24px;">지금 해야 할지, 나중에 해도 될지<br>솔직하게 말씀드리겠습니다.</p>
+  <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+  <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+</div>
 
-      <h4>콘텐츠 기획</h4>
-      <p>단순한 홍보보다는 가치 있는 정보를 제공하여 팔로워들의 신뢰를 얻어야 합니다.</p>
-
-      <ul>
-          <li><strong>일상 콘텐츠:</strong> 어르신들의 편안한 일상</li>
-          <li><strong>정보 콘텐츠:</strong> 요양 관련 유용한 정보</li>
-          <li><strong>behind the scenes:</strong> 직원들의 진솔한 모습</li>
-          <li><strong>고객 후기:</strong> 실제 이용 가족들의 생생한 후기</li>
-      </ul>
-
-      <h3>스레드 활용 전략</h3>
-      
-      <h4>실시간 소통</h4>
-      <p>스레드는 인스타그램보다 더 캐주얼하고 실시간성이 강한 플랫폼입니다. 일상적인 소통을 통해 친근한 이미지를 구축할 수 있습니다.</p>
-
-      <h4>전문성 어필</h4>
-      <p>요양 관련 전문 지식이나 최신 트렌드를 스레드를 통해 공유하여 전문성을 인정받을 수 있습니다.</p>
-
-      <h3>크로스 플랫폼 전략</h3>
-      <p>인스타그램과 스레드를 연동하여 시너지 효과를 극대화합니다. 각 플랫폼의 특성을 살려 차별화된 콘텐츠를 제공하되, 전체적인 브랜드 메시지는 일관성을 유지합니다.</p>
-
-      <h3>성공 지표 및 KPI</h3>
-      
-      <h4>정량적 지표</h4>
-      <ul>
-          <li>팔로워 수 증가율</li>
-          <li>참여율(좋아요, 댓글, 공유)</li>
-          <li>프로필 방문수</li>
-          <li>웹사이트 유입률</li>
-      </ul>
-
-      <h4>정성적 지표</h4>
-      <ul>
-          <li>브랜드 인지도 개선</li>
-          <li>긍정적 브랜드 이미지 구축</li>
-          <li>고객 신뢰도 향상</li>
-      </ul>
-
-      <blockquote>
-          "C방문요양센터의 경우, 인스타그램과 스레드를 활용한 브랜딩 전략을 통해 6개월 만에 온라인 브랜드 인지도가 400% 향상되었고, MZ세대 보호자들로부터 높은 신뢰를 얻어 상담 문의가 크게 증가했습니다."
-      </blockquote>
+<p style="font-size:0.85rem;color:#6b7280;line-height:1.8;">자료: 와이즈앱·리테일 "2025년 6월 세대별 SNS 앱 사용 현황"(패널 조사를 바탕으로 한 추정치, 아이뉴스24 2025.7.9 보도)</p>
     `
   }))
 })
@@ -7579,7 +7668,7 @@ function getRelatedColumnsHTML(slug: string, category: string) {
   ).join('')
 }
 
-function getColumnPageHTML({slug, id, title, description, category, date, keywords, content}) {
+function getColumnPageHTML({slug, id, title, description, category, date, modified = '', keywords, content}) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -7606,7 +7695,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
       }
     },
     "datePublished": date.replace(/\./g, '-') + "T09:00:00+09:00",
-    "dateModified": "2025-10-28T14:00:00+09:00",
+    "dateModified": (modified || date).replace(/\./g, '-') + "T09:00:00+09:00",
     "articleSection": category,
     "keywords": keywords.join(', '),
     "wordCount": content.replace(/<[^>]*>/g, '').length,
@@ -7759,7 +7848,7 @@ function getColumnPageHTML({slug, id, title, description, category, date, keywor
                         <span class="article-category">${category}</span>
                         <span class="article-date">
                             <i class="fas fa-calendar"></i>
-                            ${date}
+                            ${date}${modified ? ' (' + modified + ' 수정)' : ''}
                         </span>
                     </div>
                     <h1 class="article-title">${title}</h1>
