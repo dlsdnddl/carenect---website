@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:27: 요양원 홍보방법 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/nursing-home-promotion-methods'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.29</span>
+                            </div>
+                            <h3><a href="/column/nursing-home-promotion-methods" style="color:inherit;text-decoration:none;">요양원 홍보방법, 보호자가 망설이는 이유부터 풀어야 합니다</a></h3>
+                            <p class="column-excerpt">
+                                문의는 오는데 왜 입소로 이어지지 않을까요? 보호자의 속마음과 비교 기준 6가지, 망설이는 말에 답하는 방법, 바로 쓰는 홍보 문구까지 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:26: 홍보방법 8가지 비교 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-promotion-methods'">
                             <div class="column-meta">
@@ -1911,6 +1923,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; updated?: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'nursing-home-promotion-methods', date: '2026-12-29', category: '원장님 실무 Q&A', title: '요양원 홍보방법, 보호자가 망설이는 이유부터 풀어야 합니다' },
   { slug: 'home-care-promotion-methods', date: '2026-12-23', category: '원장님 실무 Q&A', title: '방문요양 홍보방법 8가지 비교, 우리 센터에 맞는 것은?' },
   { slug: 'new-home-care-center-marketing', date: '2026-12-10', category: '원장님 실무 Q&A', title: '방문요양센터 오픈 초기, 홍보는 무엇부터 해야 할까요?' },
   { slug: 'home-care-blog-diy-vs-agency', date: '2026-12-09', category: '원장님 실무 Q&A', title: '방문요양 블로그, 직접 써야 할까요? 대행에 맡겨도 될까요?' },
@@ -2390,6 +2403,212 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/nursing-home-promotion-methods', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'nursing-home-promotion-methods',
+    id: 27,
+    title: '요양원 홍보방법, 보호자가 망설이는 이유부터 풀어야 합니다',
+    description: '요양원 홍보방법을 보호자의 마음에서 풀었습니다. 보호자의 5가지 속마음, 요양원을 비교하는 6가지 기준, 망설이는 말에 답하는 방법, 바로 쓰는 요양원 홍보 문구, 방문 상담으로 잇는 순서까지 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.29',
+    keywords: ['요양원 홍보방법', '요양원 홍보', '요양원 홍보 문구', '요양원 마케팅', '요양원 선택 기준', '요양원 입소 상담', '요양원 비용', '케어넥 마케팅'],
+    content: `
+<p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+  <strong>"문의는 오는데 둘러보고 가신 뒤에는 연락이 없어요."</strong><br>
+  <strong>"시설도 좋고 직원들도 열심인데, 왜 빈자리가 안 찰까요?"</strong><br>
+  <strong>"보호자가 비싸다고 하시면 뭐라고 말씀드려야 할지 모르겠어요."</strong>
+</p>
+<p>원장님, 솔직하게 말씀드리겠습니다. 요양원 홍보가 어려운 이유는 알릴 곳이 부족해서만은 아닙니다. 보호자는 요양원을 알게 된 뒤에도 <strong>한참을 망설입니다.</strong> 부모님을 모실 곳을 정하는 일이라 미안함과 걱정이 함께 오기 때문입니다. 그 마음에 답하지 않으면 홍보를 늘려도 문의에서 멈춥니다. 이 글에서는 보호자의 속마음, 비교하는 기준, 망설이는 이유를 차례로 풀고, 그대로 쓸 수 있는 문구와 답변까지 드리겠습니다.</p>
+<div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+  <p style="margin:0;color:#14532d;line-height:1.9;">요양원 홍보방법의 핵심은 <strong>자랑을 늘리는 것이 아니라 걱정을 덜어 주는 것</strong>입니다. 보호자가 비교하는 6가지에 증거로 답하고, 홍보의 목표를 조회수가 아닌 <strong>방문 상담 약속</strong>으로 잡으세요.</p>
+</div>
+
+<!-- 케어넥 강점 박스 -->
+<div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+  <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+    <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+    <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+    <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+  </ul>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 보호자의 마음속에서는 무슨 일이 일어나나요?</h2>
+<p>보호자는 시설을 비교하기 전에 먼저 마음과 싸웁니다. 요양원을 알아볼 때 움직이는 <strong>다섯 가지 본능</strong>을 알면, 홍보에서 무엇을 먼저 말해야 할지 보입니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💔 죄책감을 덜고 싶은 마음</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속마음</strong><br>"내가 부모님을 버리는 건 아닐까?"</li><li style="margin-bottom:6px;"><strong>보여 줄 것</strong><br>입소한 뒤에도 가족이 함께하는 방법입니다. 면회 방법, 소식을 전하는 방법, 가족이 함께하는 날을 알려 주세요.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🛡️ 위험을 피하고 싶은 마음</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속마음</strong><br>"다치시거나 방치되면 어떡하지?"</li><li style="margin-bottom:6px;"><strong>보여 줄 것</strong><br>밤에는 누가 돌보는지, 넘어지지 않게 무엇을 하는지, 응급 상황에는 어떤 순서로 움직이는지입니다.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔎 후회하고 싶지 않은 마음</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속마음</strong><br>"잘못 고르면 다 내 책임이야."</li><li style="margin-bottom:6px;"><strong>보여 줄 것</strong><br>보호자가 직접 확인할 수 있는 정보입니다. 평가 결과, 비용표, 식단표가 "믿어 주세요"라는 말보다 힘이 셉니다.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">👨‍👩‍👧 가족에게 인정받고 싶은 마음</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속마음</strong><br>"형제들이 뭐라고 하지 않을까?"</li><li style="margin-bottom:6px;"><strong>보여 줄 것</strong><br>형제자매에게 그대로 전달할 수 있는 한 장짜리 안내입니다. 결정하는 사람의 짐을 덜어 줍니다.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🌿 이제는 쉬고 싶은 마음</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속마음</strong><br>"힘들다고 말하면 나쁜 자식 같아."</li><li style="margin-bottom:6px;"><strong>보여 줄 것</strong><br>"그동안 많이 힘드셨지요?"라는 말입니다. 알아주는 한마디가 있어야 다음 이야기를 꺼냅니다.</li></ul>
+</div>
+</div>
+<p>다만 이 마음을 <strong>이용하면 안 됩니다.</strong> "집에서 모시다 큰일 납니다"처럼 불안을 키우거나 "오늘 안 하시면 자리가 없습니다"라고 재촉하는 홍보는 당장 전화를 받을 수는 있어도 믿음을 잃습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 보호자는 무엇을 가장 고민하고 비교하나요?</h2>
+<p>보호자가 "요양원 선택 기준"을 검색하며 견주어 보는 것은 크게 여섯 가지입니다. 항목마다 <strong>질문, 넣을 답, 보여 줄 증거</strong>를 준비하세요.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">1) 비용</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 질문</strong><br>"한 달에 모두 얼마가 드나요?"</li><li style="margin-bottom:6px;"><strong>홍보에 넣을 답</strong><br>본인부담금과 따로 내는 비용을 <strong>합친 예상 금액</strong>을 알려 줍니다. 시설급여의 본인부담은 일반적으로 급여비용의 20%이고, 식사재료비, 이·미용비, 원해서 쓰는 1~2인실 추가 비용은 별도입니다.</li><li style="margin-bottom:6px;"><strong>보여 줄 증거</strong><br>등급별 한 달 예상 비용표</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">2) 집과의 거리</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 질문</strong><br>"자주 찾아뵐 수 있을까요?"</li><li style="margin-bottom:6px;"><strong>홍보에 넣을 답</strong><br>가까운 동네에서 오는 시간, 주차, 버스 정류장을 알려 줍니다.</li><li style="margin-bottom:6px;"><strong>보여 줄 증거</strong><br>찾아오는 길 사진과 약도</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">3) 직원과 돌봄</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 질문</strong><br>"누가, 어떻게 돌봐 주나요?"</li><li style="margin-bottom:6px;"><strong>홍보에 넣을 답</strong><br>낮과 밤의 근무 방식, 간호 인력, 어르신을 대하는 원칙을 설명합니다.</li><li style="margin-bottom:6px;"><strong>보여 줄 증거</strong><br>직원 소개와 하루 일과표</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">4) 냄새와 청결</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 질문</strong><br>"가 보면 냄새가 나지 않을까요?"</li><li style="margin-bottom:6px;"><strong>홍보에 넣을 답</strong><br>청소와 환기, 기저귀 교체, 목욕을 언제 어떻게 하는지 알려 줍니다.</li><li style="margin-bottom:6px;"><strong>보여 줄 증거</strong><br>꾸미지 않은 화장실과 침실 사진, 직접 방문</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">5) 식사</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 질문</strong><br>"씹기 힘드신데 드실 수 있을까요?"</li><li style="margin-bottom:6px;"><strong>홍보에 넣을 답</strong><br>죽이나 잘게 다진 식사처럼 어르신 상태에 맞춰 드리는 방법을 알려 줍니다.</li><li style="margin-bottom:6px;"><strong>보여 줄 증거</strong><br>이번 주 식단표와 실제 식사 사진</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">6) 면회와 연락</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 질문</strong><br>"잘 지내시는지 어떻게 알 수 있나요?"</li><li style="margin-bottom:6px;"><strong>홍보에 넣을 답</strong><br>면회 시간과 예약 방법, 소식을 전하는 횟수와 방법을 정해서 알려 줍니다.</li><li style="margin-bottom:6px;"><strong>보여 줄 증거</strong><br>실제로 보내는 소식의 예시 (어르신 정보는 가리고)</li></ul>
+</div>
+</div>
+<p>여섯 가지를 모두 1등으로 만들 필요는 없습니다. 비용이 조금 높다면 이유를 설명하고, 위치가 멀다면 소식을 더 자주 전하면 됩니다. <strong>약한 부분을 숨기지 않고 먼저 말하는 요양원</strong>이 오히려 믿음을 줍니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 망설이는 이유, 어떻게 풀어 드려야 하나요?</h2>
+<p>보호자가 망설이는 말에는 <strong>속뜻</strong>이 있습니다. 이기려고 답하지 말고, <strong>공감 → 사실 → 다음 한 걸음</strong> 순서로 답해 보세요.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "아직은 집에서 모실 수 있을 것 같아요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>미안함이 크고, 지금이 맞는 때인지 모르겠다는 뜻입니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답해 보세요</strong><br>"집에서 모실 수 있으면 그것도 좋은 방법입니다. 방문요양이나 주간보호를 먼저 이용하셔도 됩니다. 밤에 자주 깨시거나 혼자 계실 때 위험한 일이 있었다면 그때 다시 상의해 보세요."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "부모님이 절대 안 가신대요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>부모님을 억지로 보내는 사람이 되고 싶지 않다는 뜻입니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답해 보세요</strong><br>"싫다고 하시는 게 당연합니다. 결정하지 마시고 어르신과 함께 한번 구경만 오셔도 됩니다. 무엇이 가장 걱정되시는지 직접 여쭤보고 싶습니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "생각보다 비싸네요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>무엇에 쓰이는 돈인지 모르거나, 매달 감당할 수 있을지 걱정된다는 뜻입니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답해 보세요</strong><br>"부담되실 수 있습니다. 금액을 항목별로 나눠 보여 드릴게요. 본인부담금을 줄여 주는 감경 대상이신지도 공단에 확인해 보시면 좋겠습니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "뉴스를 보면 불안해요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>우리 부모님도 그런 일을 겪을까 무섭다는 뜻입니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답해 보세요</strong><br>"걱정하시는 게 당연합니다. 저희 CCTV가 어디에 있는지, 보호자가 영상을 확인하려면 어떻게 하는지 보여 드리겠습니다. 공단 홈페이지에서 평가 결과도 직접 찾아보세요."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "형제들과 상의해 볼게요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>혼자 결정했다가 원망을 듣고 싶지 않다는 뜻입니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답해 보세요</strong><br>"함께 정하시는 게 좋습니다. 가족분들이 같이 보실 수 있게 비용과 시설 안내를 한 장으로 보내 드릴까요?"</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "다른 곳도 더 보고 올게요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>비교할 기준이 아직 없다는 뜻입니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답해 보세요</strong><br>"꼭 두세 곳은 보시길 권합니다. 어디를 가시든 확인하면 좋은 점을 정리해 드릴게요. 보시고 궁금한 점이 있으면 편하게 연락 주세요."</li></ul>
+</div>
+</div>
+<p>답변은 <strong>실제로 하고 있는 것만</strong> 말해야 합니다. 요양원은 법에 정한 예외가 아니면 CCTV를 설치해야 하고, 보호자는 어르신의 안전을 확인하려는 목적으로 정해진 절차에 따라 영상을 보여 달라고 할 수 있습니다. 상담하는 직원 모두가 이 절차를 같은 말로 설명할 수 있게 준비해 두세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 바로 쓰는 요양원 홍보 문구는 어떻게 만드나요?</h2>
+<p>좋은 문구는 위의 고민 하나에 <strong>확인할 수 있는 사실</strong>로 답합니다. 빈칸은 우리 요양원의 실제 내용으로 채우세요.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">돌봄</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"가족처럼 정성껏 모십니다"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>"밤에도 직원 ○명이 어르신 곁을 지킵니다"</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">식사</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"맛있고 건강한 식사 제공"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>"씹기 힘드신 분께는 반찬을 따로 다져 드립니다. 이번 주 식단표를 확인해 보세요"</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">소식</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"보호자와 소통하는 요양원"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>"매주 ○요일, 어르신이 지내시는 모습을 문자로 알려 드립니다"</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">비용</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"합리적인 비용"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>"한 달에 내실 금액을 등급별로 미리 알려 드립니다"</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">방문</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"언제든 문의 주세요"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>"결정하지 않으셔도 됩니다. 20분만 둘러보고 가세요"</li></ul>
+</div>
+</div>
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 쓰면 안 되는 문구</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>"본인부담금을 깎아 드립니다", "면제해 드립니다"</li><li>"입소하시면 선물이나 상품권을 드립니다"</li><li>"치매가 좋아집니다", "사고가 절대 없습니다"</li><li>"지역 1위", "최고의 요양원"처럼 근거를 보여 줄 수 없는 말</li></ul>
+</div>
+<p>앞의 두 가지는 말이 지나친 정도가 아니라 <strong>노인장기요양보험법 제35조가 금지하는 행위</strong>가 될 수 있습니다. 자세한 내용은 <a href="/column/home-care-promotion-strategy" style="color:#2563eb;font-weight:600;">해도 되는 모집과 하면 안 되는 모집</a>에 정리해 두었습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 이 답들을 어디에 올려야 하나요?</h2>
+<p>같은 답이라도 보호자가 <strong>어느 단계에 있는지</strong>에 따라 보여 줄 곳이 다릅니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📍 네이버 플레이스: 처음 찾는 분께</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">전화번호, 면회 시간, 주차, 실제 시설 사진을 넣습니다. 정리하는 순서는 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">플레이스 가이드</a>를 참고하세요. 방문요양 기준으로 썼지만 기본은 같습니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📝 블로그: 고민하며 비교하는 분께</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"요양원 비용", "부모님이 요양원을 싫어하실 때"처럼 질문 하나에 글 하나로 답합니다. 위의 여섯 가지 비교 항목이 그대로 글감이 됩니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🎬 짧은 영상: 직접 보고 싶은 분께</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">현관부터 침실, 화장실, 식당까지 걸어가며 보여 줍니다. 말할 내용은 <a href="/column/youtube-shorts-strategy" style="color:#2563eb;font-weight:600;">요양원 홍보 영상 대본 5가지</a>에서 골라 쓰세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📄 한 장 안내: 가족과 상의하는 분께</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">비용, 면회, 위치, 평가 결과를 한 장에 담아 문자로 보냅니다. 형제들이 함께 보는 자료입니다.</p>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">6. 문의를 방문 상담으로 이으려면 어떻게 하나요?</h2>
+<p>보호자가 직접 와서 보면 글과 사진으로 풀리지 않던 걱정이 많이 풀립니다. 전화에서는 <strong>계약이 아니라 방문 날짜</strong>를 정하는 데 집중하세요.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📋 방문하신 날 보여 드릴 순서</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2.1;color:#374151;">
+    <li>☐ 먼저 앉아서 <strong>어르신 이야기</strong>를 듣습니다. 시설 자랑은 그다음입니다.</li>
+    <li>☐ 가장 걱정된다고 하신 곳부터 보여 드립니다.</li>
+    <li>☐ 화장실, 침실, 식당을 숨김없이 보여 드립니다.</li>
+    <li>☐ 다른 어르신의 얼굴과 사생활이 드러나지 않게 살핍니다.</li>
+    <li>☐ 비용을 종이에 적어 항목별로 설명합니다.</li>
+    <li>☐ 장기요양등급과 시설 입소가 가능한지 함께 확인합니다.</li>
+    <li>☐ 그 자리에서 결정을 재촉하지 않습니다.</li>
+  </ul>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">📱 다녀가신 다음 날 보내는 문자</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"어제 와 주셔서 감사합니다. ○○요양원 ○○○입니다. 어머님이 밤에 자주 깨신다고 하셔서 야간 돌봄 내용을 따로 적어 보냅니다. 가족분들과 천천히 상의하시고, 궁금한 점은 편하게 물어보세요."</p>
+</div>
+<p>보호자가 <strong>걱정했던 것 하나</strong>를 기억해 답하는 문자가, 모두에게 똑같이 보내는 안내보다 마음에 남습니다. 답이 없으면 한 번 더 안부를 여쭙고, 그 뒤에는 기다려 주세요.</p>
+<p>그리고 문의 수, 방문 수, 입소 수를 매달 적어 보세요. 문의는 많은데 방문이 적으면 전화 안내를, 방문은 많은데 입소가 적으면 <strong>비용 설명이나 시설에서 받은 인상</strong>을 먼저 살펴야 합니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 잘 알리는 요양원보다 걱정을 덜어 주는 요양원이 선택받습니다</h2>
+<p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
+<ul style="padding-left:20px;line-height:2.4;margin:20px 0;"><li>✅ 보호자의 <strong>죄책감, 불안, 후회에 대한 두려움</strong>을 먼저 알아줍니다.</li><li>✅ 비용, 거리, 돌봄, 청결, 식사, 면회 <strong>6가지에 증거로</strong> 답합니다.</li><li>✅ 망설이는 말에는 <strong>공감 → 사실 → 다음 한 걸음</strong> 순서로 답합니다.</li><li>✅ 홍보 문구는 자랑 대신 <strong>확인할 수 있는 사실</strong>로 씁니다.</li><li>✅ 홍보의 목표는 조회수가 아니라 <strong>방문 상담 약속</strong>입니다.</li><li>✅ 불안을 키우거나 <strong>결정을 재촉하지 않습니다.</strong></li></ul>
+<p>보호자가 검색했을 때 우리 요양원이 어떻게 보이는지 궁금하시다면 <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 먼저 확인해 보세요.</p>
+<!-- 최종 CTA -->
+<div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+  <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">보호자가 우리 요양원 앞에서 망설이는 이유, 함께 찾아 드립니다</p>
+  <p style="color:#374151;margin-bottom:24px;">지금 쓰고 계신 홍보 문구와 온라인 정보를 보고<br>먼저 고칠 부분을 솔직하게 말씀드리겠습니다.</p>
+  <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+  <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+</div>
+
+<p style="font-size:0.85rem;color:#6b7280;line-height:1.8;">참고: 노인장기요양보험법 제33조의2·제33조의3(CCTV 설치와 영상 열람), 제35조, 제40조, 제54조(평가 결과 공표), 같은 법 시행령(시설급여 본인부담 20%), 시행규칙 제14조(비급여 항목). 2026년 12월 확인 기준입니다. 보호자의 속마음과 답변은 이해를 돕기 위한 예시입니다.</p>
+    `
+  }))
+})
+
 app.get('/column/home-care-promotion-methods', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'home-care-promotion-methods',
@@ -5609,7 +5828,7 @@ app.get('/column/youtube-shorts-strategy', (c) => {
   <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">조회수보다 먼저 볼 것</p>
   <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>상담할 때 "영상 봤어요"라고 말한 보호자가 있었나요?</li><li>상담 전에 영상을 보내 드렸을 때 방문 약속으로 이어졌나요?</li><li>사람들이 어느 장면에서 영상을 넘겼나요? (유튜브 스튜디오에서 볼 수 있습니다)</li></ul>
 </div>
-<p>다섯 편을 올렸는데도 도움이 되지 않는다면, 영상보다 다른 홍보가 맞는 곳일 수 있습니다. <a href="/column/home-care-promotion-methods" style="color:#2563eb;font-weight:600;">방문요양 홍보방법 8가지 비교</a>에서 예산과 시간에 맞는 방법을 골라 보세요.</p>
+<p>요양원이라면 영상에 담을 이야기를 <a href="/column/nursing-home-promotion-methods" style="color:#2563eb;font-weight:600;">보호자가 망설이는 이유</a>에서 찾아보세요. 다섯 편을 올렸는데도 도움이 되지 않는다면, 영상보다 다른 홍보가 맞는 곳일 수 있습니다. <a href="/column/home-care-promotion-methods" style="color:#2563eb;font-weight:600;">방문요양 홍보방법 8가지 비교</a>에서 예산과 시간에 맞는 방법을 골라 보세요.</p>
 <hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
 <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 잘 만든 영상보다 믿을 수 있는 영상이 먼저입니다</h2>
 <p>오늘 말씀드린 핵심을 정리하면 이렇습니다.</p>
