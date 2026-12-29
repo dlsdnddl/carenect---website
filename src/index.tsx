@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:28: 주간보호센터 홍보지 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/day-care-flyer-guide'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.29</span>
+                            </div>
+                            <h3><a href="/column/day-care-flyer-guide" style="color:inherit;text-decoration:none;">주간보호센터 홍보지, 보호자가 버리지 않는 한 장 만드는 법</a></h3>
+                            <p class="column-excerpt">
+                                홍보지를 돌려도 전화가 없다면 넣는 내용부터 바꿔야 합니다. 꼭 넣을 5가지와 그대로 쓰는 앞면·뒷면 문구, 나눠 주는 장소, 인쇄 전 점검표까지 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:27: 요양원 홍보방법 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/nursing-home-promotion-methods'">
                             <div class="column-meta">
@@ -1923,6 +1935,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; updated?: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'day-care-flyer-guide', date: '2026-12-29', category: '원장님 실무 Q&A', title: '주간보호센터 홍보지, 보호자가 버리지 않는 한 장 만드는 법' },
   { slug: 'nursing-home-promotion-methods', date: '2026-12-29', category: '원장님 실무 Q&A', title: '요양원 홍보방법, 보호자가 망설이는 이유부터 풀어야 합니다' },
   { slug: 'home-care-promotion-methods', date: '2026-12-23', category: '원장님 실무 Q&A', title: '방문요양 홍보방법 8가지 비교, 우리 센터에 맞는 것은?' },
   { slug: 'new-home-care-center-marketing', date: '2026-12-10', category: '원장님 실무 Q&A', title: '방문요양센터 오픈 초기, 홍보는 무엇부터 해야 할까요?' },
@@ -2403,6 +2416,195 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/day-care-flyer-guide', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'day-care-flyer-guide',
+    id: 28,
+    title: '주간보호센터 홍보지, 보호자가 버리지 않는 한 장 만드는 법',
+    description: '주간보호센터 홍보지(전단지)에 무엇을 넣어야 보호자가 전화할까요? 꼭 넣을 5가지, 그대로 쓰는 앞면·뒷면 문구, 망설이는 이유에 미리 답하는 법, 나눠 주는 장소와 넣으면 안 되는 문구까지 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.29',
+    keywords: ['주간보호센터 홍보지', '주간보호센터 전단지', '주간보호센터 홍보물', '주간보호센터 홍보', '주간보호센터 홍보 방법', '주간보호센터 리플렛', '주간보호센터 마케팅', '케어넥 마케팅'],
+    content: `
+<p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+  <strong>"홍보지를 천 장이나 돌렸는데 전화가 한 통도 없어요."</strong><br>
+  <strong>"인쇄소에서 넣을 내용을 달라는데 무엇을 써야 할지 모르겠어요."</strong><br>
+  <strong>"옆 센터 홍보지랑 우리 홍보지가 이름만 다르고 똑같아 보여요."</strong>
+</p>
+<p>원장님, 솔직하게 말씀드리겠습니다. 주간보호센터 홍보지(전단지) 한 장을 보고 바로 등록하는 보호자는 드뭅니다. 부모님을 모실 곳을 종이 한 장으로 정하기는 어렵기 때문입니다. 그래서 홍보지의 목표를 바꿔야 합니다. 등록이 아니라 <strong>"한번 전화해 볼까, 검색해 볼까" 하는 마음</strong>을 만드는 것입니다. 이 글에서는 보호자가 버리지 않는 홍보지에 무엇을 넣는지, 그대로 쓸 수 있는 앞면과 뒷면 문구까지 드리겠습니다.</p>
+<div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+  <p style="margin:0;color:#14532d;line-height:1.9;">주간보호센터 홍보지는 <strong>앞면에 보호자의 걱정 하나, 뒷면에 확인할 수 있는 사실</strong>을 넣으세요. 차로 모시러 가는 동네, 하루 일과, 식사, 비용 안내, 전화번호 다섯 가지면 충분합니다.</p>
+</div>
+
+<!-- 케어넥 강점 박스 -->
+<div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+  <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+    <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+    <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+    <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+  </ul>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 홍보지를 받은 보호자는 무슨 생각을 하나요?</h2>
+<p>홍보지를 버릴지 가방에 넣을지는 짧은 순간에 정해집니다. 그때 보호자의 마음에 걸려 있는 걱정이 적혀 있어야 손이 멈춥니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💔 미안한 마음</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속마음</strong><br>"낮 동안 부모님을 맡긴다는 게 미안하다."</li><li style="margin-bottom:6px;"><strong>홍보지가 할 말</strong><br>집에 혼자 계시는 것보다 나은 하루가 있다는 것을 <strong>일과표</strong>로 보여 줍니다.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">😟 어울리지 못하실까 하는 걱정</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속마음</strong><br>"거기 가셔서 혼자 앉아만 계시면 어떡하지?"</li><li style="margin-bottom:6px;"><strong>홍보지가 할 말</strong><br>처음 오신 날 누가 옆에서 어떻게 돕는지 알려 줍니다.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🚗 안전에 대한 걱정</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속마음</strong><br>"오가는 길은 괜찮을까? 넘어지시면?"</li><li style="margin-bottom:6px;"><strong>홍보지가 할 말</strong><br>집 앞까지 모시러 가는지, 차에 누가 함께 타는지 적습니다.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">👵 어르신이 직접 받았을 때</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속마음</strong><br>"나는 아직 그런 데 갈 나이가 아니야."</li><li style="margin-bottom:6px;"><strong>홍보지가 할 말</strong><br>돌봄보다 점심, 노래, 운동처럼 <strong>가면 무엇을 하는지</strong>를 먼저 보여 줍니다.</li></ul>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 주간보호센터 홍보지에는 무엇을 넣어야 하나요?</h2>
+<p>넣을 것이 많을수록 읽히지 않습니다. 보호자가 센터를 비교할 때 꼭 필요한 것만 남기세요.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">✅ 꼭 넣을 5가지</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>모시러 가는 동네와 시간</strong>: "○○동, ○○동까지 모시러 갑니다"</li><li><strong>하루 일과</strong>: 오시는 시간부터 댁에 가시는 시간까지</li><li><strong>식사</strong>: 씹기 불편한 분께는 어떻게 드리는지</li><li><strong>비용 안내</strong>: 본인부담금과 식사재료비처럼 따로 내는 비용이 있다는 점</li><li><strong>전화번호와 센터 이름</strong>: 가장 크게, 앞뒷면 모두</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🗑️ 빼도 되는 것</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>원장 인사말과 긴 연혁</li><li>"최신 시설", "쾌적한 환경"처럼 어느 센터나 쓰는 말</li><li>작은 사진 여러 장. 잘 나온 사진 <strong>한두 장을 크게</strong> 넣는 편이 낫습니다.</li><li>프로그램 이름만 길게 늘어놓은 목록</li></ul>
+</div>
+</div>
+<p>비용은 금액을 크게 적기보다 <strong>"장기요양등급이 있으면 본인부담은 일반적으로 급여비용의 15%이고, 식사재료비 등은 따로 냅니다. 등급과 이용 시간에 따라 달라 전화 주시면 계산해 드립니다"</strong>라고 안내하는 편이 정확합니다. 급여비용은 해마다 바뀔 수 있어, 금액을 인쇄하면 남은 홍보지를 못 쓰게 될 수도 있습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 앞면과 뒷면, 그대로 쓸 수 있는 문구가 있나요?</h2>
+<p>앞면은 <strong>걱정 하나</strong>에만 답합니다. 아래 다섯 가지 중 우리 센터가 가장 잘하는 것 하나를 고르세요.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📄 앞면 큰 제목 예시 5가지</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>"출근하신 뒤, 부모님은 점심을 어떻게 드시나요?"</li><li>"아침에 모시러 가고, 저녁에 댁까지 모셔다드립니다"</li><li>"하루 종일 텔레비전만 보시는 부모님이 걱정되신다면"</li><li>"낯가리시는 어르신도 첫날은 짝꿍 선생님과 함께합니다"</li><li>"○○동 어르신들이 낮 시간을 함께 보내는 곳"</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📄 뒷면 구성 (빈칸만 채우세요)</p>
+  <p style="margin:0;color:#374151;line-height:2;"><strong>○○주간보호센터의 하루</strong><br>
+  오전 ○시 · 댁 앞으로 모시러 갑니다 (○○동, ○○동)<br>
+  오전 ○시 · 건강 확인과 가벼운 체조<br>
+  낮 ○시 · 점심 식사 (씹기 불편하신 분은 따로 준비)<br>
+  오후 ○시 · 오늘의 활동 (○요일은 ○○)<br>
+  오후 ○시 · 댁까지 모셔다드립니다<br><br>
+  <strong>하루 둘러보고 결정하셔도 됩니다</strong><br>
+  상담 ○○○-○○○○ · 담당 ○○○<br>
+  네이버에서 "○○주간보호센터"를 검색해 보세요</p>
+</div>
+<p>흔한 문구는 이렇게 고쳐 보세요. 단, <strong>실제로 하고 있는 내용만</strong> 써야 합니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">프로그램</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"다양한 인지 프로그램 운영"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>"화요일은 노래, 목요일은 화분 가꾸기를 합니다"</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">돌봄</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"내 부모님처럼 모십니다"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>"오늘 무엇을 드시고 어떻게 지내셨는지 저녁에 알려 드립니다"</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">차량</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"송영 서비스 제공"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>"집 앞까지 모시러 갑니다. 걷기 불편하시면 문 앞에서 부축해 드립니다"</li></ul>
+</div>
+</div>
+<p>"송영"은 원장님께는 익숙해도 보호자에게는 낯선 말입니다. <strong>"모시러 가고 모셔다드립니다"</strong>처럼 풀어 쓰세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 망설이는 이유에 홍보지로 미리 답할 수 있나요?</h2>
+<p>보호자가 전화를 미루는 이유는 대개 비슷합니다. 뒷면 한쪽에 <strong>"이런 걱정, 많이 하십니다"</strong>라는 칸을 만들고 짧게 답해 두세요. 두세 개만 고르면 됩니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "우리 어머니는 낯을 많이 가리세요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>적응하지 못하실까 걱정됩니다.</li><li style="margin-bottom:6px;"><strong>홍보지에 넣을 한 줄</strong><br>"첫날은 짧게 계셔도 됩니다. 익숙한 선생님 한 분이 옆에서 돕습니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "아버지가 안 가신다고 하세요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>억지로 보내는 사람이 되고 싶지 않습니다.</li><li style="margin-bottom:6px;"><strong>홍보지에 넣을 한 줄</strong><br>"결정하지 마시고 점심 한 끼 드시는 모습만 구경하러 오세요."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "비용이 부담돼요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>한 달에 얼마인지 몰라 전화하기가 겁납니다.</li><li style="margin-bottom:6px;"><strong>홍보지에 넣을 한 줄</strong><br>"등급과 이용 요일을 알려 주시면 한 달 예상 금액을 먼저 계산해 드립니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "아직 등급이 없는데요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>전화해도 소용없을 것 같습니다.</li><li style="margin-bottom:6px;"><strong>홍보지에 넣을 한 줄</strong><br>"등급이 없어도 괜찮습니다. 국민건강보험공단에 신청하는 방법부터 알려 드립니다."</li></ul>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 주간보호센터 전단지, 어디에 두고 어떻게 나눠 줘야 하나요?</h2>
+<p>많이 뿌리는 것보다 <strong>부모님 돌봄을 고민하는 순간에 만나는 것</strong>이 중요합니다. 모시러 갈 수 있는 동네 안에서만 나눠 주세요. 먼 동네에서 전화가 와도 모실 수 없습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏥 병원·약국</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">어르신을 모시고 온 자녀가 기다리는 곳입니다. "출근하신 뒤 부모님 점심은?"처럼 <strong>자녀에게 말하는 앞면</strong>이 어울립니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏘️ 경로당·복지관</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">어르신이 직접 보시는 곳입니다. 글자를 더 크게 하고 식사와 활동 사진을 앞에 둡니다. 두고만 오지 말고 인사를 드리세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏛️ 주민센터</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">등급 신청이나 복지 상담을 하러 온 가족이 봅니다. 등급 신청 방법을 함께 적은 안내문이 좋습니다. 안내문을 둘 수 있는지 담당자에게 먼저 물어보세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏢 아파트</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">게시판이나 우편함을 쓰기 전에 <strong>관리사무소에 먼저 물어보세요.</strong> 가능한 방법과 비용은 단지마다 다를 수 있습니다.</p>
+</div>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">🙋 허락받을 때 이렇게 말해 보세요</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"안녕하세요, ○○동 ○○주간보호센터 ○○○입니다. 부모님 돌봄으로 고민하시는 분께 도움이 될 등급 신청 안내문을 만들었습니다. 몇 장 두어도 괜찮을까요? 필요 없으시면 다음에 와서 치우겠습니다."</p>
+</div>
+<p><strong>전봇대와 가로수에는 붙이면 안 됩니다.</strong> 옥외광고물법에서 광고물 표시를 금지하는 곳입니다. 거리에 붙이거나 현수막을 걸고 싶다면 시·군·구청 광고물 담당 부서에 먼저 확인하세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">6. 홍보지를 본 분이 검색하면 무엇이 보여야 하나요?</h2>
+<p>홍보지를 받은 보호자는 전화하기 전에 센터 이름을 검색해 볼 수 있습니다. 그때 아무것도 나오지 않으면 홍보지가 만든 관심도 거기서 끝납니다. <strong>홍보지는 검색으로 이어질 때 힘이 납니다.</strong></p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">인쇄하기 전에 맞춰 둘 것</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>네이버에서 센터 이름을 검색했을 때 전화번호와 주소가 홍보지와 같은지</li><li>네이버 플레이스에 모시러 가는 동네와 하루 일과가 적혀 있는지</li><li>홍보지 앞면의 말과 블로그 첫 글의 말이 같은지</li><li>QR코드는 <strong>전화번호와 위치가 바로 보이는 곳</strong>으로 연결되는지</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">어디에 둔 홍보지가 효과 있었는지 아는 법</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">장소마다 홍보지 구석에 <strong>작은 표시</strong>를 다르게 넣으세요. 병원용은 A, 경로당용은 B처럼 적습니다. 전화가 오면 "홍보지를 어디서 보셨어요?"라고 여쭤보고 적어 두면 다음에 어디에 더 둘지 알 수 있습니다.</p>
+</div>
+</div>
+<p>플레이스를 처음 정리하신다면 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스 가이드</a>를 참고하세요. 방문요양 기준으로 썼지만 기본은 같습니다. 센터 전체의 홍보 방향은 <a href="/column/day-care-branding-strategy" style="color:#2563eb;font-weight:600;">주간보호센터 홍보 이렇게 하세요</a>에서 이어 보실 수 있습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">7. 홍보지에 넣으면 안 되는 문구는 무엇인가요?</h2>
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 인쇄하기 전에 꼭 지우세요</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>"본인부담금 할인", "본인부담금 0원"</li><li>"등록하시면 선물을 드립니다", "소개하면 상품권"</li><li>"치매 예방 보장", "다니면 좋아집니다"</li><li>"지역 1위"처럼 근거를 보여 줄 수 없는 말</li><li>동의받지 않은 어르신의 얼굴 사진과 이름</li></ul>
+</div>
+<p>앞의 두 가지는 <strong>노인장기요양보험법 제35조가 금지하는 행위</strong>가 될 수 있고, 어기면 2년 이하의 징역 또는 2천만 원 이하의 벌금에 처할 수 있습니다. 기초생활수급자처럼 법에 따라 본인부담금이 없거나 줄어드는 분도 있지만, 그것은 센터가 주는 혜택이 아닙니다. 한 번 인쇄해 나눠 준 홍보지는 되돌리기 어려우니 꼭 확인하세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 많이 뿌린 홍보지보다 버리지 않는 한 장이 낫습니다</h2>
+<p>인쇄소에 넘기기 전에 이것만 확인해 보세요.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📋 인쇄 전 점검표</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2.1;color:#374151;"><li>☐ 앞면이 보호자의 <strong>걱정 하나</strong>에 답하나요?</li><li>☐ <strong>모시러 가는 동네</strong>가 적혀 있나요?</li><li>☐ 하루 일과와 식사를 <strong>구체적으로</strong> 썼나요?</li><li>☐ 전화번호가 앞뒷면에 크게 있고, <strong>직접 걸어 봤나요?</strong></li><li>☐ 망설이는 이유 두세 가지에 미리 답했나요?</li><li>☐ 검색했을 때 나오는 정보와 <strong>내용이 같나요?</strong></li><li>☐ 할인, 선물, 효과를 장담하는 말이 <strong>없나요?</strong></li><li>☐ 부모님 연배의 어른이 <strong>안경 없이도</strong> 큰 제목을 읽을 수 있나요?</li></ul>
+</div>
+<p>처음부터 많이 찍지 마세요. 적은 수량으로 먼저 돌려 보고, 전화 주신 분의 말을 들어 고친 뒤 더 찍는 편이 안전합니다. 홍보지를 본 보호자가 검색했을 때 우리 센터가 어떻게 보이는지 궁금하시다면 <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 확인해 보세요.</p>
+<!-- 최종 CTA -->
+<div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+  <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">인쇄하기 전에 한번 보여 주세요</p>
+  <p style="color:#374151;margin-bottom:24px;">홍보지 문구와 검색했을 때 보이는 정보가 잘 이어지는지<br>솔직하게 말씀드리겠습니다.</p>
+  <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+  <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+</div>
+
+<p style="font-size:0.85rem;color:#6b7280;line-height:1.8;">참고: 노인장기요양보험법 제35조·제40조·제67조, 같은 법 시행령(재가급여 본인부담 15%), 시행규칙 제14조(비급여 항목), 법제처 생활법령 "광고물 등의 표시·설치가 금지되는 지역, 장소 및 물건". 2026년 12월 확인 기준입니다. 보호자의 속마음과 문구는 이해를 돕기 위한 예시입니다.</p>
+    `
+  }))
+})
+
 app.get('/column/nursing-home-promotion-methods', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'nursing-home-promotion-methods',
