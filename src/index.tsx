@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:29: 방문요양센터 간판 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-signboard-guide'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.30</span>
+                            </div>
+                            <h3><a href="/column/home-care-signboard-guide" style="color:inherit;text-decoration:none;">방문요양센터 간판, 무엇을 써야 보호자가 기억할까요?</a></h3>
+                            <p class="column-excerpt">
+                                간판은 필요한 날 떠오르게 하는 이름표입니다. 꼭 넣을 3가지와 그대로 쓰는 문구, 유리창 활용법, 달기 전에 확인할 신고 기준까지 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:28: 주간보호센터 홍보지 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/day-care-flyer-guide'">
                             <div class="column-meta">
@@ -1935,6 +1947,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; updated?: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'home-care-signboard-guide', date: '2026-12-30', category: '원장님 실무 Q&A', title: '방문요양센터 간판, 무엇을 써야 보호자가 기억할까요?' },
   { slug: 'day-care-flyer-guide', date: '2026-12-29', category: '원장님 실무 Q&A', title: '주간보호센터 홍보지, 보호자가 버리지 않는 한 장 만드는 법' },
   { slug: 'nursing-home-promotion-methods', date: '2026-12-29', category: '원장님 실무 Q&A', title: '요양원 홍보방법, 보호자가 망설이는 이유부터 풀어야 합니다' },
   { slug: 'home-care-promotion-methods', date: '2026-12-23', category: '원장님 실무 Q&A', title: '방문요양 홍보방법 8가지 비교, 우리 센터에 맞는 것은?' },
@@ -2416,6 +2429,208 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/home-care-signboard-guide', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'home-care-signboard-guide',
+    id: 29,
+    title: '방문요양센터 간판, 무엇을 써야 보호자가 기억할까요?',
+    description: '방문요양센터 간판에는 하는 일, 센터 이름, 전화번호 세 가지면 충분합니다. 재가복지센터·주간보호센터·요양원 간판 문구 예시와 유리창 썬팅 활용법, 5㎡·4층 이상 신고 기준까지 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.30',
+    keywords: ['방문요양센터 간판', '방문요양 간판', '재가복지센터 간판', '주간보호센터 간판', '요양원 간판', '재가복지센터 썬팅', '방문요양 홍보', '케어넥 마케팅'],
+    content: `
+<p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+  <strong>"간판 보고 전화 오는 분이 있기는 한가요?"</strong><br>
+  <strong>"사무실이 3층인데 간판이 꼭 필요할까요?"</strong><br>
+  <strong>"방문요양, 방문목욕, 복지용구까지 하는데 다 써야 하나요?"</strong>
+</p>
+<p>원장님, 솔직하게 말씀드리겠습니다. 방문요양센터 간판을 보고 그 자리에서 바로 전화하는 보호자는 많지 않을 것입니다. 방문요양은 보호자가 센터로 찾아오는 일이 아니라, 요양보호사가 어르신 댁으로 가는 일이기 때문입니다. 그래도 간판은 필요합니다. 날마다 그 앞을 지나는 이웃이 <strong>부모님 돌봄이 필요해진 날 떠올릴 이름</strong>이 되기 때문입니다. 이 글에서는 간판에 무엇을 쓰고 무엇을 뺄지, 그대로 쓸 수 있는 문구와 달기 전에 확인할 규정까지 정리했습니다.</p>
+<div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+  <p style="margin:0;color:#14532d;line-height:1.9;">방문요양센터 간판에는 <strong>하는 일("방문요양"), 센터 이름, 전화번호</strong> 세 가지만 크게 쓰세요. 간판은 필요한 날 떠오르게 하는 이름표입니다. 자세한 설명은 유리창과 네이버 플레이스가 맡으면 됩니다.</p>
+</div>
+
+<!-- 케어넥 강점 박스 -->
+<div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+  <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+    <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+    <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+    <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+  </ul>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 보호자는 간판에서 무엇을 볼까요?</h2>
+<p>같은 간판도 보는 사람의 상황에 따라 다르게 보입니다. 부모님이 건강하실 때는 그냥 지나칩니다. 편찮으신 뒤에는 늘 다니던 길의 간판이 갑자기 눈에 들어옵니다. 그때 보호자의 마음은 이렇습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🤔 "여기는 뭐 하는 곳이지?"</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"재가", "복지센터"는 원장님께는 익숙해도 보호자에게는 낯선 말일 수 있습니다. <strong>집으로 와서 돌봐 주는 곳</strong>이라는 것이 바로 보여야 합니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔍 "믿어도 되는 곳일까?"</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">색이 바랜 글씨, 불이 반만 들어오는 간판, 지금은 안 쓰는 전화번호는 "아직 하는 곳인가?" 하는 의심을 만듭니다. 화려함보다 <strong>관리되고 있다는 느낌</strong>이 먼저입니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏠 "우리 집까지 와 줄까?"</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">간판이 동네에 있으면 가까운 곳이라는 안심이 됩니다. 유리창에 돌봄을 나가는 동네 이름을 적어 두면 그 안심이 더 분명해집니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📱 "일단 검색해 보자"</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">부모님을 맡길 곳을 간판만 보고 정하기는 어렵습니다. 이름을 기억했다가 휴대폰으로 찾아보고 다른 센터와 비교합니다. 그래서 간판은 <strong>기억하기 쉽고 검색하기 쉬워야</strong> 합니다.</p>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 간판에 꼭 넣을 것과 뺄 것은 무엇인가요?</h2>
+<p>길을 걷거나 차를 타고 지나가며 보는 것이 간판입니다. 글자가 많아질수록 글씨는 작아지고, 결국 아무것도 읽히지 않습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">✅ 크게 넣을 3가지</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>하는 일</strong>: "방문요양", "주간보호", "요양원"</li><li><strong>센터 이름</strong>: 장기요양기관으로 지정받은 이름 그대로</li><li><strong>전화번호</strong>: 실제로 바로 받는 번호 하나</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🗑️ 빼거나 유리창으로 옮길 것</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>방문목욕, 방문간호, 복지용구까지 모두 늘어놓은 목록</li><li>"사랑과 정성으로 모시겠습니다" 같은 인사말</li><li>뜻을 바로 알기 어려운 영어 이름과 줄임말</li><li>휴대폰 번호, 팩스 번호까지 여러 개 적은 연락처</li></ul>
+</div>
+</div>
+<p>센터 이름이 "○○재가복지센터"라면 이름만 크게 쓰지 마세요. 옆이나 위에 <strong>"방문요양"</strong>을 함께 써야 처음 보는 분도 무엇을 하는 곳인지 압니다. 여러 서비스를 하신다면 가장 많이 찾는 것 하나를 크게 쓰고, 나머지는 유리창에 적으세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 그대로 쓸 수 있는 간판 문구가 있나요?</h2>
+<p>우리 센터에 맞는 것을 골라 빈칸만 바꾸세요. 첫 줄을 가장 크게 씁니다. 단, <strong>실제로 지정받아 하고 있는 서비스만</strong> 써야 합니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏡 방문요양센터 간판</p>
+  <p style="margin:0;color:#374151;line-height:1.9;"><strong>방문요양 ○○센터</strong><br>집으로 찾아가는 어르신 돌봄<br>○○○-○○○○</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🤝 재가복지센터 간판</p>
+  <p style="margin:0;color:#374151;line-height:1.9;"><strong>방문요양 · 방문목욕</strong><br>○○재가복지센터<br>○○○-○○○○</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">☀️ 주간보호센터 간판</p>
+  <p style="margin:0;color:#374151;line-height:1.9;"><strong>○○주간보호센터</strong><br>아침에 모시러 가고 저녁에 모셔다드립니다<br>○○○-○○○○</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🌿 요양원 간판</p>
+  <p style="margin:0;color:#374151;line-height:1.9;"><strong>○○요양원</strong><br>상담과 방문은 전화 주세요<br>○○○-○○○○</p>
+</div>
+</div>
+<p>이미 달아 둔 간판을 고친다면 이렇게 바꿔 볼 수 있습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">하는 일이 안 보이는 간판</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"○○재가노인복지센터"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>"방문요양 ○○재가노인복지센터"</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">글자가 너무 많은 간판</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"방문요양·방문목욕·방문간호·복지용구·가족요양·등급신청 상담"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>간판에는 "방문요양 ○○센터"만, 나머지는 유리창에</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">마음만 적힌 간판</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 고치기 전</strong><br>"내 부모처럼 정성을 다하는 ○○"</li><li style="margin-bottom:6px;"><strong>😊 고친 뒤</strong><br>"집으로 찾아가는 어르신 돌봄, ○○"</li></ul>
+</div>
+</div>
+<p>색은 두세 가지 안에서 고르고, 바탕과 글씨의 밝기 차이를 크게 두세요. 시안을 받으면 화면으로만 보지 말고 <strong>종이에 뽑아 벽에 붙인 뒤 멀리서</strong> 읽어 보세요. 부모님 연배의 어른께 보여 드리고 "여기 뭐 하는 곳 같으세요?"라고 물어보는 것이 가장 좋은 점검입니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 보호자가 망설이는 이유, 유리창에서 먼저 답할 수 있나요?</h2>
+<p>간판이 이름을 알린다면, 유리창은 가까이 온 분의 걱정을 덜어 주는 자리입니다. 창문 썬팅에 서비스 이름만 채우지 말고 아래 답 가운데 한두 개를 넣어 보세요.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "비용이 비싸겠지"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>얼마인지 몰라서 묻기가 겁납니다.</li><li style="margin-bottom:6px;"><strong>유리창에 넣을 한 줄</strong><br>"장기요양등급이 있으면 본인부담은 일반적으로 급여비용의 15%입니다. 예상 금액을 계산해 드립니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "아직 등급이 없는데"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>물어봐도 소용없을 것 같습니다.</li><li style="margin-bottom:6px;"><strong>유리창에 넣을 한 줄</strong><br>"등급이 없어도 괜찮습니다. 국민건강보험공단에 신청하는 방법부터 알려 드립니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "들어가면 바로 계약하라고 할까 봐"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>문을 여는 것 자체가 부담스럽습니다.</li><li style="margin-bottom:6px;"><strong>유리창에 넣을 한 줄</strong><br>"궁금한 것만 물어보셔도 됩니다. 전화로 먼저 상담하세요."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "낯선 사람이 집에 오는 게 불안해"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>누가 오는지 모르는 것이 가장 걱정됩니다.</li><li style="margin-bottom:6px;"><strong>유리창에 넣을 한 줄</strong><br>"첫날은 센터 담당자가 요양보호사와 함께 찾아뵙니다." (실제로 그렇게 하실 때만)</li></ul>
+</div>
+</div>
+<p>유리창을 글씨로 모두 덮지는 마세요. 안이 조금 보여야 "사람이 있는 곳이구나" 하고 안심할 수 있습니다. 사무실을 비우는 시간이 많다면 문에 <strong>"지금 어르신 댁에 나가 있습니다. 전화 주시면 바로 받겠습니다"</strong>라는 안내와 번호를 붙여 두세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 사무실이 2층 이상이어도 간판이 필요한가요?</h2>
+<p>1층이 아니어도 괜찮습니다. 방문요양은 지나가는 손님을 바로 받는 가게가 아니니까요. 대신 <strong>찾아온 분이 헤매지 않게</strong> 하는 데 힘을 쓰세요.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏢 위층 사무실에서 챙길 곳</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>건물 입구 안내판</strong>: 층수와 "방문요양"을 함께 적기</li><li><strong>창문 글씨</strong>: 길 건너에서도 읽히게 짧고 크게</li><li><strong>계단과 엘리베이터 앞</strong>: "○○센터 3층" 화살표</li><li><strong>사무실 문</strong>: 센터 이름과 전화번호</li></ul>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">💰 간판에 돈을 더 써도 좋은 경우</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>사무실이 1층이고 동네 주민이 많이 걸어 다니는 길일 때</li><li>주간보호센터나 요양원처럼 보호자가 직접 둘러보러 오는 곳일 때</li><li>지금 간판이 낡았거나 전화번호가 틀릴 때</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📱 온라인을 먼저 챙길 경우</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>사무실이 위층이나 골목 안쪽에 있을 때</li><li>센터 이름을 검색해도 정보가 나오지 않을 때</li><li>홍보에 쓸 돈이 많지 않을 때</li></ul>
+</div>
+</div>
+<p>오픈 준비 중이라 어디에 먼저 돈을 쓸지 고민되신다면 <a href="/column/new-home-care-center-marketing" style="color:#2563eb;font-weight:600;">오픈 초기 홍보 순서</a>를, 여러 방법을 비교하고 싶으시다면 <a href="/column/home-care-promotion-methods" style="color:#2563eb;font-weight:600;">방문요양 홍보방법 8가지 비교</a>를 함께 보세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">6. 간판을 본 분이 검색하면 무엇이 보여야 하나요?</h2>
+<p>간판을 기억한 보호자가 이름을 검색했는데 아무것도 나오지 않거나 다른 센터가 나오면, 간판이 만든 기회는 거기서 끝납니다.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">간판과 똑같이 맞출 것</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>센터 이름</strong>: 간판, 네이버 플레이스, 지정받은 이름을 띄어쓰기까지 같게</li><li><strong>전화번호</strong>: 간판과 플레이스에 같은 번호</li><li><strong>사진</strong>: 간판이 보이는 건물 사진을 플레이스에 올려 찾아오는 길 돕기</li><li><strong>층수</strong>: 주소에 몇 층인지까지 적기</li></ul>
+</div>
+<p>플레이스를 아직 정리하지 못하셨다면 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스 가이드</a>부터 보세요. 간판을 바꾸면 플레이스 사진도 새 간판으로 바꿔야 합니다.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📊 이름을 바꿀까 고민 중이라면</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">장기요양 입소시설 4,846곳의 자료를 분석한 2016년 연구에서는, 이름을 바꾼 기관의 정원충족률이 바꾸지 않은 기관보다 1년 사이 약 5~6%p 낮아졌습니다. 2014~2015년 <strong>입소시설</strong> 자료라서 방문요양센터에 그대로 적용할 수는 없습니다. 그래도 간판을 새로 단다는 이유만으로 이미 알려진 이름까지 바꾸는 일은 신중하게 정하세요.</p>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">7. 간판을 달기 전에 확인할 규정은 무엇인가요?</h2>
+<p>간판은 내 사무실 벽에 달더라도 마음대로 달 수 있는 것이 아닙니다. 옥외광고물법에 따라 도시지역 등에서는 크기와 위치에 따라 신고나 허가가 필요합니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📝 신고해야 하는 간판</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>벽면 간판 가운데 <strong>면적이 5㎡ 이상</strong>인 것 (건물 출입구 양옆에 세로로 다는 것은 제외)</li><li>벽면 간판 가운데 <strong>건물 4층 이상</strong>에 다는 것</li><li>돌출간판 가운데 윗부분 높이가 땅에서 5m 미만이거나 한 면이 1㎡ 미만인 것</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏛️ 허가받아야 하는 간판</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>벽면 간판 가운데 <strong>한 변의 길이가 10m 이상</strong>인 것</li><li>위의 신고 대상보다 높고 큰 돌출간판</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔢 간판 개수와 유리창 글씨</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">한 업소에 달 수 있는 간판은 <strong>3개 이내</strong>에서 시·도 조례로 정합니다. 굽은 길에 접하거나 건물 앞뒤로 도로가 있으면 4개 이내입니다. 유리창에 붙이는 글씨도 옥외광고물에 들어가므로 크기와 위치를 함께 확인하세요.</p>
+</div>
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">❌ 확인하지 않고 달면</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">신고 대상을 신고 없이 달면 <strong>500만 원 이하의 벌금</strong>, 허가 대상을 허가 없이 달면 <strong>1년 이하의 징역 또는 1천만 원 이하의 벌금</strong>에 처할 수 있습니다. 간판을 떼라는 명령을 받을 수도 있습니다.</p>
+</div>
+</div>
+<p>크기, 색, 위치는 지역 조례에 따라 더 까다로울 수 있습니다. 계약하기 전에 <strong>시·군·구청 광고물 담당 부서</strong>에 주소와 간판 크기를 알려 주고 물어보세요. 건물 주인의 허락도 먼저 받으셔야 합니다. 장기요양기관으로서 간판에 따로 지켜야 할 것이 있는지는 지정을 맡은 시·군·구청 장기요양 담당자에게 함께 확인하세요.</p>
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">🚫 간판과 유리창에 쓰지 마세요</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>"본인부담금 할인", "본인부담금 0원"</li><li>"지역 1위", "최고"처럼 근거를 보여 줄 수 없는 말</li><li>"국가가 운영하는 센터"처럼 오해를 부르는 말</li><li>지정받지 않은 서비스 이름</li></ul>
+</div>
+<p>본인부담금을 깎아 준다고 광고하는 것은 <strong>노인장기요양보험법 제35조가 금지하는 행위</strong>가 될 수 있습니다. 어떤 표현이 괜찮고 어떤 표현이 안 되는지는 <a href="/column/home-care-promotion-strategy" style="color:#2563eb;font-weight:600;">방문요양 수급자 모집방법</a>에 자세히 정리했습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 멋진 간판보다 기억되는 간판이 낫습니다</h2>
+<p>간판 업체에 맡기기 전에 이것만 확인해 보세요.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📋 간판 맡기기 전 점검표</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2.1;color:#374151;"><li>☐ <strong>"방문요양"</strong>처럼 하는 일이 크게 보이나요?</li><li>☐ 센터 이름이 <strong>지정받은 이름, 플레이스와 같나요?</strong></li><li>☐ 전화번호가 하나이고, <strong>직접 걸어 봤나요?</strong></li><li>☐ 길 건너에서도 첫 줄이 읽히나요?</li><li>☐ 처음 보는 어른이 <strong>무엇을 하는 곳인지</strong> 맞히나요?</li><li>☐ 유리창에 보호자의 걱정에 답하는 말이 한두 줄 있나요?</li><li>☐ 할인이나 1위처럼 <strong>문제 될 말이 없나요?</strong></li><li>☐ 건물 주인과 시·군·구청에 <strong>확인했나요?</strong></li></ul>
+</div>
+<p>간판을 새로 달았다면 전화 주신 분께 "저희를 어떻게 알게 되셨어요?"라고 꼭 여쭤보세요. 간판이라고 답하는 분이 얼마나 되는지 적어 두면 다음에 어디에 돈을 쓸지 판단할 수 있습니다. 간판과 함께 나눠 줄 홍보물을 만드신다면 <a href="/column/day-care-flyer-guide" style="color:#2563eb;font-weight:600;">홍보지 만드는 법</a>도 참고하세요. 간판을 본 보호자가 검색했을 때 우리 센터가 어떻게 보이는지 궁금하시다면 <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 확인해 보세요.</p>
+<!-- 최종 CTA -->
+<div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+  <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">간판을 맡기기 전에 한번 보여 주세요</p>
+  <p style="color:#374151;margin-bottom:24px;">간판 문구와 검색했을 때 보이는 정보가 잘 이어지는지<br>솔직하게 말씀드리겠습니다.</p>
+  <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+  <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+</div>
+
+<p style="font-size:0.85rem;color:#6b7280;line-height:1.8;">참고: 옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 제3조·제10조·제18조, 같은 법 시행령 제3조·제4조·제5조·제12조, 법제처 생활법령 "옥외광고물 설치하기", 노인장기요양보험법 제35조·제40조, 유재언(2016) "장기요양기관의 상호명에 따른 정원충족률의 차이와 변동" 보건사회연구 36(4). 2026년 12월 확인 기준입니다. 보호자의 속마음과 간판 문구는 이해를 돕기 위한 예시입니다.</p>
+    `
+  }))
+})
+
 app.get('/column/day-care-flyer-guide', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'day-care-flyer-guide',
