@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:30: 재가복지센터 홍보 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-visit-welfare-center-promotion'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2026.12.31</span>
+                            </div>
+                            <h3><a href="/column/home-visit-welfare-center-promotion" style="color:inherit;text-decoration:none;">재가복지센터 홍보방법, 서비스 이름보다 보호자의 상황을 먼저 말하세요</a></h3>
+                            <p class="column-excerpt">
+                                서비스를 다 적을수록 기억에는 덜 남습니다. 대표 서비스를 고르는 기준과 상황별 홍보 문구, 보호자의 망설임에 답하는 법까지 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:29: 방문요양센터 간판 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-care-signboard-guide'">
                             <div class="column-meta">
@@ -1947,6 +1959,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; updated?: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'home-visit-welfare-center-promotion', date: '2026-12-31', category: '원장님 실무 Q&A', title: '재가복지센터 홍보방법, 서비스 이름보다 보호자의 상황을 먼저 말하세요' },
   { slug: 'home-care-signboard-guide', date: '2026-12-30', category: '원장님 실무 Q&A', title: '방문요양센터 간판, 무엇을 써야 보호자가 기억할까요?' },
   { slug: 'day-care-flyer-guide', date: '2026-12-29', category: '원장님 실무 Q&A', title: '주간보호센터 홍보지, 보호자가 버리지 않는 한 장 만드는 법' },
   { slug: 'nursing-home-promotion-methods', date: '2026-12-29', category: '원장님 실무 Q&A', title: '요양원 홍보방법, 보호자가 망설이는 이유부터 풀어야 합니다' },
@@ -2429,6 +2442,199 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/home-visit-welfare-center-promotion', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'home-visit-welfare-center-promotion',
+    id: 30,
+    title: '재가복지센터 홍보방법, 서비스 이름보다 보호자의 상황을 먼저 말하세요',
+    description: '재가복지센터 홍보는 대표 서비스 하나로 기억시키고, 방문목욕·복지용구·방문간호는 보호자의 상황에 맞춰 알리세요. 상황별 홍보 문구 5가지와 망설임에 답하는 법, 조심할 표현까지 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2026.12.31',
+    keywords: ['재가복지센터 홍보방법', '재가복지센터 홍보', '재가센터 홍보', '재가복지센터 하는일', '방문목욕 홍보', '복지용구 홍보', '재가복지센터 마케팅', '케어넥 마케팅'],
+    content: `
+<p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+  <strong>"방문목욕도 하는데 아무도 몰라요."</strong><br>
+  <strong>"간판을 보고 복지관이냐고 물어보세요."</strong><br>
+  <strong>"서비스는 여러 개인데 뭘 앞세워야 할지 모르겠어요."</strong>
+</p>
+<p>원장님, 솔직하게 말씀드리겠습니다. 재가복지센터 홍보가 어려운 이유는 서비스가 부족해서가 아닙니다. <strong>하는 일이 많은데 그것을 모두 똑같은 크기로 말하기 때문</strong>입니다. 보호자는 "방문목욕"이라는 이름을 몰라도 "아버지 목욕시키다 넘어질 뻔했다"는 일은 또렷이 기억합니다. 이 글에서는 우리 센터의 여러 서비스를 보호자의 상황으로 바꿔 말하는 방법과, 그대로 쓸 수 있는 문구를 정리했습니다.</p>
+<div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+  <p style="margin:0;color:#14532d;line-height:1.9;">재가복지센터 홍보는 <strong>대표 서비스 하나로 기억시키고, 나머지는 보호자의 상황에 맞춰</strong> 알리는 것이 좋습니다. "방문목욕 합니다"보다 "혼자 목욕시키기 힘드시죠?"가 먼저입니다.</p>
+</div>
+
+<!-- 케어넥 강점 박스 -->
+<div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+  <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+    <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+    <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+    <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+  </ul>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 보호자는 왜 재가복지센터를 그냥 지나칠까요?</h2>
+<p>"재가"는 집에서 돌봄을 받는다는 뜻이지만, 평소에 쓰는 말은 아닙니다. 네이버와 구글 검색창에 "재가복지센터"를 넣으면 <strong>"재가복지센터란", "재가복지센터 하는일"</strong>이 함께 뜹니다. 이름만 보고는 무엇을 하는 곳인지 몰라 찾아보는 분들이 있다는 뜻으로 볼 수 있습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">😐 이렇게 알리고 있다면</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"방문요양·방문목욕·방문간호·복지용구·주야간보호 ○○재가복지센터"<br>모두 맞는 말이지만, 보호자는 <strong>이 가운데 무엇이 우리 부모님께 필요한지</strong> 알 수 없습니다.</p>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">😊 이렇게 바꿔 보세요</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"혼자 계신 부모님, 집으로 찾아가 돌봐 드립니다. 목욕이 힘드실 때도 말씀하세요. ○○재가복지센터"<br>하는 일이 먼저 보이고, 다른 서비스도 있다는 것이 자연스럽게 전해집니다.</p>
+</div>
+</div>
+<p>실제로 많이 쓰는 서비스도 고르지 않습니다. 보건복지부의 2025년 장기요양실태조사에서 재가급여를 받는 분들이 이용한 서비스는 <strong>방문요양 78.1%, 주·야간보호 21.5%, 방문목욕 19.6%, 방문간호 3.8%</strong> 순이었습니다. 방문요양에 비해 다른 서비스는 이용하는 분이 적습니다. 그 이유가 몰라서인지는 이 조사만으로 알 수 없지만, 필요한 분께 먼저 알려 드릴 자리는 남아 있다고 볼 수 있습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 전화하기 전, 보호자의 속마음은 어떨까요?</h2>
+<p>돌봄 서비스는 물건을 고르는 일과 다릅니다. 필요하다는 것을 알면서도 미안함과 걱정이 먼저 올라옵니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">😔 "내가 못 해서 남에게 맡기는 것 같아"</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">서비스를 자랑하는 말보다 <strong>"혼자 다 하지 않으셔도 됩니다"</strong>라는 말이 먼저 닿습니다. 잘못이 아니라 나누는 일이라고 말해 주세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🛁 "엄마가 남 앞에서 옷 벗는 걸 싫어하실 텐데"</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">목욕은 부모님의 부끄러움이 걸린 일입니다. "깨끗하게 씻겨 드립니다"보다 <strong>"부끄럽지 않으시도록 살피겠습니다"</strong>가 마음을 움직입니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">😮‍💨 "여기저기 전화하기 지친다"</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">요양보호사는 이 센터, 침대는 저 가게, 목욕은 또 다른 곳. 알아볼 곳이 늘수록 미루게 됩니다. <strong>한 번 전화로 무엇부터 할지 정리해 준다</strong>는 것이 재가복지센터만의 강점이 될 수 있습니다.</p>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 서비스 이름을 보호자의 상황으로 어떻게 바꾸나요?</h2>
+<p>이 글에서 가장 중요한 부분입니다. 하고 계신 서비스만 골라 쓰세요. <strong>상황을 먼저, 서비스 이름은 뒤에</strong> 둡니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🍚 식사와 집안일이 걱정될 때</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 상황</strong><br>혼자 계신 어머니가 끼니를 거르십니다. 냉장고에 상한 반찬이 그대로 있습니다.</li><li style="margin-bottom:6px;"><strong>연결할 서비스</strong><br>방문요양</li><li style="margin-bottom:6px;"><strong>홍보 문구</strong><br>"어머니가 오늘 점심은 드셨을까 걱정되시죠? 요양보호사가 집으로 찾아가 식사와 일상을 돕습니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🛁 목욕시키다 넘어지실까 겁날 때</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 상황</strong><br>욕실 바닥은 미끄럽고, 혼자 부축하기에는 힘이 부칩니다.</li><li style="margin-bottom:6px;"><strong>연결할 서비스</strong><br>방문목욕</li><li style="margin-bottom:6px;"><strong>홍보 문구</strong><br>"혼자 목욕시키기 힘드시죠? 요양보호사 두 분이 함께 찾아가 안전하게 도와드립니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🛏️ 일어나고 걷기 힘들어하실 때</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 상황</strong><br>침대에서 일어나다 주저앉으시고, 화장실 가는 길이 불안합니다.</li><li style="margin-bottom:6px;"><strong>연결할 서비스</strong><br>복지용구</li><li style="margin-bottom:6px;"><strong>홍보 문구</strong><br>"밤에 화장실 가시는 길이 걱정되시나요? 전동침대, 안전손잡이처럼 집에 필요한 용구를 함께 찾아 드립니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">☀️ 낮에 혼자 계시는 게 불안할 때</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 상황</strong><br>출근하고 나면 전화를 안 받으실까 하루 종일 마음이 쓰입니다.</li><li style="margin-bottom:6px;"><strong>연결할 서비스</strong><br>주·야간보호</li><li style="margin-bottom:6px;"><strong>홍보 문구</strong><br>"일하시는 낮 동안 부모님을 모시고 있다가 댁까지 모셔다드립니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🩹 상처나 약이 걱정될 때</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>보호자의 상황</strong><br>퇴원은 하셨는데 욕창 관리와 약 챙기기를 가족이 하기 어렵습니다.</li><li style="margin-bottom:6px;"><strong>연결할 서비스</strong><br>방문간호</li><li style="margin-bottom:6px;"><strong>홍보 문구</strong><br>"퇴원하고 나서가 더 막막하시죠? 의사의 지시서에 따라 간호사 등이 집으로 찾아갑니다."</li></ul>
+</div>
+</div>
+<p>방문간호는 의사, 한의사, 치과의사의 <strong>방문간호지시서</strong>가 있어야 합니다. "전화하면 바로 간호사가 갑니다"처럼 쓰면 오해를 줄 수 있으니 절차가 있다는 것도 함께 알려 주세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 대표 서비스 하나는 어떻게 고르나요?</h2>
+<p>대표 서비스는 가장 자랑하고 싶은 것이 아니라 <strong>전화가 왔을 때 바로 시작할 수 있는 것</strong>으로 고르세요. 아래 세 가지를 차례로 따져 보시면 됩니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 문의가 많은가요?</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">지난 석 달 동안 온 전화를 적어 보세요. 보호자가 처음에 무엇을 물었는지가 답입니다. 기록이 없다면 오늘부터 적으시면 됩니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 지금 바로 해 드릴 수 있나요?</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">방문목욕은 <strong>요양보호사 두 명 이상</strong>이 함께해야 합니다. 사람이 없는데 앞세우면 "지금은 어렵습니다"라는 답만 하게 되고, 그 보호자는 다시 전화하지 않을 수 있습니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">③ 우리 동네에 하는 곳이 적은가요?</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">국민건강보험공단 장기요양보험 누리집의 장기요양기관 찾기에서 우리 동네를 골라 서비스별로 살펴보세요. 방문요양은 많은데 방문목욕은 드물다면, 그것이 기억에 남을 자리일 수 있습니다.</p>
+</div>
+</div>
+<p>세 가지가 엇갈린다면 ②를 먼저 보세요. 정하기 어려우면 <strong>방문요양을 대표로, 가장 자신 있는 서비스 하나를 두 번째로</strong> 두는 것이 무난합니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 보호자는 재가복지센터를 무엇으로 비교할까요?</h2>
+<p>보호자가 두세 곳에 전화했다면 아래를 견주어 볼 가능성이 큽니다. 묻기 전에 먼저 보여 주세요.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔎 미리 보여 줄 5가지</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>실제로 하는 서비스</strong>: 이름만 걸어 둔 것이 아니라 지금 이용할 수 있는 것</li><li><strong>담당자</strong>: 서비스가 여러 개여도 연락할 사람은 한 명인지</li><li><strong>비용 설명</strong>: 본인부담금이 얼마쯤인지 쉽게 알려 주는지</li><li><strong>사람이 바뀔 때</strong>: 요양보호사가 쉬거나 그만두면 어떻게 하는지</li><li><strong>찾아가는 동네</strong>: 우리 집까지 오는지</li></ul>
+</div>
+<p>이 가운데 "담당자가 한 명"은 여러 서비스를 하는 센터가 특히 내세우기 좋은 점입니다. 실제로 그렇게 하고 계신다면 <strong>"방문요양도 목욕도 담당자 한 분께 말씀하시면 됩니다"</strong>라고 꼭 적어 두세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">6. 망설이는 보호자에게 뭐라고 답하면 될까요?</h2>
+<p>같은 실태조사에서 등급을 받고도 서비스를 이용하지 않은 비율은 21%였습니다. 이유로는 <strong>"다른 사람의 도움을 받는 것이 꺼려져서"가 39.6%</strong>로 가장 많았고, 경제적 부담은 10.6%였습니다. 값보다 마음의 벽을 먼저 풀어야 한다는 뜻으로 읽을 수 있습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "부모님이 남이 집에 오는 걸 싫어하세요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>부모님이 화내실까 봐, 억지로 하는 것 같아 미안합니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답하세요</strong><br>"처음에는 많이들 그러세요. 부모님이 가장 불편해하시는 일 하나부터 짧게 시작해 보시면 어떨까요?"</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "목욕은 부끄러워하실 것 같아요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>부모님의 자존심이 다칠까 걱정됩니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답하세요</strong><br>"그 마음 잘 압니다. 가능하면 같은 성별의 요양보호사로 맞추고, 몸을 가려 드리면서 도와드립니다."</li><li style="margin-bottom:6px;"><strong>알아 두실 점</strong><br>정부 고시도 수급자의 수치심을 고려해 동성 요양보호사를 배정하는 등 노력하도록 정하고 있습니다. 배정이 어려운 날이 있다면 미리 솔직하게 말씀하세요.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "여러 개 쓰면 비싸지 않나요?"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>얼마가 나올지 몰라 겁이 납니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답하세요</strong><br>"등급마다 한 달에 쓸 수 있는 금액이 정해져 있습니다. 그 안에서 어떻게 나눠 쓸지, 본인부담금이 얼마쯤일지 계산해 드릴게요."</li><li style="margin-bottom:6px;"><strong>알아 두실 점</strong><br>복지용구는 재가급여 월 한도액에 들어가지 않고 따로 계산합니다. 한도액을 넘는 비용은 보호자가 모두 부담하므로 꼭 먼저 알려 주세요.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "방문요양과 방문목욕을 같이 받을 수 있나요?"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>하나를 쓰면 다른 하나는 못 쓰는 줄 압니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답하세요</strong><br>"네, 둘 다 받으실 수 있습니다. 다만 같은 시간에 겹쳐서 받으실 수는 없어서 시간을 나눠 잡아 드립니다."</li><li style="margin-bottom:6px;"><strong>알아 두실 점</strong><br>방문목욕 비용은 주 1회까지 인정됩니다. 변실금, 요실금 등으로 피부 관리가 꼭 필요한 경우에는 예외가 있습니다.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "지금 다른 센터를 쓰는데 목욕만 돼요?"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>속뜻</strong><br>지금 센터를 바꾸고 싶지는 않습니다.</li><li style="margin-bottom:6px;"><strong>이렇게 답하세요</strong><br>"지금 이용하시는 서비스와 남은 한도액을 먼저 확인해야 합니다. 확인하고 가능한지 바로 알려 드릴게요."</li><li style="margin-bottom:6px;"><strong>알아 두실 점</strong><br>이용 중인 서비스에 따라 한도액 계산이 달라질 수 있습니다. 그 자리에서 "됩니다"라고 하지 마시고 국민건강보험공단에 확인한 뒤 답하세요.</li></ul>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">7. 여러 서비스를 어디에 어떻게 나눠 알릴까요?</h2>
+<p>모든 곳에 모든 서비스를 적을 필요는 없습니다. <strong>자리마다 할 일을 나누면</strong> 각각이 짧고 분명해집니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🪧 간판</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">대표 서비스 하나만 크게. 나머지는 유리창으로 보냅니다. 문구는 <a href="/column/home-care-signboard-guide" style="color:#2563eb;font-weight:600;">방문요양센터 간판 글</a>에 있습니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📍 네이버 플레이스</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">소개 글 첫 줄에는 대표 서비스를 쓰고, 그 아래에 하는 서비스를 하나씩 한 줄 설명과 함께 적습니다. 자세한 순서는 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스 가이드</a>를 보세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">✍️ 블로그</p>
+  <p style="margin:0;color:#374151;line-height:1.9;"><strong>상황 하나에 글 하나</strong>입니다. "우리 센터 서비스 총정리"보다 "아버지가 목욕을 싫어하실 때"가 그 고민을 하는 분께 닿습니다. <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">블로그 주제 24가지</a>에서 골라 보세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📄 홍보지</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">위의 다섯 가지 상황을 적고 <strong>"부모님께 해당하는 것에 표시해 보세요"</strong>라고 하면 보호자가 스스로 필요한 것을 찾습니다. 만드는 법은 <a href="/column/day-care-flyer-guide" style="color:#2563eb;font-weight:600;">홍보지 글</a>을 참고하세요.</p>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">👨‍👩‍👧 지금 이용 중인 보호자</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">가장 놓치기 쉬운 자리입니다. 방문요양을 쓰는 분도 우리가 목욕이나 복지용구를 한다는 것을 모를 수 있습니다. 어르신 상태가 달라졌을 때 <strong>"요즘 일어나시기 힘들어 보이는데, 안전손잡이를 알아봐 드릴까요?"</strong>처럼 필요한 것 하나만 말씀드리세요. 필요하지 않은 것까지 권하면 믿음을 잃습니다.</p>
+</div>
+</div>
+<p>어떤 방법부터 시작할지 고민되신다면 <a href="/column/home-care-promotion-methods" style="color:#2563eb;font-weight:600;">방문요양 홍보방법 8가지 비교</a>를 먼저 보세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">8. 홍보할 때 무엇을 조심해야 하나요?</h2>
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">🚫 이런 말은 쓰지 마세요</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>지정받지 않은 서비스</strong>: "준비 중"인 서비스를 이미 하는 것처럼 적는 것</li><li><strong>"본인부담금 할인, 0원"</strong>: 노인장기요양보험법 제35조가 금지하는 행위가 될 수 있습니다</li><li><strong>"소개해 주시면 사례합니다"</strong>: 돈이나 물건을 주고 수급자를 소개받는 것도 같은 조항이 금지합니다</li><li><strong>"통합재가서비스 합니다"</strong>: 아래 설명을 꼭 확인하세요</li></ul>
+</div>
+<p>"통합재가서비스"는 여러 서비스를 한다는 뜻으로 편하게 쓰는 말이 아닙니다. 법에서 정한 서비스 이름입니다. <strong>방문요양과 방문간호를 함께 제공하는 가정방문형</strong>, <strong>방문요양과 주·야간보호를 함께 제공하는 주야간보호형</strong>이 있고, 정해진 인력과 시설 기준을 지켜야 합니다. 여기에 해당하지 않는다면 "여러 재가 서비스를 한 곳에서 상담해 드립니다"라고 쓰세요.</p>
+<p>해도 되는 홍보와 하면 안 되는 홍보는 <a href="/column/home-care-promotion-strategy" style="color:#2563eb;font-weight:600;">방문요양 수급자 모집방법</a>에 더 자세히 정리했습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 많이 말하기보다 하나를 먼저 기억시키세요</h2>
+<p>같은 조사에서 장기요양기관이 꼽은 운영의 어려움은 <strong>이용자 모집이 74.1%</strong>로 가장 많았습니다. 우리 센터만의 고민이 아닙니다. 오늘은 아래에서 표시하지 못한 것 하나만 고쳐 보세요.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📋 재가복지센터 홍보 점검표</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2.1;color:#374151;"><li>☐ 대표 서비스를 <strong>하나로</strong> 정했나요?</li><li>☐ 이름 옆에 <strong>무엇을 하는 곳인지</strong> 쉬운 말로 적었나요?</li><li>☐ 서비스마다 <strong>보호자의 상황</strong>으로 바꾼 문구가 있나요?</li><li>☐ 적어 둔 서비스를 <strong>지금 바로</strong> 해 드릴 수 있나요?</li><li>☐ "남이 오는 게 싫다"는 말에 답할 준비가 되었나요?</li><li>☐ 지금 이용 중인 보호자도 우리 서비스를 <strong>모두 알고 있나요?</strong></li><li>☐ 지정받지 않은 서비스나 할인 문구가 <strong>없나요?</strong></li></ul>
+</div>
+<p>보호자가 우리 센터를 검색했을 때 어떤 서비스가 보이는지 궁금하시다면 <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 확인해 보세요.</p>
+<!-- 최종 CTA -->
+<div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+  <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">우리 센터는 무엇을 앞세워야 할지 함께 정리해 드립니다</p>
+  <p style="color:#374151;margin-bottom:24px;">하고 계신 서비스가 보호자에게 제대로 보이는지<br>솔직하게 말씀드리겠습니다.</p>
+  <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+  <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+</div>
+
+<p style="font-size:0.85rem;color:#6b7280;line-height:1.8;">참고: 보건복지부 「2025년 장기요양실태조사」 결과 발표(2026년 8월), 노인장기요양보험법 제23조·제31조·제35조·제40조, 같은 법 시행규칙 제17조·제19조의2·제22조, 「장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시」 제13조·제14조·제24조·제26조. 2026년 12월 확인 기준이며 고시는 바뀔 수 있습니다. 보호자의 속마음과 상황, 홍보 문구는 이해를 돕기 위한 예시입니다.</p>
+    `
+  }))
+})
+
 app.get('/column/home-care-signboard-guide', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'home-care-signboard-guide',
