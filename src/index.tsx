@@ -167,6 +167,18 @@ app.get('/column', (c) => {
                     </div>
                     
                     <div class="column-grid" id="columnGrid">
+                        <!-- 칼럼 ID:31: 요양원 블로그 (원장님 실무 Q&A) -->
+                        <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/nursing-home-blog-guide'">
+                            <div class="column-meta">
+                                <span class="column-category">원장님 실무 Q&A</span>
+                                <span class="column-date">2027.01.01</span>
+                            </div>
+                            <h3><a href="/column/nursing-home-blog-guide" style="color:inherit;text-decoration:none;">요양원 블로그 만드는 법, 개설부터 첫 글 10편까지 순서대로 알려드립니다</a></h3>
+                            <p class="column-excerpt">
+                                꾸미기보다 보호자의 질문에 답하는 글이 먼저입니다. 아이디와 메뉴 정하기부터 첫 글 10편, 어르신 사진 동의, 첫 4주 일정까지 따라 할 수 있게 정리했습니다.
+                            </p>
+                        </article>
+
                         <!-- 칼럼 ID:30: 재가복지센터 홍보 (원장님 실무 Q&A) -->
                         <article class="column-card animate-on-scroll" data-page="1" onclick="window.location.href='/column/home-visit-welfare-center-promotion'">
                             <div class="column-meta">
@@ -1959,6 +1971,7 @@ document.getElementById('btnLead').addEventListener('click', async () => {
 // (public/sitemap.xml 은 두지 않음. 그 파일이 있으면 사이트맵 라우트 대신 정적 파일이 서빙됨)
 type ColumnInfo = { slug: string; date: string; updated?: string; category: string; title: string }
 const COLUMNS: ColumnInfo[] = [
+  { slug: 'nursing-home-blog-guide', date: '2027-01-01', category: '원장님 실무 Q&A', title: '요양원 블로그 만드는 법, 개설부터 첫 글 10편까지 순서대로 알려드립니다' },
   { slug: 'home-visit-welfare-center-promotion', date: '2026-12-31', category: '원장님 실무 Q&A', title: '재가복지센터 홍보방법, 서비스 이름보다 보호자의 상황을 먼저 말하세요' },
   { slug: 'home-care-signboard-guide', date: '2026-12-30', category: '원장님 실무 Q&A', title: '방문요양센터 간판, 무엇을 써야 보호자가 기억할까요?' },
   { slug: 'day-care-flyer-guide', date: '2026-12-29', category: '원장님 실무 Q&A', title: '주간보호센터 홍보지, 보호자가 버리지 않는 한 장 만드는 법' },
@@ -2442,6 +2455,274 @@ async function saveToGoogleSheets(
 }
 
 // Individual Column Pages with SEO optimization
+app.get('/column/nursing-home-blog-guide', (c) => {
+  return c.html(getColumnPageHTML({
+    slug: 'nursing-home-blog-guide',
+    id: 31,
+    title: '요양원 블로그 만드는 법, 개설부터 첫 글 10편까지 순서대로 알려드립니다',
+    description: '요양원 블로그 만드는 법을 아이디와 이름 정하기, 메뉴 5개, 첫 글 10편의 제목과 내용, 글쓰기 틀, 어르신 사진 동의, 첫 4주 일정까지 순서대로 정리했습니다.',
+    category: '원장님 실무 Q&A',
+    date: '2027.01.01',
+    keywords: ['요양원 블로그 만드는 법', '요양원 블로그', '요양원 블로그 글쓰기', '요양원 블로그 주제', '요양원 홍보', '요양원 마케팅', '요양원 네이버 블로그', '케어넥 마케팅'],
+    content: `
+<p style="font-size:1.1rem; color:#374151; line-height:1.9; margin-bottom:24px;">
+  <strong>"블로그를 만들라는데, 어디서부터 손대야 할지 모르겠어요."</strong><br>
+  <strong>"만들어는 놨는데 행사 사진 몇 장 올리고 멈췄어요."</strong><br>
+  <strong>"첫 글에 뭘 써야 하나요? 인사말만 쓰면 되나요?"</strong>
+</p>
+<p>원장님, 솔직하게 말씀드리겠습니다. 블로그를 만드는 일 자체는 어렵지 않습니다. 막히는 곳은 그다음입니다. <strong>무엇을 적어야 할지 정하지 않고 만들면 인사말과 행사 사진만 남습니다.</strong> 이 글에서는 만들기 전 준비부터 이름, 메뉴, 첫 글 10편, 공개 후 4주까지 순서대로 정리했습니다. 위에서부터 하나씩 따라 하시면 됩니다.</p>
+<div style="background:#f0fdf4;border-left:4px solid #22c55e;padding:22px 26px;border-radius:12px;margin:28px 0;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 10px;">한 줄 답</p>
+  <p style="margin:0;color:#14532d;line-height:1.9;">요양원 블로그는 <strong>요양원 명의로 쓸 아이디를 정하고 → 지역이 들어간 이름을 짓고 → 메뉴 5개를 나눈 뒤 → 보호자가 입소 전에 묻는 질문 10가지에 답하는 글</strong>을 채우면 됩니다. 꾸미기는 맨 나중입니다.</p>
+</div>
+
+<!-- 케어넥 강점 박스 -->
+<div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;padding:24px 28px;border-radius:12px;margin:32px 0;">
+  <p style="font-weight:700;color:#1d4ed8;margin-bottom:12px;">🏆 케어넥 마케팅이 방문요양 홍보에 강한 이유</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+    <li>✔ <strong>요양보호사 교육원 직접 운영</strong> → 업계 현장을 아는 마케터</li>
+    <li>✔ <strong>마케팅 14년 실전 경력</strong> → 검증된 노하우</li>
+    <li>✔ <strong>실증 성과</strong>: 오픈 6개월 만에 수급자 70명 돌파, 2호점 확장 실적</li>
+  </ul>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">1. 만들기 전에 무엇을 정해야 하나요?</h2>
+<p>바로 가입부터 하지 마시고, 종이 한 장에 아래 네 가지를 먼저 적어 보세요. 나중에 바꾸기 번거로운 것들입니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 어떤 아이디로 만들까요?</p>
+  <p style="margin:0;color:#374151;line-height:1.9;"><strong>직원 개인 아이디로 만들지 마세요.</strong> 그 직원이 그만두면 글을 고치거나 지우기 어려워집니다. 요양원이 계속 관리할 수 있는 아이디를 쓰고, 비밀번호와 본인 확인용 연락처는 원장님이 관리하세요. 네이버는 개인 아이디와 단체 아이디의 가입 조건이 다르므로 가입 화면에서 우리 요양원에 맞는 쪽을 확인하세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 누가 쓰고, 누가 확인할까요?</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">쓰는 사람과 확인하는 사람을 나누세요. 사회복지사가 쓴다면 원장님은 <strong>비용, 사진, 어르신 정보</strong> 세 가지만 확인하고 올립니다. 모두가 쓰기로 하면 아무도 쓰지 않게 되기 쉽습니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">③ 댓글과 문의는 누가 답할까요?</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">답하는 사람 한 명과 시간을 정합니다. 예를 들면 "평일 오전 10시에 한 번 확인"입니다. 비용이나 어르신 상태처럼 개인적인 내용은 댓글로 길게 답하지 말고 전화로 안내하세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">④ 미리 모아 둘 자료</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2.1;color:#374151;"><li>☐ 건물 입구, 생활실, 거실, 식당, 욕실, 화장실 사진 (사람이 나오지 않게)</li><li>☐ 본인부담금과 따로 내는 비용을 적은 표</li><li>☐ 면회 시간과 예약 방법</li><li>☐ 최근 한 주 식단표</li><li>☐ 하루 일과표</li><li>☐ 입소할 때 필요한 서류와 준비물 목록</li></ul>
+</div>
+</div>
+<p>직접 쓸지, 대행에 맡길지 아직 정하지 못하셨다면 <a href="/column/home-care-blog-diy-vs-agency" style="color:#2563eb;font-weight:600;">블로그 직접 운영과 대행 비교</a>를 먼저 읽어 보세요. 방문요양센터를 예로 든 글이지만 고르는 기준은 요양원도 비슷합니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">2. 블로그 이름과 소개글은 어떻게 쓰나요?</h2>
+<p>보호자가 이름만 보고 <strong>"어느 동네의 무엇을 하는 곳"</strong>인지 알 수 있으면 됩니다. 멋진 말보다 분명한 말이 낫습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🏷️ 블로그 이름</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>😐 아쉬운 예</strong><br>"사랑과 정성이 가득한 행복 이야기"<br>요양원인지, 어디에 있는지 알 수 없습니다.</li><li style="margin-bottom:6px;"><strong>😊 좋은 예</strong><br>"○○시 ○○동 ○○요양원"<br>간판, 네이버 플레이스와 <strong>똑같은 이름</strong>을 쓰세요. 다르면 같은 곳인지 헷갈립니다.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔗 블로그 주소</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">요양원 이름을 영어로 짧게 적는 정도가 좋습니다. 직원 이름, 생년월일, 전화번호는 넣지 마세요. 주소는 나중에 마음대로 바꾸기 어려울 수 있으니 <strong>전화로 불러 줄 수 있을 만큼 쉬운지</strong> 확인하고 정하세요.</p>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">👋 소개글 틀 (빈칸만 채우세요)</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"<strong>[지역]</strong>에 있는 <strong>[요양원 이름]</strong>입니다. 어르신 <strong>[정원]</strong>분이 생활하십니다. 입소 비용, 면회, 하루 생활을 이 블로그에 정리해 두었습니다. 궁금한 점은 <strong>[전화번호]</strong>로 <strong>[상담 시간]</strong>에 전화 주세요. 방문 상담은 미리 약속하고 오시면 됩니다."</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🖼️ 대표 사진</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">로고보다 <strong>낮에 찍은 건물 입구 사진</strong>이 좋습니다. 처음 찾아오는 보호자가 "여기가 맞구나" 하고 알아볼 수 있습니다.</p>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">3. 메뉴는 어떻게 나누면 좋을까요?</h2>
+<p>메뉴는 <strong>5개면 충분합니다.</strong> 너무 잘게 나누면 빈 메뉴가 생기고, 빈 메뉴는 관리하지 않는 곳처럼 보일 수 있습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">① 입소와 비용</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">입소 절차, 준비물, 본인부담금, 따로 내는 비용</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">② 하루 생활</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">하루 일과, 프로그램, 적응 기간</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">③ 식사</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">식단, 잘 못 씹으시는 분의 식사, 식사 도움</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">④ 건강과 안전</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">밤 돌봄, 넘어짐 예방, 아프실 때 연락 방법</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">⑤ 면회와 소식</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">면회 시간, 찾아오는 길, 행사, 공지</p>
+</div>
+</div>
+<p><strong>순서도 중요합니다.</strong> 보호자가 가장 먼저 찾을 만한 "입소와 비용"을 맨 위에, 행사 소식은 맨 아래에 두세요. 이미 만든 블로그가 있다면 메뉴 순서부터 바꿔 보세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">4. 보호자는 블로그에서 무엇을 확인하고 싶을까요?</h2>
+<p>글을 쓰기 전에 읽는 분의 마음을 먼저 떠올려 보세요. 부모님을 맡기는 결정 앞에서는 이런 마음이 들 수 있습니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">😔 "내가 부모님을 버리는 걸까"</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">죄책감입니다. 시설 자랑을 읽어도 이 마음은 풀리지 않습니다. <strong>입소한 뒤에도 가족이 할 수 있는 일</strong>, 곧 면회와 전화, 소식 전하기를 보여 주세요.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">😨 "내가 안 볼 때 무슨 일이 생기면 어떡하지"</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">불안입니다. 낮 프로그램 사진보다 <strong>밤에는 누가 있는지, 넘어지시면 어떻게 하는지</strong>가 더 궁금합니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">👀 "형제들이 왜 여기로 정했냐고 물으면"</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">가족을 설득할 근거가 필요합니다. 비용과 면회 규칙이 글로 정리되어 있으면 <strong>그대로 가족 대화방에 보낼 수 있습니다.</strong></p>
+</div>
+</div>
+<p>그리고 두세 곳을 나란히 놓고 견주어 봅니다. 아래 여섯 가지가 블로그에 있는지 확인해 보세요.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔎 보호자가 비교할 만한 6가지</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>사람</strong>: 누가 돌보는지, 자주 바뀌지는 않는지</li><li><strong>식사</strong>: 무엇을 드시는지, 못 씹으시면 어떻게 하는지</li><li><strong>밤 시간</strong>: 밤에 누가 몇 번 살피는지</li><li><strong>냄새와 청결</strong>: 환기, 청소, 기저귀 교체를 어떻게 하는지</li><li><strong>비용</strong>: 본인부담금 말고 더 내는 돈이 있는지</li><li><strong>거리</strong>: 면회하러 자주 갈 수 있는 곳인지</li></ul>
+</div>
+<p>냄새는 사진으로 보여 드릴 수 없습니다. <strong>"환기와 청소를 언제, 어떻게 하는지"를 적고 "직접 오셔서 확인해 보세요"</strong>라고 쓰는 편이 솔직합니다. 보호자의 마음은 <a href="/column/nursing-home-promotion-methods" style="color:#2563eb;font-weight:600;">요양원 홍보방법</a>에서 더 자세히 다뤘습니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">5. 첫 글 10편은 무엇을 쓰면 될까요?</h2>
+<p>이 글에서 가장 중요한 부분입니다. 인사말은 소개글로 충분하니, 첫 글부터 <strong>보호자의 질문에 바로 답하세요.</strong> 위에서부터 순서대로 쓰시면 됩니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">1편. 입소 비용</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>제목 예시</strong><br>○○요양원 한 달 비용, 본인부담금 말고 더 내는 돈이 있나요?</li><li style="margin-bottom:6px;"><strong>꼭 넣을 내용</strong><br>등급별 본인부담금, 식사재료비, 1·2인실 추가 비용, 이·미용비를 따로 적기. 기준 날짜 꼭 넣기</li><li style="margin-bottom:6px;"><strong>필요한 사진</strong><br>비용표</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">2편. 입소 절차</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>제목 예시</strong><br>요양원 입소, 상담부터 입소하는 날까지 무엇을 준비하나요?</li><li style="margin-bottom:6px;"><strong>꼭 넣을 내용</strong><br>전화 → 방문 상담 → 서류 → 계약 → 입소 순서, 장기요양등급과 시설급여를 이용할 수 있는지 확인하는 방법</li><li style="margin-bottom:6px;"><strong>필요한 사진</strong><br>상담실, 서류 목록</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">3편. 면회</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>제목 예시</strong><br>○○요양원 면회, 언제 어떻게 하면 되나요?</li><li style="margin-bottom:6px;"><strong>꼭 넣을 내용</strong><br>요일과 시간, 예약 방법, 가져와도 되는 음식, 면회가 제한되는 때</li><li style="margin-bottom:6px;"><strong>필요한 사진</strong><br>면회 공간</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">4편. 하루 일과</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>제목 예시</strong><br>어머니는 요양원에서 하루를 어떻게 보내실까요?</li><li style="margin-bottom:6px;"><strong>꼭 넣을 내용</strong><br>일어나서 주무실 때까지 시간 순서대로</li><li style="margin-bottom:6px;"><strong>필요한 사진</strong><br>거실, 프로그램실</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">5편. 식사</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>제목 예시</strong><br>잘 못 씹으시는 아버지, 식사는 어떻게 하시나요?</li><li style="margin-bottom:6px;"><strong>꼭 넣을 내용</strong><br>한 주 식단, 잘게 썰거나 갈아 드리는 방법, 식사를 돕는 방법</li><li style="margin-bottom:6px;"><strong>필요한 사진</strong><br>그날 나온 음식</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">6편. 밤 돌봄</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>제목 예시</strong><br>밤에는 누가 부모님을 살펴 드리나요?</li><li style="margin-bottom:6px;"><strong>꼭 넣을 내용</strong><br>밤에 근무하는 인원, 살피는 시간, 급할 때 연락하는 순서</li><li style="margin-bottom:6px;"><strong>필요한 사진</strong><br>복도, 호출 벨</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">7편. 넘어짐 예방</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>제목 예시</strong><br>요양원에서 넘어지시면 어떻게 하나요?</li><li style="margin-bottom:6px;"><strong>꼭 넣을 내용</strong><br>예방하는 방법, 일이 생겼을 때 확인하고 가족에게 알리는 순서</li><li style="margin-bottom:6px;"><strong>필요한 사진</strong><br>손잡이, 미끄럼 방지 바닥</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">8편. 적응 기간</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>제목 예시</strong><br>집에 가고 싶다고 하시면 어떻게 도와드리나요?</li><li style="margin-bottom:6px;"><strong>꼭 넣을 내용</strong><br>첫날과 첫 주에 하는 일, 가족이 도울 수 있는 일</li><li style="margin-bottom:6px;"><strong>필요한 사진</strong><br>생활실</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">9편. 직원 소개</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>제목 예시</strong><br>우리 부모님은 누가 돌봐 드리나요?</li><li style="margin-bottom:6px;"><strong>꼭 넣을 내용</strong><br>맡은 일별 소개, 교대 방법, 가족과 연락하는 담당자</li><li style="margin-bottom:6px;"><strong>필요한 사진</strong><br>직원 사진 (본인 동의)</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">10편. 방문 상담</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>제목 예시</strong><br>요양원을 보러 갈 때 무엇을 확인해야 하나요?</li><li style="margin-bottom:6px;"><strong>꼭 넣을 내용</strong><br>식사, 냄새, 밤 인력, 비용을 묻는 질문 목록과 찾아오는 길</li><li style="margin-bottom:6px;"><strong>필요한 사진</strong><br>입구, 주차장</li></ul>
+</div>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">💡 7편 "넘어짐"은 쓰기 꺼려지실 수 있습니다</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"사고가 난 적 없습니다", "절대 넘어지지 않습니다"라고 쓰면 안 됩니다. 지키지 못할 약속이기 때문입니다. <strong>"완전히 막을 수는 없습니다. 그래서 이렇게 줄이고, 생기면 이렇게 알려 드립니다"</strong>가 훨씬 믿음을 줍니다.</p>
+</div>
+<p>10편을 다 쓰고 나면 상담 전화에서 나온 질문을 그대로 제목으로 쓰세요. 소재를 더 찾으신다면 <a href="/column/home-care-blog-topic-guide" style="color:#2563eb;font-weight:600;">방문요양 블로그 주제 24가지</a>도 참고가 됩니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">6. 글 한 편은 어떻게 쓰나요?</h2>
+<p>매번 새로 고민하지 말고 같은 틀에 채워 넣으세요. <strong>다섯 칸이면 한 편이 됩니다.</strong></p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📝 한 편의 틀</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>① 제목</strong><br>보호자가 묻는 말 그대로 한 문장</li><li style="margin-bottom:6px;"><strong>② 첫 문단</strong><br>결론부터 두세 문장. 여기만 읽어도 답을 알 수 있게</li><li style="margin-bottom:6px;"><strong>③ 사진</strong><br>글 내용과 맞는 사진 3~5장</li><li style="margin-bottom:6px;"><strong>④ 설명</strong><br>소제목 3개 정도로 나누고, 한 문단은 서너 줄</li><li style="margin-bottom:6px;"><strong>⑤ 마지막 줄</strong><br>전화번호, 상담 시간, 방문 예약 방법</li></ul>
+</div>
+<div style="border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#f0fdf4;">
+  <p style="font-weight:700;color:#15803d;margin:0 0 8px;">✅ 완성 예시: 면회 안내 글</p>
+  <p style="margin:0;color:#374151;line-height:1.9;"><strong>제목: ○○요양원 면회, 언제 어떻게 하면 되나요?</strong><br><br>○○요양원은 <strong>[요일]</strong> <strong>[시간]</strong>에 면회하실 수 있습니다. 오시기 <strong>[하루 전]</strong>까지 전화로 시간을 잡아 주시면 어르신이 미리 준비하고 기다리실 수 있습니다.<br><br><strong>어디서 만나나요?</strong><br>1층 면회실에서 만나십니다. 거동이 힘드신 어르신은 생활실에서 뵐 수 있도록 미리 상의해 드립니다.<br><br><strong>음식을 가져와도 되나요?</strong><br>가져오셔도 됩니다. 다만 어르신마다 삼키는 힘이 달라 떡이나 견과류는 위험할 수 있습니다. 드리기 전에 직원에게 먼저 보여 주세요.<br><br><strong>면회를 못 하는 날도 있나요?</strong><br>독감처럼 옮기 쉬운 병이 돌 때는 면회를 줄일 수 있습니다. 그럴 때는 전화로 먼저 알려 드립니다.<br><br>면회 예약: <strong>[전화번호]</strong>, <strong>[상담 시간]</strong><br>이 글은 <strong>[연도, 월]</strong> 기준입니다.</p>
+</div>
+</div>
+<p>예시의 내용은 꼭 <strong>우리 요양원의 실제 규칙</strong>으로 바꿔 쓰세요. 마지막의 "몇 년 몇 월 기준"도 빼지 마세요. 비용과 면회 규칙은 바뀌기 때문에 날짜가 없으면 오해가 생깁니다.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">7. 망설이는 보호자의 마음에는 어떻게 답하나요?</h2>
+<p>정보를 다 읽고도 전화하지 못하는 분이 있습니다. 관련된 글의 끝에 아래와 같은 답을 한 문단씩 넣어 보세요.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "부모님을 버리는 것 같아요"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>넣을 글</strong><br>2편 입소 절차, 3편 면회</li><li style="margin-bottom:6px;"><strong>이렇게 쓰세요</strong><br>"돌봄을 그만두는 것이 아니라 나누는 일입니다. 몸을 돌보는 일은 저희가 맡고, 가족은 찾아와 손을 잡아 드리는 시간을 가지실 수 있습니다."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "적응을 못 하시면 어떡하죠?"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>넣을 글</strong><br>8편 적응 기간</li><li style="margin-bottom:6px;"><strong>이렇게 쓰세요</strong><br>"적응하는 데 걸리는 시간은 어르신마다 다릅니다. 첫 주에는 어떻게 지내시는지 가족께 먼저 알려 드립니다."</li><li style="margin-bottom:6px;"><strong>조심할 점</strong><br>"일주일이면 적응하십니다"처럼 기간을 약속하지 마세요. 실제로 알려 드릴 수 있을 때만 쓰세요.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "사진만 좋은 것 아닌가요?"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>넣을 글</strong><br>10편 방문 상담</li><li style="margin-bottom:6px;"><strong>이렇게 쓰세요</strong><br>"사진으로는 냄새와 분위기를 알 수 없습니다. 직접 오셔서 식사 시간과 생활실을 살펴보세요."</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">💬 "나중에 돈을 더 내라고 하지 않을까요?"</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>넣을 글</strong><br>1편 입소 비용</li><li style="margin-bottom:6px;"><strong>이렇게 쓰세요</strong><br>"매달 내시는 돈과 이용하실 때만 내시는 돈을 나누어 적었습니다. 금액이 바뀌면 미리 알려 드립니다."</li></ul>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">8. 사진과 문구에서 무엇을 조심해야 하나요?</h2>
+<p>요양원 블로그에서 가장 조심할 것은 <strong>어르신 사진</strong>입니다. 얼굴을 알아볼 수 있는 사진은 개인정보 보호법에서 말하는 개인정보입니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📷 어르신 사진, 올리기 전에</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>입소 서류의 동의와 따로 받으세요.</strong> 홍보에 쓰려는 동의는 다른 동의와 구분해서 받아야 합니다</li><li>동의서에는 <strong>어디에 쓰는지, 어떤 사진인지, 언제까지 올려 두는지, 거절해도 된다는 것</strong>을 적습니다. 거절하면 불이익이 있는지도 함께 알려야 합니다</li><li><strong>그만 올려 달라고 하시면 바로 내리세요.</strong> 동의는 언제든 거둘 수 있습니다</li><li>어르신이 스스로 판단하기 어려우시다면 가족의 동의만으로 충분한지 단정하기 어렵습니다. <strong>얼굴이 나오지 않는 사진</strong>을 쓰는 편이 안전합니다</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔍 사진 구석에 이런 것이 보이지 않나요?</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li>침대나 옷에 붙은 <strong>이름표</strong></li><li>벽에 걸린 <strong>약 봉투, 식사 제한표, 건강 기록</strong></li><li>다른 어르신의 얼굴이나 면회 온 가족의 얼굴</li><li>컴퓨터 화면과 전화번호 메모</li></ul>
+</div>
+<p>병이나 몸 상태를 알 수 있는 내용은 더 조심해야 합니다. 건강 정보는 <strong>민감정보</strong>여서 따로 동의를 받아야 합니다. "치매가 있으신 김○○ 어르신"처럼 사진과 병 이름을 함께 적지 마세요.</p>
+<div style="border:1px solid #fecaca;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#fef2f2;">
+  <p style="font-weight:700;color:#b91c1c;margin:0 0 8px;">🚫 이런 것은 올리지 마세요</p>
+  <ul style="padding-left:18px;margin:0;line-height:2;color:#374151;"><li><strong>CCTV 화면</strong>: 어르신의 안전과 시설의 보안을 위해 찍는 영상이라 홍보 같은 다른 목적으로 쓸 수 없습니다</li><li><strong>"본인부담금 할인, 면제"</strong>: 법에서 정한 감경이 아닌데 깎아 준다고 쓰면 노인장기요양보험법 제35조에 어긋날 수 있습니다</li><li><strong>"소개하시면 상품권 드립니다"</strong>: 돈이나 물건을 주고 어르신을 소개받는 것도 같은 조항이 금지합니다</li><li><strong>"사고 0건", "최고의 요양원", "치매가 좋아집니다"</strong>: 근거를 보여 줄 수 없거나 약속할 수 없는 말</li><li><strong>가짜 후기</strong>: 직원이 보호자인 척 쓴 글은 보호자를 속이는 일입니다</li></ul>
+</div>
+</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">9. 공개한 뒤에는 어떻게 운영하나요?</h2>
+<p>처음부터 매일 쓰려고 하면 금방 지칩니다. <strong>미리 3편을 써 두고 공개한 뒤, 일주일에 두 편씩</strong> 채우는 일정입니다.</p>
+<div style="margin:24px 0;">
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🗓️ 첫 4주 일정</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#374151;"><li style="margin-bottom:6px;"><strong>공개 전</strong><br>이름, 소개글, 메뉴를 정하고 1편 비용, 2편 입소 절차, 3편 면회를 씁니다.</li><li style="margin-bottom:6px;"><strong>1주 차</strong><br>공개합니다. 4편 하루 일과, 5편 식사를 올립니다.</li><li style="margin-bottom:6px;"><strong>2주 차</strong><br>6편 밤 돌봄, 7편 넘어짐 예방을 올립니다.</li><li style="margin-bottom:6px;"><strong>3주 차</strong><br>8편 적응 기간, 9편 직원 소개를 올립니다.</li><li style="margin-bottom:6px;"><strong>4주 차</strong><br>10편 방문 상담을 올리고, 지금까지 쓴 글의 전화번호와 금액을 다시 확인합니다.</li></ul>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔗 네이버 플레이스와 이어 주세요</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">플레이스를 본 보호자가 블로그로 넘어올 수 있게 블로그 주소를 연결하세요. 글 끝에는 찾아오는 길과 전화번호를 넣습니다. 플레이스를 정리하는 순서는 <a href="/column/home-care-naver-place-guide" style="color:#2563eb;font-weight:600;">네이버 플레이스 가이드</a>에 있습니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📞 전화 오면 한 가지만 물어보세요</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">"저희를 어떻게 알고 전화 주셨어요?" 블로그라고 하시면 <strong>어떤 글을 보셨는지</strong>까지 적어 두세요. 다음에 무엇을 쓸지 알려 주는 가장 좋은 자료입니다.</p>
+</div>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">🔄 오래된 글부터 고치세요</p>
+  <p style="margin:0;color:#374151;line-height:1.9;">해가 바뀌면 비용이 달라질 수 있습니다. 새 글을 쓰기 전에 <strong>1편 비용과 3편 면회</strong>를 먼저 고치세요. 작년 금액이 남아 있으면 상담할 때 "블로그와 다른데요?"라는 말을 듣게 됩니다.</p>
+</div>
+</div>
+<p>블로그를 시작했다고 바로 문의가 오는 것은 아닙니다. 언제부터 늘어난다고 약속드릴 수도 없습니다. 다만 잘 써 둔 글은 <strong>상담 전화를 받은 뒤에도 쓸모가 있습니다.</strong> "면회 안내는 이 글을 보시면 됩니다" 하고 보내 드릴 수 있기 때문입니다. 글이 쌓이면 <a href="/column/youtube-shorts-strategy" style="color:#2563eb;font-weight:600;">요양원 홍보 영상 대본 5가지</a>로 짧은 영상도 만들어 보세요.</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:40px 0;">
+<h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:40px 0 20px;">마무리: 예쁜 블로그보다 답이 있는 블로그가 먼저입니다</h2>
+<p>보호자는 글솜씨를 보러 오지 않습니다. 부모님이 어떻게 지내실지 알고 싶어서 옵니다. 공개하기 전에 아래를 하나씩 확인해 보세요.</p>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px 22px;margin:0 0 14px;background:#ffffff;">
+  <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">📋 요양원 블로그 공개 전 점검표</p>
+  <ul style="list-style:none;padding:0;margin:0;line-height:2.1;color:#374151;"><li>☐ 직원 개인 아이디가 아닌 <strong>요양원이 관리하는 아이디</strong>인가요?</li><li>☐ 블로그 이름이 간판, 플레이스와 <strong>똑같은가요?</strong></li><li>☐ 소개글에 <strong>지역, 전화번호, 상담 시간</strong>이 있나요?</li><li>☐ 빈 메뉴가 <strong>없나요?</strong></li><li>☐ <strong>비용, 입소 절차, 면회</strong> 글 3편이 준비되었나요?</li><li>☐ 금액과 규칙에 <strong>기준 날짜</strong>를 적었나요?</li><li>☐ 사진에 <strong>이름표나 건강 기록</strong>이 보이지 않나요?</li><li>☐ 어르신 사진은 <strong>홍보용 동의를 따로</strong> 받았나요?</li></ul>
+</div>
+<p>보호자가 우리 요양원을 검색했을 때 무엇이 보이는지 궁금하시다면 <a href="/diagnosis" style="color:#2563eb;font-weight:600;">3분 온라인 자가진단</a>으로 확인해 보세요.</p>
+<!-- 최종 CTA -->
+<div style="background:#ffffff;border:2px solid #2563eb;padding:32px;border-radius:14px;margin:40px 0;text-align:center;color:#1e3a8a;">
+  <p style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">우리 요양원 블로그, 무엇부터 채울지 함께 정리해 드립니다</p>
+  <p style="color:#374151;margin-bottom:24px;">보호자가 궁금해하는 답이 블로그에 제대로 담겼는지<br>솔직하게 말씀드리겠습니다.</p>
+  <a href="/#contact" style="display:inline-block;background:linear-gradient(135deg,#3182f6,#2563eb);color:#fff;padding:16px 40px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;">📋 무료 상담 신청하기 →</a>
+  <p style="font-size:0.85rem;color:#6b7280;margin-top:16px;">신청하신다고 꼭 진행하셔야 하는 건 아닙니다. 궁금한 점만 물어보셔도 됩니다.</p>
+</div>
+
+<p style="font-size:0.85rem;color:#6b7280;line-height:1.8;">참고: 개인정보 보호법 제2조·제15조·제22조·제23조·제37조(2026년 9월 11일 시행), 노인장기요양보험법 제33조의2·제35조, 같은 법 시행규칙 제14조. 2027년 1월 확인 기준이며 네이버 블로그의 화면과 가입 조건은 바뀔 수 있습니다. 어르신 사진 동의는 상황에 따라 판단이 달라질 수 있으니 애매하면 전문가에게 확인하세요. 보호자의 속마음과 글 예시는 이해를 돕기 위한 것입니다.</p>
+    `
+  }))
+})
+
 app.get('/column/home-visit-welfare-center-promotion', (c) => {
   return c.html(getColumnPageHTML({
     slug: 'home-visit-welfare-center-promotion',
